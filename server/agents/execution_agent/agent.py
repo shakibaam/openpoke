@@ -6,6 +6,9 @@ from typing import List, Optional, Dict, Any
 from ...services.execution import get_execution_agent_logs
 from ...logging_config import logger
 
+# Max characters of past history put into an agent's prompt (~7.5k tokens).
+MAX_HISTORY_CHARS = 30_000
+
 
 # Load system prompt template from file
 _prompt_path = Path(__file__).parent / "system_prompt.md"
@@ -90,6 +93,12 @@ class ExecutionAgent:
                                 cutoff_index = i
                                 break
                     transcript = '\n'.join(lines[cutoff_index:])
+
+            # Keep only the newest part of the history so the prompt cannot grow forever
+            if len(transcript) > MAX_HISTORY_CHARS:
+                recent = transcript[-MAX_HISTORY_CHARS:]
+                recent = recent[recent.find('\n') + 1:]  # drop the cut-off first line
+                transcript = f"[Older history omitted]\n{recent}"
 
             return f"{base_prompt}\n\n# Execution History\n\n{transcript}"
 
