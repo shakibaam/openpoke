@@ -13,11 +13,25 @@ _prompt_path = Path(__file__).parent / "system_prompt.md"
 SYSTEM_PROMPT = _prompt_path.read_text(encoding="utf-8").strip()
 IMPROVED_SYSTEM_PROMPT = _prompt_path.with_name("system_prompt_improved.md").read_text(encoding="utf-8").strip()
 
+# Extra rules for agent_retrieval="dense_threshold", which also lists archived agents. Inserted at the end of
+# "Choosing an agent" in that mode only, so the improved prompt (and earlier evaluation results) are unchanged.
+_ARCHIVED_AGENTS_RULES = """- `<active_agents>` here lists only agents similar to the current message, and may be empty. Each has `lifecycle="active"` or `lifecycle="archived"`. Archived agents were set aside because they were not used for a while; their history is kept.
+- To continue the work of an archived agent, send to its exact `agent_name`: this reactivates it with all its history. Prefer this over creating a new agent for the same person, thread or task.
+- When you create or reactivate an agent, the least recently used agents may be archived to make room; the tool result lists them in `archived_agents`. They can be reactivated the same way later."""
+_CHOOSING_END = "\n\nSplitting and parallel work"
+assert IMPROVED_SYSTEM_PROMPT.count(_CHOOSING_END) == 1
+IMPROVED_SYSTEM_PROMPT_WITH_ARCHIVED = IMPROVED_SYSTEM_PROMPT.replace(
+    _CHOOSING_END, "\n" + _ARCHIVED_AGENTS_RULES + _CHOOSING_END
+)
+
 
 # Load and return the pre-defined system prompt from markdown file
 def build_system_prompt() -> str:
     """Return the static system prompt for the interaction agent."""
-    if get_settings().delegation_prompt == "improved":
+    settings = get_settings()
+    if settings.delegation_prompt == "improved":
+        if settings.agent_retrieval == "dense_threshold":
+            return IMPROVED_SYSTEM_PROMPT_WITH_ARCHIVED
         return IMPROVED_SYSTEM_PROMPT
     return SYSTEM_PROMPT
 
@@ -55,7 +69,8 @@ def _render_active_agents_section(latest_text: str) -> str:
     from .tools import busy_agent_names  # lazy: tools imports the execution batch manager
 
     cards, total = select_agents(latest_text, busy_agent_names())
-    return f'<active_agents shown="{len(cards)}" total="{total}">\n{render_cards(cards)}\n</active_agents>'
+    show_lifecycle = get_settings().agent_retrieval == "dense_threshold"
+    return f'<active_agents shown="{len(cards)}" total="{total}">\n{render_cards(cards, show_lifecycle)}\n</active_agents>'
 
 
 # Format currently active execution agents into XML tags for LLM awareness

@@ -1,5 +1,8 @@
 """Pick the execution agents shown to the interaction agent: all of them, or the top-k by BM25 or dense similarity.
 
+dense_threshold also searches archived agents and keeps only those similar enough to the request, so the
+interaction agent can reuse an active agent, reactivate an archived one, or create a new one.
+
 The interaction agent still makes the routing decision; retrieval only decides which candidates it sees.
 """
 
@@ -72,9 +75,18 @@ class DenseRanker:
                 self._cache[cards[i].name] = (hashes[i], vector)
         return np.stack([self._cache[card.name][1] for card in cards])
 
-    def rank(self, query: str, cards: List[AgentCard], k: int) -> List[AgentCard]:
-        scores = self._agent_vectors(cards) @ self._embed([query])[0]  # unit vectors: dot = cosine
-        order = sorted(range(len(cards)), key=lambda i: -scores[i])
+    def scores(self, query: str, cards: List[AgentCard]) -> np.ndarray:
+        """Cosine similarity of each card to the query (unit vectors: dot product = cosine)."""
+        return self._agent_vectors(cards) @ self._embed([query])[0]
+
+    def rank(self, query: str, cards: List[AgentCard], k: int, threshold: Optional[float] = None) -> List[AgentCard]:
+        """Top-k cards by cosine similarity; with a threshold, only cards scoring at least that."""
+        if not cards:
+            return []
+        scores = self.scores(query, cards)
+        order = sorted(range(len(cards)), key=lambda i: -scores[i])  # stable: ties keep roster order
+        if threshold is not None:
+            order = [i for i in order if scores[i] >= threshold]
         return [cards[i] for i in order[:k]]
 
     def clear(self) -> None:
@@ -91,8 +103,11 @@ def clear_retrieval_cache() -> None:
 def select_agents(latest_text: str, busy_names: Set[str] = frozenset()) -> Tuple[List[AgentCard], int]:
     """Return (cards to show, total number of agents) according to settings.agent_retrieval."""
     settings = get_settings()
-    cards = build_cards(get_agent_roster().get_agents(), busy_names)
     k = settings.agent_retrieval_top_k
+    if settings.agent_retrieval == "dense_threshold":
+        return _select_above_threshold(latest_text, busy_names, k, settings.agent_retrieval_threshold)
+
+    cards = build_cards(get_agent_roster().get_agents(), busy_names)
     if settings.agent_retrieval == "all" or len(cards) <= k:
         return cards, len(cards)
 
@@ -103,3 +118,15 @@ def select_agents(latest_text: str, busy_names: Set[str] = frozenset()) -> Tuple
         except ImportError:
             logger.warning("sentence-transformers is not installed; falling back to BM25 agent retrieval")
     return rank_bm25(query, cards, k), len(cards)
+
+
+def _select_above_threshold(latest_text: str, busy_names: Set[str], k: int, threshold: float) -> Tuple[List[AgentCard], int]:
+    """Active and archived agents with cosine >= threshold, best first, at most k. Applied even when
+    there are fewer than k agents, so the list can be empty: then no existing agent is a good match."""
+    cards = build_cards(get_agent_roster().get_agents(include_archived=True), busy_names)
+    query = build_query(latest_text)
+    try:
+        return _dense_ranker.rank(query, cards, k, threshold), len(cards)
+    except ImportError:
+        logger.warning("sentence-transformers is not installed; falling back to BM25 top-k without a threshold")
+        return rank_bm25(query, cards, k) if cards else [], len(cards)

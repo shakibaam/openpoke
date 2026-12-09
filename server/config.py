@@ -40,6 +40,13 @@ def _env_int(name: str, fallback: int) -> int:
         return fallback
 
 
+def _env_float(name: str, fallback: float) -> float:
+    try:
+        return float(os.getenv(name, str(fallback)))
+    except (TypeError, ValueError):
+        return fallback
+
+
 class Settings(BaseModel):
     """Application settings with lightweight env fallbacks."""
 
@@ -76,12 +83,17 @@ class Settings(BaseModel):
 
     # Agent roster shown to the interaction agent
     # off = original names-only roster | all = every agent with details | bm25 / dense = top-k with details
+    # dense_threshold = active AND archived agents with cosine >= threshold, top-k (may be empty)
     agent_retrieval: str = Field(default=os.getenv("AGENT_RETRIEVAL", "off"))
     agent_retrieval_top_k: int = Field(default=_env_int("AGENT_RETRIEVAL_TOP_K", 5))
+    # Placeholder until calibrated offline (MiniLM cosine similarity)
+    agent_retrieval_threshold: float = Field(default=_env_float("AGENT_RETRIEVAL_THRESHOLD", 0.3))
     # original = original interaction prompt | improved = clearer create/reuse/parallel rules
     delegation_prompt: str = Field(default=os.getenv("DELEGATION_PROMPT", "original"))
     # exact = original (names must match exactly) | slug = names that map to the same log file are one agent
     agent_name_matching: str = Field(default=os.getenv("AGENT_NAME_MATCHING", "exact"))
+    # Most agents kept active (shown to routing); the least recently used are archived. 0 = unlimited
+    max_active_agents: int = Field(default=_env_int("MAX_ACTIVE_AGENTS", 0))
 
     @property
     def cors_allow_origins(self) -> List[str]:

@@ -4,6 +4,7 @@ import httpx
 import pytest
 
 from server.config import get_settings
+from server.services import triggers
 from server.services.execution import log_store, roster
 from server.services.gmail import client as gmail_client
 
@@ -17,6 +18,8 @@ def sandbox(tmp_path, monkeypatch):
     # 1. Agent logs and the agent roster go to a temp folder, not server/data.
     monkeypatch.setattr(log_store, "_execution_agent_logs", log_store.ExecutionAgentLogStore(tmp_path))
     monkeypatch.setattr(roster, "_agent_roster", roster.AgentRoster(tmp_path / "roster.json"))
+    monkeypatch.setattr(triggers, "_trigger_service",
+                        triggers.TriggerService(triggers.TriggerStore(tmp_path / "triggers.db")))
 
     # 2. Block the network: OpenRouter (via httpx) and Composio (Gmail).
     monkeypatch.setattr(httpx.AsyncClient, "send", no_network)

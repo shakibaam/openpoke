@@ -10,7 +10,13 @@ from ...config import get_settings
 from ...logging_config import logger
 from ...services.conversation import get_conversation_log
 from ...services.execution import get_agent_roster, get_execution_agent_logs
-from ..execution_agent.batch_manager import ExecutionBatchManager
+from ...services.execution.lifecycle import make_room
+from ..execution_agent.batch_manager import (
+    ExecutionBatchManager,
+    busy_agent_names as shared_busy_agent_names,
+    mark_agent_busy,
+    mark_agent_idle,
+)
 
 
 @dataclass
@@ -117,8 +123,8 @@ _EXECUTION_BATCH_MANAGER = ExecutionBatchManager()
 
 
 def busy_agent_names() -> set[str]:
-    """Agents with an execution still running."""
-    return {pending["agent_name"] for pending in _EXECUTION_BATCH_MANAGER.get_pending_executions()}
+    """Agents with an execution submitted or running, in any batch manager (triggers included)."""
+    return shared_busy_agent_names()
 
 
 # Create or reuse execution agent and dispatch instructions asynchronously
@@ -128,15 +134,20 @@ def send_message_to_agent(agent_name: str, instructions: str, agent_description:
     roster.load()
     if get_settings().agent_name_matching == "slug":
         agent_name = roster.resolve_name(agent_name)  # same log file => same agent
-    existing_agents = set(roster.get_agents())
+    existing_agents = set(roster.get_agents(include_archived=True))
     is_new = agent_name not in existing_agents
+    archived = []
+    if is_new or roster.is_archived(agent_name):  # it is about to become active: keep within the cap
+        archived = make_room(agent_name)
+    # An archived agent keeps its log and working memory: sending to it is reuse, not creation.
+    reactivated = not is_new and roster.reactivate(agent_name)
 
     if is_new:
         roster.add_agent(agent_name, agent_description)
 
     get_execution_agent_logs().record_request(agent_name, instructions)
 
-    action = "Created" if is_new else "Reused"
+    action = "Created" if is_new else "Reactivated" if reactivated else "Reused"
     logger.info(f"{action} agent: {agent_name}")
 
     async def _execute_async() -> None:
@@ -153,16 +164,18 @@ def send_message_to_agent(agent_name: str, instructions: str, agent_description:
         logger.error("No running event loop available for async execution")
         return ToolResult(success=False, payload={"error": "No event loop available"})
 
-    loop.create_task(_execute_async())
+    # Busy from submission, before the task starts; the done callback releases it even if
+    # the task is cancelled before it ever runs (a finally block would not run then).
+    mark_agent_busy(agent_name)
+    task = loop.create_task(_execute_async())
+    task.add_done_callback(lambda _task: mark_agent_idle(agent_name))
 
-    return ToolResult(
-        success=True,
-        payload={
-            "status": "submitted",
-            "agent_name": agent_name,
-            "new_agent_created": is_new,
-        },
-    )
+    payload = {"status": "submitted", "agent_name": agent_name, "new_agent_created": is_new}
+    if reactivated:  # optional keys are only added when set, so other results are unchanged
+        payload["reactivated"] = True
+    if archived:
+        payload["archived_agents"] = archived
+    return ToolResult(success=True, payload=payload)
 
 
 # Send immediate message to user and record in conversation history

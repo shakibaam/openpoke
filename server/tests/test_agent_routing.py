@@ -5,13 +5,14 @@ and conversation log are real files in the test's temp folder.
 """
 import asyncio
 import json
+from collections import Counter
 
 import numpy as np
 import pytest
 
 from server.agents.interaction_agent import agent as interaction_agent
 from server.agents.interaction_agent import tools
-from server.agents.execution_agent.batch_manager import PendingExecution
+from server.agents.execution_agent import batch_manager
 from server.config import get_settings
 from server.routes import chat
 from server.services.conversation import log as conversation_log_module
@@ -168,8 +169,7 @@ def test_card_without_description_or_summary_uses_first_request():
 
 
 def test_busy_status_comes_from_running_executions(monkeypatch):
-    pending = {"r1": PendingExecution(request_id="r1", agent_name="Acme Contract", instructions="x", batch_id="b")}
-    monkeypatch.setattr(tools._EXECUTION_BATCH_MANAGER, "_pending", pending)
+    monkeypatch.setattr(batch_manager, "_busy_agents", Counter({"Acme Contract": 1}))
 
     assert tools.busy_agent_names() == {"Acme Contract"}
     assert build_card("Acme Contract", tools.busy_agent_names()).busy is True

@@ -30,6 +30,7 @@ class AgentCard:
     summary: str = ""
     last_used: str = ""
     busy: bool = False
+    archived: bool = False
 
 
 def _short(text: str, limit: int) -> str:
@@ -43,7 +44,8 @@ def build_card(name: str, busy_names: Set[str] = frozenset()) -> AgentCard:
         last_used = timestamp or last_used
         if tag == "agent_request":
             requests.append(payload)
-    description = get_agent_roster().get_description(name) or (requests[0] if requests else "")
+    roster = get_agent_roster()
+    description = roster.get_description(name) or (requests[0] if requests else "")
     return AgentCard(
         name=name,
         description=_short(description, TASK_CHARS),
@@ -51,6 +53,7 @@ def build_card(name: str, busy_names: Set[str] = frozenset()) -> AgentCard:
         summary=get_agent_working_memory(name).load_summary_state().summary_text.strip(),
         last_used=last_used,
         busy=name in busy_names,
+        archived=roster.is_archived(name),
     )
 
 
@@ -67,14 +70,18 @@ def agent_document(card: AgentCard) -> str:
     return "\n".join(part for part in parts if part)
 
 
-def render_cards(cards: List[AgentCard]) -> str:
-    """The <active_agents> body: only the selected agents, with concise metadata."""
+def render_cards(cards: List[AgentCard], show_lifecycle: bool = False) -> str:
+    """The <active_agents> body: only the selected agents, with concise metadata.
+
+    show_lifecycle adds lifecycle="active|archived" (dense_threshold mode, which also lists archived agents);
+    off by default so the other modes render exactly as before."""
     if not cards:
         return "None"
     blocks = []
     for card in cards:
+        lifecycle = f' lifecycle="{"archived" if card.archived else "active"}"' if show_lifecycle else ""
         lines = [
-            f'<agent name="{escape(card.name, quote=True)}" status="{"busy" if card.busy else "idle"}"'
+            f'<agent name="{escape(card.name, quote=True)}"{lifecycle} status="{"busy" if card.busy else "idle"}"'
             f' last_used="{escape(card.last_used, quote=True)}">'
         ]
         if card.description:

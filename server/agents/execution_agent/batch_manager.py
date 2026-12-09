@@ -4,12 +4,34 @@ from __future__ import annotations
 
 import asyncio
 import uuid
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Set
 
 from .runtime import ExecutionAgentRuntime, ExecutionResult
 from ...logging_config import logger
+
+
+# Busy agents, shared by every ExecutionBatchManager (the trigger scheduler creates its own).
+# Counts, not a set: one agent can have several submitted or running executions at once.
+# Every mark_agent_busy is paired with exactly one mark_agent_idle.
+_busy_agents: Counter = Counter()
+
+
+def mark_agent_busy(agent_name: str) -> None:
+    _busy_agents[agent_name] += 1
+
+
+def mark_agent_idle(agent_name: str) -> None:
+    _busy_agents[agent_name] -= 1
+    if _busy_agents[agent_name] <= 0:
+        del _busy_agents[agent_name]
+
+
+def busy_agent_names() -> Set[str]:
+    """Agents with at least one submitted or running execution."""
+    return set(_busy_agents)
 
 
 @dataclass
@@ -55,7 +77,12 @@ class ExecutionBatchManager:
         if not request_id:
             request_id = str(uuid.uuid4())
 
-        batch_id = await self._register_pending_execution(agent_name, instructions, request_id)
+        mark_agent_busy(agent_name)
+        try:
+            batch_id = await self._register_pending_execution(agent_name, instructions, request_id)
+        except BaseException:  # includes cancellation while waiting for the batch lock
+            mark_agent_idle(agent_name)
+            raise
 
         try:
             logger.info(f"[{agent_name}] Execution started")
@@ -82,8 +109,9 @@ class ExecutionBatchManager:
                 response=f"Execution failed: {exc}",
                 error=str(exc),
             )
-        finally:
+        finally:  # success, failure, timeout and cancellation
             self._pending.pop(request_id, None)
+            mark_agent_idle(agent_name)
 
         await self._complete_execution(batch_id, result, agent_name)
         return result

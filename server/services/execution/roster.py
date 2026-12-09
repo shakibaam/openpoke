@@ -4,15 +4,20 @@ import json
 import fcntl
 import time
 from pathlib import Path
+from typing import Optional
 
 from ...logging_config import logger
 from .log_store import _slugify
 
 
-class AgentRoster:
-    """Stores [{"name": ..., "description": ...}] in a JSON file.
+ACTIVE, ARCHIVED = "active", "archived"
 
-    Older roster files (a plain list of names) still load; their description is empty."""
+
+class AgentRoster:
+    """Stores [{"name": ..., "description": ..., "status": "active" | "archived"}] in a JSON file.
+
+    Older roster files still load: a plain list of names gets an empty description, and an entry
+    without "status" is active. Archiving only flips the status; logs and working memory stay."""
 
     def __init__(self, roster_path: Path):
         self._roster_path = roster_path
@@ -30,6 +35,8 @@ class AgentRoster:
                             item if isinstance(item, dict) else {"name": str(item), "description": ""}
                             for item in data
                         ]
+                        for agent in self._agents:
+                            agent.setdefault("status", ACTIVE)
             except Exception as exc:
                 logger.warning(f"Failed to load roster.json: {exc}")
                 self._agents = []
@@ -67,14 +74,40 @@ class AgentRoster:
                 break
 
     def add_agent(self, agent_name: str, description: str = "") -> None:
-        """Add an agent to the roster if not already present."""
-        if agent_name not in self.get_agents():
-            self._agents.append({"name": agent_name, "description": description.strip()})
+        """Add an agent to the roster if not already present (archived agents count as present)."""
+        if agent_name not in self.get_agents(include_archived=True):
+            self._agents.append({"name": agent_name, "description": description.strip(), "status": ACTIVE})
             self.save()
 
-    def get_agents(self) -> list[str]:
-        """Get list of all agent names."""
-        return [agent["name"] for agent in self._agents]
+    def get_agents(self, include_archived: bool = False) -> list[str]:
+        """Names of active agents (used for routing); all agents with include_archived=True."""
+        return [agent["name"] for agent in self._agents if include_archived or agent["status"] == ACTIVE]
+
+    def get_status(self, agent_name: str) -> Optional[str]:
+        """"active", "archived", or None if the agent is not in the roster."""
+        for agent in self._agents:
+            if agent["name"] == agent_name:
+                return agent["status"]
+        return None
+
+    def is_archived(self, agent_name: str) -> bool:
+        return self.get_status(agent_name) == ARCHIVED
+
+    def archive(self, agent_name: str) -> bool:
+        """Hide an agent from routing. No safety checks here: use lifecycle.archive_agent."""
+        return self._set_status(agent_name, ARCHIVED)
+
+    def reactivate(self, agent_name: str) -> bool:
+        return self._set_status(agent_name, ACTIVE)
+
+    def _set_status(self, agent_name: str, status: str) -> bool:
+        """True if the status changed."""
+        for agent in self._agents:
+            if agent["name"] == agent_name and agent["status"] != status:
+                agent["status"] = status
+                self.save()
+                return True
+        return False
 
     def get_description(self, agent_name: str) -> str:
         """Description given when the agent was created ("" if none)."""
@@ -88,7 +121,7 @@ class AgentRoster:
 
         Log files are keyed by slug, so "Email to Sarah" and "email to sarah" are the same agent."""
         slug = _slugify(agent_name)
-        for name in self.get_agents():
+        for name in self.get_agents(include_archived=True):
             if _slugify(name) == slug:
                 return name
         return agent_name.strip()
