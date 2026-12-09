@@ -1,0 +1,183 @@
+{
+  "results": {
+    "10": {
+      "A": {
+        "cases": 36,
+        "recall_at_1": null,
+        "recall_at_k": 1.0,
+        "recall_at_1_cases": 24,
+        "recall_at_k_cases": 26,
+        "context_tokens_est_mean": 3287,
+        "retrieval_ms_mean": 0.06,
+        "retrieval_ms_cold": null
+      },
+      "B": {
+        "cases": 36,
+        "recall_at_1": null,
+        "recall_at_k": 1.0,
+        "recall_at_1_cases": 24,
+        "recall_at_k_cases": 26,
+        "context_tokens_est_mean": 4258,
+        "retrieval_ms_mean": 2.28,
+        "retrieval_ms_cold": null
+      },
+      "C": {
+        "cases": 36,
+        "recall_at_1": 0.833,
+        "recall_at_k": 0.962,
+        "recall_at_1_cases": 24,
+        "recall_at_k_cases": 26,
+        "context_tokens_est_mean": 3902,
+        "retrieval_ms_mean": 2.65,
+        "retrieval_ms_cold": null
+      },
+      "D": {
+        "cases": 36,
+        "recall_at_1": 0.917,
+        "recall_at_k": 1.0,
+        "recall_at_1_cases": 24,
+        "recall_at_k_cases": 26,
+        "context_tokens_est_mean": 3898,
+        "retrieval_ms_mean": 45.63,
+        "retrieval_ms_cold": 558.36
+      }
+    },
+    "50": {
+      "A": {
+        "cases": 36,
+        "recall_at_1": null,
+        "recall_at_k": 1.0,
+        "recall_at_1_cases": 24,
+        "recall_at_k_cases": 26,
+        "context_tokens_est_mean": 3706,
+        "retrieval_ms_mean": 0.08,
+        "retrieval_ms_cold": null
+      },
+      "B": {
+        "cases": 36,
+        "recall_at_1": null,
+        "recall_at_k": 1.0,
+        "recall_at_1_cases": 24,
+        "recall_at_k_cases": 26,
+        "context_tokens_est_mean": 6932,
+        "retrieval_ms_mean": 10.21,
+        "retrieval_ms_cold": null
+      },
+      "C": {
+        "cases": 36,
+        "recall_at_1": 0.708,
+        "recall_at_k": 0.923,
+        "recall_at_1_cases": 24,
+        "recall_at_k_cases": 26,
+        "context_tokens_est_mean": 3822,
+        "retrieval_ms_mean": 10.88,
+        "retrieval_ms_cold": null
+      },
+      "D": {
+        "cases": 36,
+        "recall_at_1": 0.792,
+        "recall_at_k": 1.0,
+        "recall_at_1_cases": 24,
+        "recall_at_k_cases": 26,
+        "context_tokens_est_mean": 3820,
+        "retrieval_ms_mean": 19.33,
+        "retrieval_ms_cold": 133.28
+      }
+    },
+    "200": {
+      "A": {
+        "cases": 36,
+        "recall_at_1": null,
+        "recall_at_k": 1.0,
+        "recall_at_1_cases": 24,
+        "recall_at_k_cases": 26,
+        "context_tokens_est_mean": 5334,
+        "retrieval_ms_mean": 0.19,
+        "retrieval_ms_cold": null
+      },
+      "B": {
+        "cases": 36,
+        "recall_at_1": null,
+        "recall_at_k": 1.0,
+        "recall_at_1_cases": 24,
+        "recall_at_k_cases": 26,
+        "context_tokens_est_mean": 17741,
+        "retrieval_ms_mean": 41.68,
+        "retrieval_ms_cold": null
+      },
+      "C": {
+        "cases": 36,
+        "recall_at_1": 0.708,
+        "recall_at_k": 0.885,
+        "recall_at_1_cases": 24,
+        "recall_at_k_cases": 26,
+        "context_tokens_est_mean": 3846,
+        "retrieval_ms_mean": 43.1,
+        "retrieval_ms_cold": null
+      },
+      "D": {
+        "cases": 36,
+        "recall_at_1": 0.792,
+        "recall_at_k": 0.962,
+        "recall_at_1_cases": 24,
+        "recall_at_k_cases": 26,
+        "context_tokens_est_mean": 3822,
+        "retrieval_ms_mean": 58.51,
+        "retrieval_ms_cold": 423.25
+      }
+    }
+  },
+  "run": {
+    "top_k": 5,
+    "sizes": [
+      10,
+      50,
+      200
+    ],
+    "configs": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "cases": [
+      "direct_acme_deadline",
+      "direct_alvarez",
+      "direct_acme_invoices",
+      "semantic_acme_agreement",
+      "semantic_cfo_numbers",
+      "semantic_candidate_priya",
+      "semantic_promo_optout",
+      "follow_send_draft",
+      "follow_invoice_them",
+      "follow_him_latest",
+      "follow_add_churn",
+      "follow_appendix_days_later",
+      "history_legal_terms",
+      "history_14k",
+      "history_cleaning",
+      "history_directors_churn",
+      "dormant_booking_ref",
+      "dormant_present",
+      "dormant_patel",
+      "ambiguous_sarah",
+      "ambiguous_him",
+      "ambiguous_interview",
+      "busy_followup_waits",
+      "busy_same_request",
+      "busy_unrelated_new",
+      "new_parking",
+      "new_landlord",
+      "new_school",
+      "new_netflix",
+      "dependent_acme_invoice_reply",
+      "dependent_lease_reply",
+      "dependent_board_numbers",
+      "independent_priya_zara",
+      "independent_bill_dentist",
+      "independent_refund_invoices",
+      "independent_two_new"
+    ],
+    "dense_model_load_s": 4.52
+  }
+}

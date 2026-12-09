@@ -1,0 +1,4807 @@
+{
+  "now": "2026-12-01 10:00:00",
+  "roster_sizes": [
+    10,
+    50,
+    200
+  ],
+  "agents": [
+    {
+      "name": "Elena Rossi Performance Review",
+      "description": "Emails with Elena Rossi about the performance review",
+      "requests": [
+        {
+          "timestamp": "2026-03-02 04:06:00",
+          "instructions": "Find Elena Rossi's latest email about the performance review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:elena.rossi@partner-mail.com performance review\"}",
+          "result": "1 email: 'Performance Review' (thread T-1642)",
+          "response": "Found Elena Rossi's email 'Performance Review' (thread T-1642)."
+        },
+        {
+          "timestamp": "2026-03-05 05:06:00",
+          "instructions": "Draft a reply to Elena Rossi about the performance review",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-1642\"}",
+          "result": "draft D-642 created",
+          "response": "Draft D-642 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Zoe Martin Board Deck Feedback",
+      "description": "Emails with Zoe Martin about the board deck feedback",
+      "requests": [
+        {
+          "timestamp": "2026-03-06 08:03:00",
+          "instructions": "Find Zoe Martin's latest email about the board deck feedback",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:zoe.martin@partner-mail.com board deck feedback\"}",
+          "result": "1 email: 'Board Deck Feedback' (thread T-4893)",
+          "response": "Found Zoe Martin's email 'Board Deck Feedback' (thread T-4893)."
+        },
+        {
+          "timestamp": "2026-03-09 09:03:00",
+          "instructions": "Draft a reply to Zoe Martin about the board deck feedback",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-4893\"}",
+          "result": "draft D-893 created",
+          "response": "Draft D-893 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Priya Shah Board Deck Feedback",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-03-08 05:31:00",
+          "instructions": "Find Priya Shah's latest email about the board deck feedback",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:priya.shah@partner-mail.com board deck feedback\"}",
+          "result": "1 email: 'Board Deck Feedback' (thread T-2553)",
+          "response": "Found Priya Shah's email 'Board Deck Feedback' (thread T-2553)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Coffee Subscription",
+      "description": "Tracking the coffee subscription",
+      "requests": [
+        {
+          "timestamp": "2026-03-09 02:42:00",
+          "instructions": "Track the coffee subscription",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"coffee subscription\"}",
+          "result": "order 7252 shipped",
+          "response": "Order 7252 shipped; arriving next week."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Julia Novak Performance Review",
+      "description": "Emails with Julia Novak about the performance review",
+      "requests": [
+        {
+          "timestamp": "2026-03-12 01:57:00",
+          "instructions": "Find Julia Novak's latest email about the performance review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:julia.novak@partner-mail.com performance review\"}",
+          "result": "1 email: 'Performance Review' (thread T-7477)",
+          "response": "Found Julia Novak's email 'Performance Review' (thread T-7477)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Passport Renewal Reminder",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-03-13 04:32:00",
+          "instructions": "Remind me about the passport renewal next month",
+          "tool": "create_trigger",
+          "args": "{\"when\": \"next month 09:00\"}",
+          "result": "trigger TR-11 created",
+          "response": "Reminder TR-11 set for the passport renewal."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Daniel Kim Offsite Planning",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-03-13 08:56:00",
+          "instructions": "Find Daniel Kim's latest email about the offsite planning",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:daniel.kim@partner-mail.com offsite planning\"}",
+          "result": "1 email: 'Offsite Planning' (thread T-9869)",
+          "response": "Found Daniel Kim's email 'Offsite Planning' (thread T-9869)."
+        },
+        {
+          "timestamp": "2026-03-16 09:56:00",
+          "instructions": "Draft a reply to Daniel Kim about the offsite planning",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-9869\"}",
+          "result": "draft D-869 created",
+          "response": "Draft D-869 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Zoe Martin Contract Questions",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-03-16 04:26:00",
+          "instructions": "Find Zoe Martin's latest email about the contract questions",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:zoe.martin@partner-mail.com contract questions\"}",
+          "result": "1 email: 'Contract Questions' (thread T-7873)",
+          "response": "Found Zoe Martin's email 'Contract Questions' (thread T-7873)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Globex Shipment Delay",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-03-18 02:57:00",
+          "instructions": "Find the latest Globex email about the shipment delay",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:globex.com shipment delay\"}",
+          "result": "1 email from ops@globex.com (Ref 8027)",
+          "response": "Found Globex's email about the shipment delay (ref 8027)."
+        },
+        {
+          "timestamp": "2026-03-21 03:57:00",
+          "instructions": "Follow up with Globex on the shipment delay",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@globex.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Globex."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "London Hotel Booking",
+      "description": "Hotel booking for the London trip",
+      "requests": [
+        {
+          "timestamp": "2026-03-19 03:03:00",
+          "instructions": "Find the London hotel booking confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"London hotel booking confirmation\"}",
+          "result": "British Airways confirmation 9762",
+          "response": "London hotel booking: confirmation 9762 (British Airways)."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Nina Petrov Q3 Report",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-03-19 03:27:00",
+          "instructions": "Find Nina Petrov's latest email about the q3 report",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:nina.petrov@partner-mail.com q3 report\"}",
+          "result": "1 email: 'Q3 Report' (thread T-5281)",
+          "response": "Found Nina Petrov's email 'Q3 Report' (thread T-5281)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Laura Gomez Contract Questions",
+      "description": "Emails with Laura Gomez about the contract questions",
+      "requests": [
+        {
+          "timestamp": "2026-03-21 01:02:00",
+          "instructions": "Find Laura Gomez's latest email about the contract questions",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:laura.gomez@partner-mail.com contract questions\"}",
+          "result": "1 email: 'Contract Questions' (thread T-4210)",
+          "response": "Found Laura Gomez's email 'Contract Questions' (thread T-4210)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Raj Mehta Q4 Forecast",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-03-24 08:55:00",
+          "instructions": "Find Raj Mehta's latest email about the q4 forecast",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:raj.mehta@partner-mail.com q4 forecast\"}",
+          "result": "1 email: 'Q4 Forecast' (thread T-4992)",
+          "response": "Found Raj Mehta's email 'Q4 Forecast' (thread T-4992)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Tom Wright Performance Review",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-03-30 07:19:00",
+          "instructions": "Find Tom Wright's latest email about the performance review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:tom.wright@partner-mail.com performance review\"}",
+          "result": "1 email: 'Performance Review' (thread T-9118)",
+          "response": "Found Tom Wright's email 'Performance Review' (thread T-9118)."
+        },
+        {
+          "timestamp": "2026-04-02 08:19:00",
+          "instructions": "Draft a reply to Tom Wright about the performance review",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-9118\"}",
+          "result": "draft D-118 created",
+          "response": "Draft D-118 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Aisha Bello Contract Questions",
+      "description": "Emails with Aisha Bello about the contract questions",
+      "requests": [
+        {
+          "timestamp": "2026-03-31 08:02:00",
+          "instructions": "Find Aisha Bello's latest email about the contract questions",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:aisha.bello@partner-mail.com contract questions\"}",
+          "result": "1 email: 'Contract Questions' (thread T-5489)",
+          "response": "Found Aisha Bello's email 'Contract Questions' (thread T-5489)."
+        },
+        {
+          "timestamp": "2026-04-03 09:02:00",
+          "instructions": "Draft a reply to Aisha Bello about the contract questions",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-5489\"}",
+          "result": "draft D-489 created",
+          "response": "Draft D-489 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Ben Carter Offsite Planning",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-04-01 05:23:00",
+          "instructions": "Find Ben Carter's latest email about the offsite planning",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:ben.carter@partner-mail.com offsite planning\"}",
+          "result": "1 email: 'Offsite Planning' (thread T-8447)",
+          "response": "Found Ben Carter's email 'Offsite Planning' (thread T-8447)."
+        },
+        {
+          "timestamp": "2026-04-04 06:23:00",
+          "instructions": "Draft a reply to Ben Carter about the offsite planning",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-8447\"}",
+          "result": "draft D-447 created",
+          "response": "Draft D-447 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Priya Shah 1:1 Notes",
+      "description": "Emails with Priya Shah about the 1:1 notes",
+      "requests": [
+        {
+          "timestamp": "2026-04-04 06:08:00",
+          "instructions": "Find Priya Shah's latest email about the 1:1 notes",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:priya.shah@partner-mail.com 1:1 notes\"}",
+          "result": "1 email: '1:1 Notes' (thread T-8655)",
+          "response": "Found Priya Shah's email '1:1 Notes' (thread T-8655)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Umbrella Logistics NDA Review",
+      "description": "Umbrella Logistics nda review",
+      "requests": [
+        {
+          "timestamp": "2026-04-05 06:17:00",
+          "instructions": "Find the latest Umbrella Logistics email about the nda review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:umbrellalogistics.com nda review\"}",
+          "result": "1 email from ops@umbrellalogistics.com (Ref 4864)",
+          "response": "Found Umbrella Logistics's email about the nda review (ref 4864)."
+        },
+        {
+          "timestamp": "2026-04-08 07:17:00",
+          "instructions": "Follow up with Umbrella Logistics on the nda review",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@umbrellalogistics.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Umbrella Logistics."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Julia Novak Offsite Planning",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-04-06 08:13:00",
+          "instructions": "Find Julia Novak's latest email about the offsite planning",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:julia.novak@partner-mail.com offsite planning\"}",
+          "result": "1 email: 'Offsite Planning' (thread T-4096)",
+          "response": "Found Julia Novak's email 'Offsite Planning' (thread T-4096)."
+        }
+      ],
+      "summary": "- Find Julia Novak's latest email about the offsite planning: Found Julia Novak's email 'Offsite Planning' (thread T-4096).",
+      "tier": 200
+    },
+    {
+      "name": "Grace Liu Offsite Planning",
+      "description": "Emails with Grace Liu about the offsite planning",
+      "requests": [
+        {
+          "timestamp": "2026-04-07 05:49:00",
+          "instructions": "Find Grace Liu's latest email about the offsite planning",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:grace.liu@partner-mail.com offsite planning\"}",
+          "result": "1 email: 'Offsite Planning' (thread T-7665)",
+          "response": "Found Grace Liu's email 'Offsite Planning' (thread T-7665)."
+        },
+        {
+          "timestamp": "2026-04-10 06:49:00",
+          "instructions": "Draft a reply to Grace Liu about the offsite planning",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-7665\"}",
+          "result": "draft D-665 created",
+          "response": "Draft D-665 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Tokyo Conference Registration",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-04-09 06:38:00",
+          "instructions": "Find the Tokyo conference registration confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Tokyo conference registration confirmation\"}",
+          "result": "Delta confirmation 3981",
+          "response": "Tokyo conference registration: confirmation 3981 (Delta)."
+        },
+        {
+          "timestamp": "2026-04-12 07:38:00",
+          "instructions": "Add the Tokyo conference registration to my calendar",
+          "tool": "calendar_add",
+          "args": "{\"title\": \"Tokyo conference registration\"}",
+          "result": "added",
+          "response": "Added to calendar."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Tom Wright 1:1 Notes",
+      "description": "Emails with Tom Wright about the 1:1 notes",
+      "requests": [
+        {
+          "timestamp": "2026-04-09 07:30:00",
+          "instructions": "Find Tom Wright's latest email about the 1:1 notes",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:tom.wright@partner-mail.com 1:1 notes\"}",
+          "result": "1 email: '1:1 Notes' (thread T-8581)",
+          "response": "Found Tom Wright's email '1:1 Notes' (thread T-8581)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Elena Rossi 1:1 Notes",
+      "description": "Emails with Elena Rossi about the 1:1 notes",
+      "requests": [
+        {
+          "timestamp": "2026-04-12 02:19:00",
+          "instructions": "Find Elena Rossi's latest email about the 1:1 notes",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:elena.rossi@partner-mail.com 1:1 notes\"}",
+          "result": "1 email: '1:1 Notes' (thread T-4242)",
+          "response": "Found Elena Rossi's email '1:1 Notes' (thread T-4242)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Laptop Order",
+      "description": "Tracking the laptop order",
+      "requests": [
+        {
+          "timestamp": "2026-04-14 07:00:00",
+          "instructions": "Track the laptop order",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"laptop order\"}",
+          "result": "order 4668 shipped",
+          "response": "Order 4668 shipped; arriving next week."
+        }
+      ],
+      "summary": "- Track the laptop order: Order 4668 shipped; arriving next week.",
+      "tier": 50
+    },
+    {
+      "name": "Doctor Checkup Reminder",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-04-14 08:12:00",
+          "instructions": "Remind me about the doctor checkup next month",
+          "tool": "create_trigger",
+          "args": "{\"when\": \"next month 09:00\"}",
+          "result": "trigger TR-82 created",
+          "response": "Reminder TR-82 set for the doctor checkup."
+        }
+      ],
+      "summary": "- Remind me about the doctor checkup next month: Reminder TR-82 set for the doctor checkup.",
+      "tier": 50
+    },
+    {
+      "name": "Paris Trip Flights",
+      "description": "Trip flights for the Paris trip",
+      "requests": [
+        {
+          "timestamp": "2026-04-17 08:14:00",
+          "instructions": "Find the Paris trip flights confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Paris trip flights confirmation\"}",
+          "result": "ANA confirmation 7596",
+          "response": "Paris trip flights: confirmation 7596 (ANA)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Laura Gomez Offsite Planning",
+      "description": "Emails with Laura Gomez about the offsite planning",
+      "requests": [
+        {
+          "timestamp": "2026-04-19 02:17:00",
+          "instructions": "Find Laura Gomez's latest email about the offsite planning",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:laura.gomez@partner-mail.com offsite planning\"}",
+          "result": "1 email: 'Offsite Planning' (thread T-4187)",
+          "response": "Found Laura Gomez's email 'Offsite Planning' (thread T-4187)."
+        }
+      ],
+      "summary": "- Find Laura Gomez's latest email about the offsite planning: Found Laura Gomez's email 'Offsite Planning' (thread T-4187).",
+      "tier": 200
+    },
+    {
+      "name": "Mateo Ruiz Board Deck Feedback",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-04-19 05:34:00",
+          "instructions": "Find Mateo Ruiz's latest email about the board deck feedback",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:mateo.ruiz@partner-mail.com board deck feedback\"}",
+          "result": "1 email: 'Board Deck Feedback' (thread T-2271)",
+          "response": "Found Mateo Ruiz's email 'Board Deck Feedback' (thread T-2271)."
+        },
+        {
+          "timestamp": "2026-04-22 06:34:00",
+          "instructions": "Draft a reply to Mateo Ruiz about the board deck feedback",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-2271\"}",
+          "result": "draft D-271 created",
+          "response": "Draft D-271 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Mateo Ruiz 1:1 Notes",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-04-19 07:25:00",
+          "instructions": "Find Mateo Ruiz's latest email about the 1:1 notes",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:mateo.ruiz@partner-mail.com 1:1 notes\"}",
+          "result": "1 email: '1:1 Notes' (thread T-7355)",
+          "response": "Found Mateo Ruiz's email '1:1 Notes' (thread T-7355)."
+        },
+        {
+          "timestamp": "2026-04-22 08:25:00",
+          "instructions": "Draft a reply to Mateo Ruiz about the 1:1 notes",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-7355\"}",
+          "result": "draft D-355 created",
+          "response": "Draft D-355 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Hooli Cloud Onboarding Paperwork",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-04-19 08:11:00",
+          "instructions": "Find the latest Hooli Cloud email about the onboarding paperwork",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:hoolicloud.com onboarding paperwork\"}",
+          "result": "1 email from ops@hoolicloud.com (Ref 9649)",
+          "response": "Found Hooli Cloud's email about the onboarding paperwork (ref 9649)."
+        },
+        {
+          "timestamp": "2026-04-22 09:11:00",
+          "instructions": "Follow up with Hooli Cloud on the onboarding paperwork",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@hoolicloud.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Hooli Cloud."
+        }
+      ],
+      "summary": "- Find the latest Hooli Cloud email about the onboarding paperwork: Found Hooli Cloud's email about the onboarding paperwork (ref 9649).\n- Follow up with Hooli Cloud on the onboarding paperwork: Follow-up sent to Hooli Cloud.",
+      "tier": 200
+    },
+    {
+      "name": "Olivia Brown Board Deck Feedback",
+      "description": "Emails with Olivia Brown about the board deck feedback",
+      "requests": [
+        {
+          "timestamp": "2026-04-20 02:06:00",
+          "instructions": "Find Olivia Brown's latest email about the board deck feedback",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:olivia.brown@partner-mail.com board deck feedback\"}",
+          "result": "1 email: 'Board Deck Feedback' (thread T-4356)",
+          "response": "Found Olivia Brown's email 'Board Deck Feedback' (thread T-4356)."
+        }
+      ],
+      "summary": "- Find Olivia Brown's latest email about the board deck feedback: Found Olivia Brown's email 'Board Deck Feedback' (thread T-4356).",
+      "tier": 50
+    },
+    {
+      "name": "Omar Haddad Q4 Forecast",
+      "description": "Emails with Omar Haddad about the q4 forecast",
+      "requests": [
+        {
+          "timestamp": "2026-04-21 03:52:00",
+          "instructions": "Find Omar Haddad's latest email about the q4 forecast",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:omar.haddad@partner-mail.com q4 forecast\"}",
+          "result": "1 email: 'Q4 Forecast' (thread T-2476)",
+          "response": "Found Omar Haddad's email 'Q4 Forecast' (thread T-2476)."
+        }
+      ],
+      "summary": "- Find Omar Haddad's latest email about the q4 forecast: Found Omar Haddad's email 'Q4 Forecast' (thread T-2476).",
+      "tier": 200
+    },
+    {
+      "name": "Zoe Martin Performance Review",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-04-21 07:35:00",
+          "instructions": "Find Zoe Martin's latest email about the performance review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:zoe.martin@partner-mail.com performance review\"}",
+          "result": "1 email: 'Performance Review' (thread T-9530)",
+          "response": "Found Zoe Martin's email 'Performance Review' (thread T-9530)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Kenji Sato Q3 Report",
+      "description": "Emails with Kenji Sato about the q3 report",
+      "requests": [
+        {
+          "timestamp": "2026-04-22 03:47:00",
+          "instructions": "Find Kenji Sato's latest email about the q3 report",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:kenji.sato@partner-mail.com q3 report\"}",
+          "result": "1 email: 'Q3 Report' (thread T-1623)",
+          "response": "Found Kenji Sato's email 'Q3 Report' (thread T-1623)."
+        },
+        {
+          "timestamp": "2026-04-25 04:47:00",
+          "instructions": "Draft a reply to Kenji Sato about the q3 report",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-1623\"}",
+          "result": "draft D-623 created",
+          "response": "Draft D-623 created; not sent."
+        }
+      ],
+      "summary": "- Find Kenji Sato's latest email about the q3 report: Found Kenji Sato's email 'Q3 Report' (thread T-1623).\n- Draft a reply to Kenji Sato about the q3 report: Draft D-623 created; not sent.",
+      "tier": 200
+    },
+    {
+      "name": "Munich Visa Appointment",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-04-23 05:21:00",
+          "instructions": "Find the Munich visa appointment confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Munich visa appointment confirmation\"}",
+          "result": "ANA confirmation 2338",
+          "response": "Munich visa appointment: confirmation 2338 (ANA)."
+        }
+      ],
+      "summary": "- Find the Munich visa appointment confirmation: Munich visa appointment: confirmation 2338 (ANA).",
+      "tier": 200
+    },
+    {
+      "name": "Seoul Trip Flights",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-04-25 03:22:00",
+          "instructions": "Find the Seoul trip flights confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Seoul trip flights confirmation\"}",
+          "result": "ANA confirmation 1595",
+          "response": "Seoul trip flights: confirmation 1595 (ANA)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Stark Supplies Pricing Quote",
+      "description": "Stark Supplies pricing quote",
+      "requests": [
+        {
+          "timestamp": "2026-04-28 08:35:00",
+          "instructions": "Find the latest Stark Supplies email about the pricing quote",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:starksupplies.com pricing quote\"}",
+          "result": "1 email from ops@starksupplies.com (Ref 9780)",
+          "response": "Found Stark Supplies's email about the pricing quote (ref 9780)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Ben Carter Board Deck Feedback",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-04-29 08:37:00",
+          "instructions": "Find Ben Carter's latest email about the board deck feedback",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:ben.carter@partner-mail.com board deck feedback\"}",
+          "result": "1 email: 'Board Deck Feedback' (thread T-6919)",
+          "response": "Found Ben Carter's email 'Board Deck Feedback' (thread T-6919)."
+        },
+        {
+          "timestamp": "2026-05-02 09:37:00",
+          "instructions": "Draft a reply to Ben Carter about the board deck feedback",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-6919\"}",
+          "result": "draft D-919 created",
+          "response": "Draft D-919 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Austin Hotel Booking",
+      "description": "Hotel booking for the Austin trip",
+      "requests": [
+        {
+          "timestamp": "2026-05-02 01:13:00",
+          "instructions": "Find the Austin hotel booking confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Austin hotel booking confirmation\"}",
+          "result": "Delta confirmation 7907",
+          "response": "Austin hotel booking: confirmation 7907 (Delta)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Soylent Foods Invoices",
+      "description": "Soylent Foods invoices",
+      "requests": [
+        {
+          "timestamp": "2026-05-03 07:37:00",
+          "instructions": "Find the latest Soylent Foods email about the invoices",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:soylentfoods.com invoices\"}",
+          "result": "1 email from ops@soylentfoods.com (Ref 5003)",
+          "response": "Found Soylent Foods's email about the invoices (ref 5003)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Hannah Weber Offsite Planning",
+      "description": "Emails with Hannah Weber about the offsite planning",
+      "requests": [
+        {
+          "timestamp": "2026-05-05 08:21:00",
+          "instructions": "Find Hannah Weber's latest email about the offsite planning",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:hannah.weber@partner-mail.com offsite planning\"}",
+          "result": "1 email: 'Offsite Planning' (thread T-1690)",
+          "response": "Found Hannah Weber's email 'Offsite Planning' (thread T-1690)."
+        }
+      ],
+      "summary": "- Find Hannah Weber's latest email about the offsite planning: Found Hannah Weber's email 'Offsite Planning' (thread T-1690).",
+      "tier": 200
+    },
+    {
+      "name": "Daniel Kim Board Deck Feedback",
+      "description": "Emails with Daniel Kim about the board deck feedback",
+      "requests": [
+        {
+          "timestamp": "2026-05-06 05:49:00",
+          "instructions": "Find Daniel Kim's latest email about the board deck feedback",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:daniel.kim@partner-mail.com board deck feedback\"}",
+          "result": "1 email: 'Board Deck Feedback' (thread T-1728)",
+          "response": "Found Daniel Kim's email 'Board Deck Feedback' (thread T-1728)."
+        },
+        {
+          "timestamp": "2026-05-09 06:49:00",
+          "instructions": "Draft a reply to Daniel Kim about the board deck feedback",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-1728\"}",
+          "result": "draft D-728 created",
+          "response": "Draft D-728 created; not sent."
+        }
+      ],
+      "summary": "- Find Daniel Kim's latest email about the board deck feedback: Found Daniel Kim's email 'Board Deck Feedback' (thread T-1728).\n- Draft a reply to Daniel Kim about the board deck feedback: Draft D-728 created; not sent.",
+      "tier": 50
+    },
+    {
+      "name": "Amazon Return",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-05-07 04:32:00",
+          "instructions": "Track the amazon return",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"amazon return\"}",
+          "result": "order 9456 shipped",
+          "response": "Order 9456 shipped; arriving next week."
+        }
+      ],
+      "summary": "- Track the amazon return: Order 9456 shipped; arriving next week.",
+      "tier": 200
+    },
+    {
+      "name": "Laura Gomez Performance Review",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-05-08 08:28:00",
+          "instructions": "Find Laura Gomez's latest email about the performance review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:laura.gomez@partner-mail.com performance review\"}",
+          "result": "1 email: 'Performance Review' (thread T-3231)",
+          "response": "Found Laura Gomez's email 'Performance Review' (thread T-3231)."
+        },
+        {
+          "timestamp": "2026-05-11 09:28:00",
+          "instructions": "Draft a reply to Laura Gomez about the performance review",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-3231\"}",
+          "result": "draft D-231 created",
+          "response": "Draft D-231 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Omar Haddad Performance Review",
+      "description": "Emails with Omar Haddad about the performance review",
+      "requests": [
+        {
+          "timestamp": "2026-05-09 04:04:00",
+          "instructions": "Find Omar Haddad's latest email about the performance review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:omar.haddad@partner-mail.com performance review\"}",
+          "result": "1 email: 'Performance Review' (thread T-8410)",
+          "response": "Found Omar Haddad's email 'Performance Review' (thread T-8410)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Cyberdyne Hardware Pricing Quote",
+      "description": "Cyberdyne Hardware pricing quote",
+      "requests": [
+        {
+          "timestamp": "2026-05-10 04:57:00",
+          "instructions": "Find the latest Cyberdyne Hardware email about the pricing quote",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:cyberdynehardware.com pricing quote\"}",
+          "result": "1 email from ops@cyberdynehardware.com (Ref 6964)",
+          "response": "Found Cyberdyne Hardware's email about the pricing quote (ref 6964)."
+        }
+      ],
+      "summary": "- Find the latest Cyberdyne Hardware email about the pricing quote: Found Cyberdyne Hardware's email about the pricing quote (ref 6964).",
+      "tier": 200
+    },
+    {
+      "name": "Yoga Class Reminder",
+      "description": "Reminders for the yoga class",
+      "requests": [
+        {
+          "timestamp": "2026-05-12 06:05:00",
+          "instructions": "Remind me about the yoga class next month",
+          "tool": "create_trigger",
+          "args": "{\"when\": \"next month 09:00\"}",
+          "result": "trigger TR-8 created",
+          "response": "Reminder TR-8 set for the yoga class."
+        }
+      ],
+      "summary": "- Remind me about the yoga class next month: Reminder TR-8 set for the yoga class.",
+      "tier": 200
+    },
+    {
+      "name": "Soylent Foods Pricing Quote",
+      "description": "Soylent Foods pricing quote",
+      "requests": [
+        {
+          "timestamp": "2026-05-13 04:11:00",
+          "instructions": "Find the latest Soylent Foods email about the pricing quote",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:soylentfoods.com pricing quote\"}",
+          "result": "1 email from ops@soylentfoods.com (Ref 8673)",
+          "response": "Found Soylent Foods's email about the pricing quote (ref 8673)."
+        }
+      ],
+      "summary": "- Find the latest Soylent Foods email about the pricing quote: Found Soylent Foods's email about the pricing quote (ref 8673).",
+      "tier": 200
+    },
+    {
+      "name": "Kenji Sato 1:1 Notes",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-05-14 02:05:00",
+          "instructions": "Find Kenji Sato's latest email about the 1:1 notes",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:kenji.sato@partner-mail.com 1:1 notes\"}",
+          "result": "1 email: '1:1 Notes' (thread T-6483)",
+          "response": "Found Kenji Sato's email '1:1 Notes' (thread T-6483)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Vandelay Imports Shipment Delay",
+      "description": "Vandelay Imports shipment delay",
+      "requests": [
+        {
+          "timestamp": "2026-05-15 06:35:00",
+          "instructions": "Find the latest Vandelay Imports email about the shipment delay",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:vandelayimports.com shipment delay\"}",
+          "result": "1 email from ops@vandelayimports.com (Ref 4366)",
+          "response": "Found Vandelay Imports's email about the shipment delay (ref 4366)."
+        },
+        {
+          "timestamp": "2026-05-18 07:35:00",
+          "instructions": "Follow up with Vandelay Imports on the shipment delay",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@vandelayimports.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Vandelay Imports."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Tyrell Labs Pricing Quote",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-05-17 04:57:00",
+          "instructions": "Find the latest Tyrell Labs email about the pricing quote",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:tyrelllabs.com pricing quote\"}",
+          "result": "1 email from ops@tyrelllabs.com (Ref 4387)",
+          "response": "Found Tyrell Labs's email about the pricing quote (ref 4387)."
+        },
+        {
+          "timestamp": "2026-05-20 05:57:00",
+          "instructions": "Follow up with Tyrell Labs on the pricing quote",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@tyrelllabs.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Tyrell Labs."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Lucas Silva 1:1 Notes",
+      "description": "Emails with Lucas Silva about the 1:1 notes",
+      "requests": [
+        {
+          "timestamp": "2026-05-20 07:05:00",
+          "instructions": "Find Lucas Silva's latest email about the 1:1 notes",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:lucas.silva@partner-mail.com 1:1 notes\"}",
+          "result": "1 email: '1:1 Notes' (thread T-7904)",
+          "response": "Found Lucas Silva's email '1:1 Notes' (thread T-7904)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Grace Liu Board Deck Feedback",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-05-21 06:55:00",
+          "instructions": "Find Grace Liu's latest email about the board deck feedback",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:grace.liu@partner-mail.com board deck feedback\"}",
+          "result": "1 email: 'Board Deck Feedback' (thread T-2905)",
+          "response": "Found Grace Liu's email 'Board Deck Feedback' (thread T-2905)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Chen Wei Budget Review",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-05-21 09:11:00",
+          "instructions": "Find Chen Wei's latest email about the budget review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:chen.wei@partner-mail.com budget review\"}",
+          "result": "1 email: 'Budget Review' (thread T-9672)",
+          "response": "Found Chen Wei's email 'Budget Review' (thread T-9672)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Hooli Cloud Contract Renewal",
+      "description": "Hooli Cloud contract renewal",
+      "requests": [
+        {
+          "timestamp": "2026-05-24 08:55:00",
+          "instructions": "Find the latest Hooli Cloud email about the contract renewal",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:hoolicloud.com contract renewal\"}",
+          "result": "1 email from ops@hoolicloud.com (Ref 5754)",
+          "response": "Found Hooli Cloud's email about the contract renewal (ref 5754)."
+        },
+        {
+          "timestamp": "2026-05-27 09:55:00",
+          "instructions": "Follow up with Hooli Cloud on the contract renewal",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@hoolicloud.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Hooli Cloud."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Kenji Sato Q4 Forecast",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-05-25 05:28:00",
+          "instructions": "Find Kenji Sato's latest email about the q4 forecast",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:kenji.sato@partner-mail.com q4 forecast\"}",
+          "result": "1 email: 'Q4 Forecast' (thread T-7152)",
+          "response": "Found Kenji Sato's email 'Q4 Forecast' (thread T-7152)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Tom Wright Contract Questions",
+      "description": "Emails with Tom Wright about the contract questions",
+      "requests": [
+        {
+          "timestamp": "2026-05-26 05:50:00",
+          "instructions": "Find Tom Wright's latest email about the contract questions",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:tom.wright@partner-mail.com contract questions\"}",
+          "result": "1 email: 'Contract Questions' (thread T-4318)",
+          "response": "Found Tom Wright's email 'Contract Questions' (thread T-4318)."
+        },
+        {
+          "timestamp": "2026-05-29 06:50:00",
+          "instructions": "Draft a reply to Tom Wright about the contract questions",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-4318\"}",
+          "result": "draft D-318 created",
+          "response": "Draft D-318 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Mateo Ruiz Q4 Forecast",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-05-28 01:04:00",
+          "instructions": "Find Mateo Ruiz's latest email about the q4 forecast",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:mateo.ruiz@partner-mail.com q4 forecast\"}",
+          "result": "1 email: 'Q4 Forecast' (thread T-6320)",
+          "response": "Found Mateo Ruiz's email 'Q4 Forecast' (thread T-6320)."
+        },
+        {
+          "timestamp": "2026-05-31 02:04:00",
+          "instructions": "Draft a reply to Mateo Ruiz about the q4 forecast",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-6320\"}",
+          "result": "draft D-320 created",
+          "response": "Draft D-320 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Mateo Ruiz Contract Questions",
+      "description": "Emails with Mateo Ruiz about the contract questions",
+      "requests": [
+        {
+          "timestamp": "2026-05-30 01:31:00",
+          "instructions": "Find Mateo Ruiz's latest email about the contract questions",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:mateo.ruiz@partner-mail.com contract questions\"}",
+          "result": "1 email: 'Contract Questions' (thread T-3904)",
+          "response": "Found Mateo Ruiz's email 'Contract Questions' (thread T-3904)."
+        },
+        {
+          "timestamp": "2026-06-02 02:31:00",
+          "instructions": "Draft a reply to Mateo Ruiz about the contract questions",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-3904\"}",
+          "result": "draft D-904 created",
+          "response": "Draft D-904 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Umbrella Logistics Shipment Delay",
+      "description": "Umbrella Logistics shipment delay",
+      "requests": [
+        {
+          "timestamp": "2026-05-31 01:03:00",
+          "instructions": "Find the latest Umbrella Logistics email about the shipment delay",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:umbrellalogistics.com shipment delay\"}",
+          "result": "1 email from ops@umbrellalogistics.com (Ref 3547)",
+          "response": "Found Umbrella Logistics's email about the shipment delay (ref 3547)."
+        },
+        {
+          "timestamp": "2026-06-03 02:03:00",
+          "instructions": "Follow up with Umbrella Logistics on the shipment delay",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@umbrellalogistics.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Umbrella Logistics."
+        }
+      ],
+      "summary": "- Find the latest Umbrella Logistics email about the shipment delay: Found Umbrella Logistics's email about the shipment delay (ref 3547).\n- Follow up with Umbrella Logistics on the shipment delay: Follow-up sent to Umbrella Logistics.",
+      "tier": 200
+    },
+    {
+      "name": "Olivia Brown Performance Review",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-05-31 03:04:00",
+          "instructions": "Find Olivia Brown's latest email about the performance review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:olivia.brown@partner-mail.com performance review\"}",
+          "result": "1 email: 'Performance Review' (thread T-3153)",
+          "response": "Found Olivia Brown's email 'Performance Review' (thread T-3153)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Julia Novak Q3 Report",
+      "description": "Emails with Julia Novak about the q3 report",
+      "requests": [
+        {
+          "timestamp": "2026-06-01 01:05:00",
+          "instructions": "Find Julia Novak's latest email about the q3 report",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:julia.novak@partner-mail.com q3 report\"}",
+          "result": "1 email: 'Q3 Report' (thread T-1986)",
+          "response": "Found Julia Novak's email 'Q3 Report' (thread T-1986)."
+        },
+        {
+          "timestamp": "2026-06-04 02:05:00",
+          "instructions": "Draft a reply to Julia Novak about the q3 report",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-1986\"}",
+          "result": "draft D-986 created",
+          "response": "Draft D-986 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Laura Gomez Budget Review",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-06-01 03:51:00",
+          "instructions": "Find Laura Gomez's latest email about the budget review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:laura.gomez@partner-mail.com budget review\"}",
+          "result": "1 email: 'Budget Review' (thread T-5930)",
+          "response": "Found Laura Gomez's email 'Budget Review' (thread T-5930)."
+        },
+        {
+          "timestamp": "2026-06-04 04:51:00",
+          "instructions": "Draft a reply to Laura Gomez about the budget review",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-5930\"}",
+          "result": "draft D-930 created",
+          "response": "Draft D-930 created; not sent."
+        }
+      ],
+      "summary": "- Find Laura Gomez's latest email about the budget review: Found Laura Gomez's email 'Budget Review' (thread T-5930).\n- Draft a reply to Laura Gomez about the budget review: Draft D-930 created; not sent.",
+      "tier": 200
+    },
+    {
+      "name": "Olivia Brown Contract Questions",
+      "description": "Emails with Olivia Brown about the contract questions",
+      "requests": [
+        {
+          "timestamp": "2026-06-01 05:23:00",
+          "instructions": "Find Olivia Brown's latest email about the contract questions",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:olivia.brown@partner-mail.com contract questions\"}",
+          "result": "1 email: 'Contract Questions' (thread T-6695)",
+          "response": "Found Olivia Brown's email 'Contract Questions' (thread T-6695)."
+        },
+        {
+          "timestamp": "2026-06-04 06:23:00",
+          "instructions": "Draft a reply to Olivia Brown about the contract questions",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-6695\"}",
+          "result": "draft D-695 created",
+          "response": "Draft D-695 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Lisbon Visa Appointment",
+      "description": "Visa appointment for the Lisbon trip",
+      "requests": [
+        {
+          "timestamp": "2026-06-06 08:36:00",
+          "instructions": "Find the Lisbon visa appointment confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Lisbon visa appointment confirmation\"}",
+          "result": "Delta confirmation 7627",
+          "response": "Lisbon visa appointment: confirmation 7627 (Delta)."
+        },
+        {
+          "timestamp": "2026-06-09 09:36:00",
+          "instructions": "Add the Lisbon visa appointment to my calendar",
+          "tool": "calendar_add",
+          "args": "{\"title\": \"Lisbon visa appointment\"}",
+          "result": "added",
+          "response": "Added to calendar."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Hannah Weber Performance Review",
+      "description": "Emails with Hannah Weber about the performance review",
+      "requests": [
+        {
+          "timestamp": "2026-06-08 02:39:00",
+          "instructions": "Find Hannah Weber's latest email about the performance review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:hannah.weber@partner-mail.com performance review\"}",
+          "result": "1 email: 'Performance Review' (thread T-1583)",
+          "response": "Found Hannah Weber's email 'Performance Review' (thread T-1583)."
+        }
+      ],
+      "summary": "- Find Hannah Weber's latest email about the performance review: Found Hannah Weber's email 'Performance Review' (thread T-1583).",
+      "tier": 200
+    },
+    {
+      "name": "Raj Mehta Q3 Report",
+      "description": "Emails with Raj Mehta about the q3 report",
+      "requests": [
+        {
+          "timestamp": "2026-06-09 05:23:00",
+          "instructions": "Find Raj Mehta's latest email about the q3 report",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:raj.mehta@partner-mail.com q3 report\"}",
+          "result": "1 email: 'Q3 Report' (thread T-1966)",
+          "response": "Found Raj Mehta's email 'Q3 Report' (thread T-1966)."
+        },
+        {
+          "timestamp": "2026-06-12 06:23:00",
+          "instructions": "Draft a reply to Raj Mehta about the q3 report",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-1966\"}",
+          "result": "draft D-966 created",
+          "response": "Draft D-966 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Kenji Sato Offsite Planning",
+      "description": "Emails with Kenji Sato about the offsite planning",
+      "requests": [
+        {
+          "timestamp": "2026-06-10 08:48:00",
+          "instructions": "Find Kenji Sato's latest email about the offsite planning",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:kenji.sato@partner-mail.com offsite planning\"}",
+          "result": "1 email: 'Offsite Planning' (thread T-3322)",
+          "response": "Found Kenji Sato's email 'Offsite Planning' (thread T-3322)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Aisha Bello 1:1 Notes",
+      "description": "Emails with Aisha Bello about the 1:1 notes",
+      "requests": [
+        {
+          "timestamp": "2026-06-13 00:53:00",
+          "instructions": "Find Aisha Bello's latest email about the 1:1 notes",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:aisha.bello@partner-mail.com 1:1 notes\"}",
+          "result": "1 email: '1:1 Notes' (thread T-2932)",
+          "response": "Found Aisha Bello's email '1:1 Notes' (thread T-2932)."
+        },
+        {
+          "timestamp": "2026-06-16 01:53:00",
+          "instructions": "Draft a reply to Aisha Bello about the 1:1 notes",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-2932\"}",
+          "result": "draft D-932 created",
+          "response": "Draft D-932 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Nina Petrov Contract Questions",
+      "description": "Emails with Nina Petrov about the contract questions",
+      "requests": [
+        {
+          "timestamp": "2026-06-13 02:32:00",
+          "instructions": "Find Nina Petrov's latest email about the contract questions",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:nina.petrov@partner-mail.com contract questions\"}",
+          "result": "1 email: 'Contract Questions' (thread T-1022)",
+          "response": "Found Nina Petrov's email 'Contract Questions' (thread T-1022)."
+        }
+      ],
+      "summary": "- Find Nina Petrov's latest email about the contract questions: Found Nina Petrov's email 'Contract Questions' (thread T-1022).",
+      "tier": 200
+    },
+    {
+      "name": "Tyrell Labs Invoices",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-06-14 03:27:00",
+          "instructions": "Find the latest Tyrell Labs email about the invoices",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:tyrelllabs.com invoices\"}",
+          "result": "1 email from ops@tyrelllabs.com (Ref 8743)",
+          "response": "Found Tyrell Labs's email about the invoices (ref 8743)."
+        },
+        {
+          "timestamp": "2026-06-17 04:27:00",
+          "instructions": "Follow up with Tyrell Labs on the invoices",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@tyrelllabs.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Tyrell Labs."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Hooli Cloud Invoices",
+      "description": "Hooli Cloud invoices",
+      "requests": [
+        {
+          "timestamp": "2026-06-18 06:33:00",
+          "instructions": "Find the latest Hooli Cloud email about the invoices",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:hoolicloud.com invoices\"}",
+          "result": "1 email from ops@hoolicloud.com (Ref 4281)",
+          "response": "Found Hooli Cloud's email about the invoices (ref 4281)."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Raj Mehta Contract Questions",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-06-19 09:15:00",
+          "instructions": "Find Raj Mehta's latest email about the contract questions",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:raj.mehta@partner-mail.com contract questions\"}",
+          "result": "1 email: 'Contract Questions' (thread T-4577)",
+          "response": "Found Raj Mehta's email 'Contract Questions' (thread T-4577)."
+        }
+      ],
+      "summary": "- Find Raj Mehta's latest email about the contract questions: Found Raj Mehta's email 'Contract Questions' (thread T-4577).",
+      "tier": 200
+    },
+    {
+      "name": "Mom Birthday Gift",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-06-20 18:30:00",
+          "instructions": "Track the order for mom's birthday gift (ceramic vase from Etsy)",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Etsy order vase\"}",
+          "result": "order E-55120 shipped, arriving Jun 27",
+          "response": "Etsy order E-55120 shipped; arriving Jun 27."
+        }
+      ],
+      "summary": "",
+      "tier": 10
+    },
+    {
+      "name": "Nina Petrov Q4 Forecast",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-06-22 08:48:00",
+          "instructions": "Find Nina Petrov's latest email about the q4 forecast",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:nina.petrov@partner-mail.com q4 forecast\"}",
+          "result": "1 email: 'Q4 Forecast' (thread T-1364)",
+          "response": "Found Nina Petrov's email 'Q4 Forecast' (thread T-1364)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Ben Carter 1:1 Notes",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-06-27 04:39:00",
+          "instructions": "Find Ben Carter's latest email about the 1:1 notes",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:ben.carter@partner-mail.com 1:1 notes\"}",
+          "result": "1 email: '1:1 Notes' (thread T-1812)",
+          "response": "Found Ben Carter's email '1:1 Notes' (thread T-1812)."
+        },
+        {
+          "timestamp": "2026-06-30 05:39:00",
+          "instructions": "Draft a reply to Ben Carter about the 1:1 notes",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-1812\"}",
+          "result": "draft D-812 created",
+          "response": "Draft D-812 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Hannah Weber Contract Questions",
+      "description": "Emails with Hannah Weber about the contract questions",
+      "requests": [
+        {
+          "timestamp": "2026-06-29 03:16:00",
+          "instructions": "Find Hannah Weber's latest email about the contract questions",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:hannah.weber@partner-mail.com contract questions\"}",
+          "result": "1 email: 'Contract Questions' (thread T-4309)",
+          "response": "Found Hannah Weber's email 'Contract Questions' (thread T-4309)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Soylent Foods NDA Review",
+      "description": "Soylent Foods nda review",
+      "requests": [
+        {
+          "timestamp": "2026-06-29 06:22:00",
+          "instructions": "Find the latest Soylent Foods email about the nda review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:soylentfoods.com nda review\"}",
+          "result": "1 email from ops@soylentfoods.com (Ref 3635)",
+          "response": "Found Soylent Foods's email about the nda review (ref 3635)."
+        },
+        {
+          "timestamp": "2026-07-02 07:22:00",
+          "instructions": "Follow up with Soylent Foods on the nda review",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@soylentfoods.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Soylent Foods."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Daniel Kim Budget Review",
+      "description": "Emails with Daniel Kim about the budget review",
+      "requests": [
+        {
+          "timestamp": "2026-06-30 02:29:00",
+          "instructions": "Find Daniel Kim's latest email about the budget review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:daniel.kim@partner-mail.com budget review\"}",
+          "result": "1 email: 'Budget Review' (thread T-9900)",
+          "response": "Found Daniel Kim's email 'Budget Review' (thread T-9900)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Grace Liu Q3 Report",
+      "description": "Emails with Grace Liu about the q3 report",
+      "requests": [
+        {
+          "timestamp": "2026-06-30 05:00:00",
+          "instructions": "Find Grace Liu's latest email about the q3 report",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:grace.liu@partner-mail.com q3 report\"}",
+          "result": "1 email: 'Q3 Report' (thread T-8786)",
+          "response": "Found Grace Liu's email 'Q3 Report' (thread T-8786)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Marcus Lee Performance Review",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-03 09:41:00",
+          "instructions": "Find Marcus Lee's latest email about the performance review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:marcus.lee@partner-mail.com performance review\"}",
+          "result": "1 email: 'Performance Review' (thread T-5319)",
+          "response": "Found Marcus Lee's email 'Performance Review' (thread T-5319)."
+        },
+        {
+          "timestamp": "2026-07-06 10:41:00",
+          "instructions": "Draft a reply to Marcus Lee about the performance review",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-5319\"}",
+          "result": "draft D-319 created",
+          "response": "Draft D-319 created; not sent."
+        }
+      ],
+      "summary": "- Find Marcus Lee's latest email about the performance review: Found Marcus Lee's email 'Performance Review' (thread T-5319).\n- Draft a reply to Marcus Lee about the performance review: Draft D-319 created; not sent.",
+      "tier": 200
+    },
+    {
+      "name": "Hooli Cloud Shipment Delay",
+      "description": "Hooli Cloud shipment delay",
+      "requests": [
+        {
+          "timestamp": "2026-07-04 03:03:00",
+          "instructions": "Find the latest Hooli Cloud email about the shipment delay",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:hoolicloud.com shipment delay\"}",
+          "result": "1 email from ops@hoolicloud.com (Ref 4105)",
+          "response": "Found Hooli Cloud's email about the shipment delay (ref 4105)."
+        },
+        {
+          "timestamp": "2026-07-07 04:03:00",
+          "instructions": "Follow up with Hooli Cloud on the shipment delay",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@hoolicloud.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Hooli Cloud."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Hooli Cloud Pricing Quote",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-04 08:30:00",
+          "instructions": "Find the latest Hooli Cloud email about the pricing quote",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:hoolicloud.com pricing quote\"}",
+          "result": "1 email from ops@hoolicloud.com (Ref 6822)",
+          "response": "Found Hooli Cloud's email about the pricing quote (ref 6822)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Julia Novak Contract Questions",
+      "description": "Emails with Julia Novak about the contract questions",
+      "requests": [
+        {
+          "timestamp": "2026-07-06 01:26:00",
+          "instructions": "Find Julia Novak's latest email about the contract questions",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:julia.novak@partner-mail.com contract questions\"}",
+          "result": "1 email: 'Contract Questions' (thread T-9456)",
+          "response": "Found Julia Novak's email 'Contract Questions' (thread T-9456)."
+        },
+        {
+          "timestamp": "2026-07-09 02:26:00",
+          "instructions": "Draft a reply to Julia Novak about the contract questions",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-9456\"}",
+          "result": "draft D-456 created",
+          "response": "Draft D-456 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Lisbon Hotel Booking",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-06 02:43:00",
+          "instructions": "Find the Lisbon hotel booking confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Lisbon hotel booking confirmation\"}",
+          "result": "ANA confirmation 7207",
+          "response": "Lisbon hotel booking: confirmation 7207 (ANA)."
+        },
+        {
+          "timestamp": "2026-07-09 03:43:00",
+          "instructions": "Add the Lisbon hotel booking to my calendar",
+          "tool": "calendar_add",
+          "args": "{\"title\": \"Lisbon hotel booking\"}",
+          "result": "added",
+          "response": "Added to calendar."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Ben Carter Q3 Report",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-07 03:22:00",
+          "instructions": "Find Ben Carter's latest email about the q3 report",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:ben.carter@partner-mail.com q3 report\"}",
+          "result": "1 email: 'Q3 Report' (thread T-9363)",
+          "response": "Found Ben Carter's email 'Q3 Report' (thread T-9363)."
+        },
+        {
+          "timestamp": "2026-07-10 04:22:00",
+          "instructions": "Draft a reply to Ben Carter about the q3 report",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-9363\"}",
+          "result": "draft D-363 created",
+          "response": "Draft D-363 created; not sent."
+        }
+      ],
+      "summary": "- Find Ben Carter's latest email about the q3 report: Found Ben Carter's email 'Q3 Report' (thread T-9363).\n- Draft a reply to Ben Carter about the q3 report: Draft D-363 created; not sent.",
+      "tier": 200
+    },
+    {
+      "name": "Lisbon Conference Registration",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-07 03:23:00",
+          "instructions": "Find the Lisbon conference registration confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Lisbon conference registration confirmation\"}",
+          "result": "British Airways confirmation 7631",
+          "response": "Lisbon conference registration: confirmation 7631 (British Airways)."
+        },
+        {
+          "timestamp": "2026-07-10 04:23:00",
+          "instructions": "Add the Lisbon conference registration to my calendar",
+          "tool": "calendar_add",
+          "args": "{\"title\": \"Lisbon conference registration\"}",
+          "result": "added",
+          "response": "Added to calendar."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Raj Mehta Board Deck Feedback",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-07 04:42:00",
+          "instructions": "Find Raj Mehta's latest email about the board deck feedback",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:raj.mehta@partner-mail.com board deck feedback\"}",
+          "result": "1 email: 'Board Deck Feedback' (thread T-5236)",
+          "response": "Found Raj Mehta's email 'Board Deck Feedback' (thread T-5236)."
+        },
+        {
+          "timestamp": "2026-07-10 05:42:00",
+          "instructions": "Draft a reply to Raj Mehta about the board deck feedback",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-5236\"}",
+          "result": "draft D-236 created",
+          "response": "Draft D-236 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Tom Wright Q3 Report",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-07 07:13:00",
+          "instructions": "Find Tom Wright's latest email about the q3 report",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:tom.wright@partner-mail.com q3 report\"}",
+          "result": "1 email: 'Q3 Report' (thread T-5661)",
+          "response": "Found Tom Wright's email 'Q3 Report' (thread T-5661)."
+        }
+      ],
+      "summary": "- Find Tom Wright's latest email about the q3 report: Found Tom Wright's email 'Q3 Report' (thread T-5661).",
+      "tier": 200
+    },
+    {
+      "name": "Initech Invoices",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-10 07:06:00",
+          "instructions": "Find the latest Initech email about the invoices",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:initech.com invoices\"}",
+          "result": "1 email from ops@initech.com (Ref 2893)",
+          "response": "Found Initech's email about the invoices (ref 2893)."
+        },
+        {
+          "timestamp": "2026-07-13 08:06:00",
+          "instructions": "Follow up with Initech on the invoices",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@initech.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Initech."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Julia Novak Q4 Forecast",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-11 08:20:00",
+          "instructions": "Find Julia Novak's latest email about the q4 forecast",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:julia.novak@partner-mail.com q4 forecast\"}",
+          "result": "1 email: 'Q4 Forecast' (thread T-4865)",
+          "response": "Found Julia Novak's email 'Q4 Forecast' (thread T-4865)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Chen Wei Offsite Planning",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-12 05:38:00",
+          "instructions": "Find Chen Wei's latest email about the offsite planning",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:chen.wei@partner-mail.com offsite planning\"}",
+          "result": "1 email: 'Offsite Planning' (thread T-1303)",
+          "response": "Found Chen Wei's email 'Offsite Planning' (thread T-1303)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Austin Visa Appointment",
+      "description": "Visa appointment for the Austin trip",
+      "requests": [
+        {
+          "timestamp": "2026-07-13 00:31:00",
+          "instructions": "Find the Austin visa appointment confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Austin visa appointment confirmation\"}",
+          "result": "TAP confirmation 9252",
+          "response": "Austin visa appointment: confirmation 9252 (TAP)."
+        }
+      ],
+      "summary": "- Find the Austin visa appointment confirmation: Austin visa appointment: confirmation 9252 (TAP).",
+      "tier": 200
+    },
+    {
+      "name": "Aisha Bello Board Deck Feedback",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-14 08:30:00",
+          "instructions": "Find Aisha Bello's latest email about the board deck feedback",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:aisha.bello@partner-mail.com board deck feedback\"}",
+          "result": "1 email: 'Board Deck Feedback' (thread T-6150)",
+          "response": "Found Aisha Bello's email 'Board Deck Feedback' (thread T-6150)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Marcus Lee Budget Review",
+      "description": "Emails with Marcus Lee about the budget review",
+      "requests": [
+        {
+          "timestamp": "2026-07-16 03:05:00",
+          "instructions": "Find Marcus Lee's latest email about the budget review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:marcus.lee@partner-mail.com budget review\"}",
+          "result": "1 email: 'Budget Review' (thread T-4218)",
+          "response": "Found Marcus Lee's email 'Budget Review' (thread T-4218)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Pharmacy Refill Reminder",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-19 07:10:00",
+          "instructions": "Remind me about the pharmacy refill next month",
+          "tool": "create_trigger",
+          "args": "{\"when\": \"next month 09:00\"}",
+          "result": "trigger TR-27 created",
+          "response": "Reminder TR-27 set for the pharmacy refill."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Lucas Silva Q4 Forecast",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-19 08:19:00",
+          "instructions": "Find Lucas Silva's latest email about the q4 forecast",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:lucas.silva@partner-mail.com q4 forecast\"}",
+          "result": "1 email: 'Q4 Forecast' (thread T-7904)",
+          "response": "Found Lucas Silva's email 'Q4 Forecast' (thread T-7904)."
+        }
+      ],
+      "summary": "- Find Lucas Silva's latest email about the q4 forecast: Found Lucas Silva's email 'Q4 Forecast' (thread T-7904).",
+      "tier": 50
+    },
+    {
+      "name": "Julia Novak Board Deck Feedback",
+      "description": "Emails with Julia Novak about the board deck feedback",
+      "requests": [
+        {
+          "timestamp": "2026-07-20 02:53:00",
+          "instructions": "Find Julia Novak's latest email about the board deck feedback",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:julia.novak@partner-mail.com board deck feedback\"}",
+          "result": "1 email: 'Board Deck Feedback' (thread T-2050)",
+          "response": "Found Julia Novak's email 'Board Deck Feedback' (thread T-2050)."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Aisha Bello Budget Review",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-21 04:05:00",
+          "instructions": "Find Aisha Bello's latest email about the budget review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:aisha.bello@partner-mail.com budget review\"}",
+          "result": "1 email: 'Budget Review' (thread T-4113)",
+          "response": "Found Aisha Bello's email 'Budget Review' (thread T-4113)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Chen Wei Contract Questions",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-23 01:37:00",
+          "instructions": "Find Chen Wei's latest email about the contract questions",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:chen.wei@partner-mail.com contract questions\"}",
+          "result": "1 email: 'Contract Questions' (thread T-3589)",
+          "response": "Found Chen Wei's email 'Contract Questions' (thread T-3589)."
+        }
+      ],
+      "summary": "- Find Chen Wei's latest email about the contract questions: Found Chen Wei's email 'Contract Questions' (thread T-3589).",
+      "tier": 200
+    },
+    {
+      "name": "Globex Pricing Quote",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-23 08:17:00",
+          "instructions": "Find the latest Globex email about the pricing quote",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:globex.com pricing quote\"}",
+          "result": "1 email from ops@globex.com (Ref 7667)",
+          "response": "Found Globex's email about the pricing quote (ref 7667)."
+        },
+        {
+          "timestamp": "2026-07-26 09:17:00",
+          "instructions": "Follow up with Globex on the pricing quote",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@globex.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Globex."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Omar Haddad Budget Review",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-28 08:37:00",
+          "instructions": "Find Omar Haddad's latest email about the budget review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:omar.haddad@partner-mail.com budget review\"}",
+          "result": "1 email: 'Budget Review' (thread T-1523)",
+          "response": "Found Omar Haddad's email 'Budget Review' (thread T-1523)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Elena Rossi Board Deck Feedback",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-30 00:27:00",
+          "instructions": "Find Elena Rossi's latest email about the board deck feedback",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:elena.rossi@partner-mail.com board deck feedback\"}",
+          "result": "1 email: 'Board Deck Feedback' (thread T-5645)",
+          "response": "Found Elena Rossi's email 'Board Deck Feedback' (thread T-5645)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "London Visa Appointment",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-07-31 09:21:00",
+          "instructions": "Find the London visa appointment confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"London visa appointment confirmation\"}",
+          "result": "ANA confirmation 3594",
+          "response": "London visa appointment: confirmation 3594 (ANA)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Ben Carter Contract Questions",
+      "description": "Emails with Ben Carter about the contract questions",
+      "requests": [
+        {
+          "timestamp": "2026-08-02 08:00:00",
+          "instructions": "Find Ben Carter's latest email about the contract questions",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:ben.carter@partner-mail.com contract questions\"}",
+          "result": "1 email: 'Contract Questions' (thread T-6598)",
+          "response": "Found Ben Carter's email 'Contract Questions' (thread T-6598)."
+        }
+      ],
+      "summary": "- Find Ben Carter's latest email about the contract questions: Found Ben Carter's email 'Contract Questions' (thread T-6598).",
+      "tier": 200
+    },
+    {
+      "name": "Berlin Trip Flights",
+      "description": "Flights for the Berlin conference trip",
+      "requests": [
+        {
+          "timestamp": "2026-08-02 08:15:00",
+          "instructions": "Find the Lufthansa booking for the Berlin conference",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Lufthansa booking Berlin\"}",
+          "result": "LH 1723 SFO-FRA-BER Sep 14, confirmation K7P2QX",
+          "response": "Outbound LH 1723 on Sep 14, confirmation K7P2QX."
+        },
+        {
+          "timestamp": "2026-08-03 12:00:00",
+          "instructions": "Ask Lufthansa for a refund of the cancelled seat upgrade",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"customer.relations@lufthansa.com\"}",
+          "result": "sent, case LH-99812",
+          "response": "Refund request sent (case LH-99812)."
+        }
+      ],
+      "summary": "- Berlin conference: outbound LH 1723 on Sep 14 (confirmation K7P2QX), return LH 454 on Sep 20, seat 32A.\n- Refund for the cancelled seat upgrade requested from Lufthansa, case LH-99812, no answer yet.",
+      "tier": 10
+    },
+    {
+      "name": "IKEA Delivery",
+      "description": "Tracking the ikea delivery",
+      "requests": [
+        {
+          "timestamp": "2026-08-03 02:24:00",
+          "instructions": "Track the ikea delivery",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"ikea delivery\"}",
+          "result": "order 4411 shipped",
+          "response": "Order 4411 shipped; arriving next week."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Marcus Lee Board Deck Feedback",
+      "description": "Emails with Marcus Lee about the board deck feedback",
+      "requests": [
+        {
+          "timestamp": "2026-08-03 08:26:00",
+          "instructions": "Find Marcus Lee's latest email about the board deck feedback",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:marcus.lee@partner-mail.com board deck feedback\"}",
+          "result": "1 email: 'Board Deck Feedback' (thread T-2338)",
+          "response": "Found Marcus Lee's email 'Board Deck Feedback' (thread T-2338)."
+        },
+        {
+          "timestamp": "2026-08-06 09:26:00",
+          "instructions": "Draft a reply to Marcus Lee about the board deck feedback",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-2338\"}",
+          "result": "draft D-338 created",
+          "response": "Draft D-338 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Austin Trip Flights",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-08-04 07:49:00",
+          "instructions": "Find the Austin trip flights confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Austin trip flights confirmation\"}",
+          "result": "TAP confirmation 5574",
+          "response": "Austin trip flights: confirmation 5574 (TAP)."
+        },
+        {
+          "timestamp": "2026-08-07 08:49:00",
+          "instructions": "Add the Austin trip flights to my calendar",
+          "tool": "calendar_add",
+          "args": "{\"title\": \"Austin trip flights\"}",
+          "result": "added",
+          "response": "Added to calendar."
+        }
+      ],
+      "summary": "- Find the Austin trip flights confirmation: Austin trip flights: confirmation 5574 (TAP).\n- Add the Austin trip flights to my calendar: Added to calendar.",
+      "tier": 200
+    },
+    {
+      "name": "Omar Haddad Contract Questions",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-08-06 09:09:00",
+          "instructions": "Find Omar Haddad's latest email about the contract questions",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:omar.haddad@partner-mail.com contract questions\"}",
+          "result": "1 email: 'Contract Questions' (thread T-2439)",
+          "response": "Found Omar Haddad's email 'Contract Questions' (thread T-2439)."
+        },
+        {
+          "timestamp": "2026-08-09 10:09:00",
+          "instructions": "Draft a reply to Omar Haddad about the contract questions",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-2439\"}",
+          "result": "draft D-439 created",
+          "response": "Draft D-439 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Stark Supplies Contract Renewal",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-08-07 05:23:00",
+          "instructions": "Find the latest Stark Supplies email about the contract renewal",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:starksupplies.com contract renewal\"}",
+          "result": "1 email from ops@starksupplies.com (Ref 3581)",
+          "response": "Found Stark Supplies's email about the contract renewal (ref 3581)."
+        },
+        {
+          "timestamp": "2026-08-10 06:23:00",
+          "instructions": "Follow up with Stark Supplies on the contract renewal",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@starksupplies.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Stark Supplies."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Soylent Foods Contract Renewal",
+      "description": "Soylent Foods contract renewal",
+      "requests": [
+        {
+          "timestamp": "2026-08-07 09:21:00",
+          "instructions": "Find the latest Soylent Foods email about the contract renewal",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:soylentfoods.com contract renewal\"}",
+          "result": "1 email from ops@soylentfoods.com (Ref 3826)",
+          "response": "Found Soylent Foods's email about the contract renewal (ref 3826)."
+        },
+        {
+          "timestamp": "2026-08-10 10:21:00",
+          "instructions": "Follow up with Soylent Foods on the contract renewal",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@soylentfoods.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Soylent Foods."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Initech Onboarding Paperwork",
+      "description": "Initech onboarding paperwork",
+      "requests": [
+        {
+          "timestamp": "2026-08-11 01:15:00",
+          "instructions": "Find the latest Initech email about the onboarding paperwork",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:initech.com onboarding paperwork\"}",
+          "result": "1 email from ops@initech.com (Ref 1821)",
+          "response": "Found Initech's email about the onboarding paperwork (ref 1821)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Initech Shipment Delay",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-08-12 01:16:00",
+          "instructions": "Find the latest Initech email about the shipment delay",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:initech.com shipment delay\"}",
+          "result": "1 email from ops@initech.com (Ref 8413)",
+          "response": "Found Initech's email about the shipment delay (ref 8413)."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Soylent Foods Shipment Delay",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-08-14 02:35:00",
+          "instructions": "Find the latest Soylent Foods email about the shipment delay",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:soylentfoods.com shipment delay\"}",
+          "result": "1 email from ops@soylentfoods.com (Ref 3949)",
+          "response": "Found Soylent Foods's email about the shipment delay (ref 3949)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Umbrella Logistics Onboarding Paperwork",
+      "description": "Umbrella Logistics onboarding paperwork",
+      "requests": [
+        {
+          "timestamp": "2026-08-14 04:57:00",
+          "instructions": "Find the latest Umbrella Logistics email about the onboarding paperwork",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:umbrellalogistics.com onboarding paperwork\"}",
+          "result": "1 email from ops@umbrellalogistics.com (Ref 3514)",
+          "response": "Found Umbrella Logistics's email about the onboarding paperwork (ref 3514)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Munich Conference Registration",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-08-14 08:30:00",
+          "instructions": "Find the Munich conference registration confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Munich conference registration confirmation\"}",
+          "result": "ANA confirmation 6141",
+          "response": "Munich conference registration: confirmation 6141 (ANA)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Vandelay Imports NDA Review",
+      "description": "Vandelay Imports nda review",
+      "requests": [
+        {
+          "timestamp": "2026-08-15 06:15:00",
+          "instructions": "Find the latest Vandelay Imports email about the nda review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:vandelayimports.com nda review\"}",
+          "result": "1 email from ops@vandelayimports.com (Ref 6862)",
+          "response": "Found Vandelay Imports's email about the nda review (ref 6862)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Wayne Freight Invoices",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-08-16 01:33:00",
+          "instructions": "Find the latest Wayne Freight email about the invoices",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:waynefreight.com invoices\"}",
+          "result": "1 email from ops@waynefreight.com (Ref 6465)",
+          "response": "Found Wayne Freight's email about the invoices (ref 6465)."
+        },
+        {
+          "timestamp": "2026-08-19 02:33:00",
+          "instructions": "Follow up with Wayne Freight on the invoices",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@waynefreight.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Wayne Freight."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Olivia Brown Q3 Report",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-08-16 05:17:00",
+          "instructions": "Find Olivia Brown's latest email about the q3 report",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:olivia.brown@partner-mail.com q3 report\"}",
+          "result": "1 email: 'Q3 Report' (thread T-2795)",
+          "response": "Found Olivia Brown's email 'Q3 Report' (thread T-2795)."
+        },
+        {
+          "timestamp": "2026-08-19 06:17:00",
+          "instructions": "Draft a reply to Olivia Brown about the q3 report",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-2795\"}",
+          "result": "draft D-795 created",
+          "response": "Draft D-795 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Ben Carter Q4 Forecast",
+      "description": "Emails with Ben Carter about the q4 forecast",
+      "requests": [
+        {
+          "timestamp": "2026-08-21 07:24:00",
+          "instructions": "Find Ben Carter's latest email about the q4 forecast",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:ben.carter@partner-mail.com q4 forecast\"}",
+          "result": "1 email: 'Q4 Forecast' (thread T-3080)",
+          "response": "Found Ben Carter's email 'Q4 Forecast' (thread T-3080)."
+        },
+        {
+          "timestamp": "2026-08-24 08:24:00",
+          "instructions": "Draft a reply to Ben Carter about the q4 forecast",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-3080\"}",
+          "result": "draft D-80 created",
+          "response": "Draft D-80 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Olivia Brown Budget Review",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-08-26 00:03:00",
+          "instructions": "Find Olivia Brown's latest email about the budget review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:olivia.brown@partner-mail.com budget review\"}",
+          "result": "1 email: 'Budget Review' (thread T-7727)",
+          "response": "Found Olivia Brown's email 'Budget Review' (thread T-7727)."
+        },
+        {
+          "timestamp": "2026-08-29 01:03:00",
+          "instructions": "Draft a reply to Olivia Brown about the budget review",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-7727\"}",
+          "result": "draft D-727 created",
+          "response": "Draft D-727 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Julia Novak Budget Review",
+      "description": "Emails with Julia Novak about the budget review",
+      "requests": [
+        {
+          "timestamp": "2026-08-26 08:36:00",
+          "instructions": "Find Julia Novak's latest email about the budget review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:julia.novak@partner-mail.com budget review\"}",
+          "result": "1 email: 'Budget Review' (thread T-1256)",
+          "response": "Found Julia Novak's email 'Budget Review' (thread T-1256)."
+        }
+      ],
+      "summary": "- Find Julia Novak's latest email about the budget review: Found Julia Novak's email 'Budget Review' (thread T-1256).",
+      "tier": 50
+    },
+    {
+      "name": "Ben Carter Budget Review",
+      "description": "Emails with Ben Carter about the budget review",
+      "requests": [
+        {
+          "timestamp": "2026-08-29 05:16:00",
+          "instructions": "Find Ben Carter's latest email about the budget review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:ben.carter@partner-mail.com budget review\"}",
+          "result": "1 email: 'Budget Review' (thread T-5605)",
+          "response": "Found Ben Carter's email 'Budget Review' (thread T-5605)."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Mateo Ruiz Performance Review",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-09-01 06:19:00",
+          "instructions": "Find Mateo Ruiz's latest email about the performance review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:mateo.ruiz@partner-mail.com performance review\"}",
+          "result": "1 email: 'Performance Review' (thread T-8437)",
+          "response": "Found Mateo Ruiz's email 'Performance Review' (thread T-8437)."
+        },
+        {
+          "timestamp": "2026-09-04 07:19:00",
+          "instructions": "Draft a reply to Mateo Ruiz about the performance review",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-8437\"}",
+          "result": "draft D-437 created",
+          "response": "Draft D-437 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Lucas Silva Q3 Report",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-09-02 02:49:00",
+          "instructions": "Find Lucas Silva's latest email about the q3 report",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:lucas.silva@partner-mail.com q3 report\"}",
+          "result": "1 email: 'Q3 Report' (thread T-4946)",
+          "response": "Found Lucas Silva's email 'Q3 Report' (thread T-4946)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Laura Gomez Board Deck Feedback",
+      "description": "Emails with Laura Gomez about the board deck feedback",
+      "requests": [
+        {
+          "timestamp": "2026-09-04 09:03:00",
+          "instructions": "Find Laura Gomez's latest email about the board deck feedback",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:laura.gomez@partner-mail.com board deck feedback\"}",
+          "result": "1 email: 'Board Deck Feedback' (thread T-6118)",
+          "response": "Found Laura Gomez's email 'Board Deck Feedback' (thread T-6118)."
+        },
+        {
+          "timestamp": "2026-09-07 10:03:00",
+          "instructions": "Draft a reply to Laura Gomez about the board deck feedback",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-6118\"}",
+          "result": "draft D-118 created",
+          "response": "Draft D-118 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Priya Shah Offsite Planning",
+      "description": "Emails with Priya Shah about the offsite planning",
+      "requests": [
+        {
+          "timestamp": "2026-09-07 08:56:00",
+          "instructions": "Find Priya Shah's latest email about the offsite planning",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:priya.shah@partner-mail.com offsite planning\"}",
+          "result": "1 email: 'Offsite Planning' (thread T-5477)",
+          "response": "Found Priya Shah's email 'Offsite Planning' (thread T-5477)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Toronto Trip Flights",
+      "description": "Trip flights for the Toronto trip",
+      "requests": [
+        {
+          "timestamp": "2026-09-08 00:13:00",
+          "instructions": "Find the Toronto trip flights confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Toronto trip flights confirmation\"}",
+          "result": "Air France confirmation 8046",
+          "response": "Toronto trip flights: confirmation 8046 (Air France)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Toronto Hotel Booking",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-09-09 05:29:00",
+          "instructions": "Find the Toronto hotel booking confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Toronto hotel booking confirmation\"}",
+          "result": "British Airways confirmation 8097",
+          "response": "Toronto hotel booking: confirmation 8097 (British Airways)."
+        },
+        {
+          "timestamp": "2026-09-12 06:29:00",
+          "instructions": "Add the Toronto hotel booking to my calendar",
+          "tool": "calendar_add",
+          "args": "{\"title\": \"Toronto hotel booking\"}",
+          "result": "added",
+          "response": "Added to calendar."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Vandelay Imports Invoices",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-09-09 09:23:00",
+          "instructions": "Find the latest Vandelay Imports email about the invoices",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:vandelayimports.com invoices\"}",
+          "result": "1 email from ops@vandelayimports.com (Ref 1110)",
+          "response": "Found Vandelay Imports's email about the invoices (ref 1110)."
+        },
+        {
+          "timestamp": "2026-09-12 10:23:00",
+          "instructions": "Follow up with Vandelay Imports on the invoices",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@vandelayimports.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Vandelay Imports."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Stark Supplies Invoices",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-09-10 03:29:00",
+          "instructions": "Find the latest Stark Supplies email about the invoices",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:starksupplies.com invoices\"}",
+          "result": "1 email from ops@starksupplies.com (Ref 2741)",
+          "response": "Found Stark Supplies's email about the invoices (ref 2741)."
+        },
+        {
+          "timestamp": "2026-09-13 04:29:00",
+          "instructions": "Follow up with Stark Supplies on the invoices",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@starksupplies.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Stark Supplies."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Newsletter Cleanup",
+      "description": "Unsubscribing from marketing newsletters",
+      "requests": [
+        {
+          "timestamp": "2026-09-10 20:00:00",
+          "instructions": "Unsubscribe me from the J.Crew and Wayfair newsletters",
+          "tool": "gmail_unsubscribe",
+          "args": "{\"senders\": [\"J.Crew\", \"Wayfair\"]}",
+          "result": "unsubscribed: 2",
+          "response": "Unsubscribed from J.Crew and Wayfair."
+        }
+      ],
+      "summary": "",
+      "tier": 10
+    },
+    {
+      "name": "Globex Contract Renewal",
+      "description": "Globex contract renewal",
+      "requests": [
+        {
+          "timestamp": "2026-09-11 09:56:00",
+          "instructions": "Find the latest Globex email about the contract renewal",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:globex.com contract renewal\"}",
+          "result": "1 email from ops@globex.com (Ref 7264)",
+          "response": "Found Globex's email about the contract renewal (ref 7264)."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Vandelay Imports Contract Renewal",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-09-14 02:01:00",
+          "instructions": "Find the latest Vandelay Imports email about the contract renewal",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:vandelayimports.com contract renewal\"}",
+          "result": "1 email from ops@vandelayimports.com (Ref 9648)",
+          "response": "Found Vandelay Imports's email about the contract renewal (ref 9648)."
+        },
+        {
+          "timestamp": "2026-09-17 03:01:00",
+          "instructions": "Follow up with Vandelay Imports on the contract renewal",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@vandelayimports.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Vandelay Imports."
+        }
+      ],
+      "summary": "- Find the latest Vandelay Imports email about the contract renewal: Found Vandelay Imports's email about the contract renewal (ref 9648).\n- Follow up with Vandelay Imports on the contract renewal: Follow-up sent to Vandelay Imports.",
+      "tier": 200
+    },
+    {
+      "name": "Olivia Brown 1:1 Notes",
+      "description": "Emails with Olivia Brown about the 1:1 notes",
+      "requests": [
+        {
+          "timestamp": "2026-09-14 02:43:00",
+          "instructions": "Find Olivia Brown's latest email about the 1:1 notes",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:olivia.brown@partner-mail.com 1:1 notes\"}",
+          "result": "1 email: '1:1 Notes' (thread T-1739)",
+          "response": "Found Olivia Brown's email '1:1 Notes' (thread T-1739)."
+        },
+        {
+          "timestamp": "2026-09-17 03:43:00",
+          "instructions": "Draft a reply to Olivia Brown about the 1:1 notes",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-1739\"}",
+          "result": "draft D-739 created",
+          "response": "Draft D-739 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Wayne Freight Onboarding Paperwork",
+      "description": "Wayne Freight onboarding paperwork",
+      "requests": [
+        {
+          "timestamp": "2026-09-14 09:00:00",
+          "instructions": "Find the latest Wayne Freight email about the onboarding paperwork",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:waynefreight.com onboarding paperwork\"}",
+          "result": "1 email from ops@waynefreight.com (Ref 3200)",
+          "response": "Found Wayne Freight's email about the onboarding paperwork (ref 3200)."
+        },
+        {
+          "timestamp": "2026-09-17 10:00:00",
+          "instructions": "Follow up with Wayne Freight on the onboarding paperwork",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@waynefreight.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Wayne Freight."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Julia Novak 1:1 Notes",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-09-15 03:19:00",
+          "instructions": "Find Julia Novak's latest email about the 1:1 notes",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:julia.novak@partner-mail.com 1:1 notes\"}",
+          "result": "1 email: '1:1 Notes' (thread T-7481)",
+          "response": "Found Julia Novak's email '1:1 Notes' (thread T-7481)."
+        },
+        {
+          "timestamp": "2026-09-18 04:19:00",
+          "instructions": "Draft a reply to Julia Novak about the 1:1 notes",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-7481\"}",
+          "result": "draft D-481 created",
+          "response": "Draft D-481 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Raj Mehta 1:1 Notes",
+      "description": "Emails with Raj Mehta about the 1:1 notes",
+      "requests": [
+        {
+          "timestamp": "2026-09-17 09:28:00",
+          "instructions": "Find Raj Mehta's latest email about the 1:1 notes",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:raj.mehta@partner-mail.com 1:1 notes\"}",
+          "result": "1 email: '1:1 Notes' (thread T-6527)",
+          "response": "Found Raj Mehta's email '1:1 Notes' (thread T-6527)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Grace Liu Performance Review",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-09-22 05:25:00",
+          "instructions": "Find Grace Liu's latest email about the performance review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:grace.liu@partner-mail.com performance review\"}",
+          "result": "1 email: 'Performance Review' (thread T-1252)",
+          "response": "Found Grace Liu's email 'Performance Review' (thread T-1252)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Seoul Conference Registration",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-09-22 09:17:00",
+          "instructions": "Find the Seoul conference registration confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Seoul conference registration confirmation\"}",
+          "result": "Delta confirmation 1720",
+          "response": "Seoul conference registration: confirmation 1720 (Delta)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Lucas Silva Contract Questions",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-09-23 00:18:00",
+          "instructions": "Find Lucas Silva's latest email about the contract questions",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:lucas.silva@partner-mail.com contract questions\"}",
+          "result": "1 email: 'Contract Questions' (thread T-4287)",
+          "response": "Found Lucas Silva's email 'Contract Questions' (thread T-4287)."
+        }
+      ],
+      "summary": "- Find Lucas Silva's latest email about the contract questions: Found Lucas Silva's email 'Contract Questions' (thread T-4287).",
+      "tier": 200
+    },
+    {
+      "name": "Paris Conference Registration",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-09-23 03:04:00",
+          "instructions": "Find the Paris conference registration confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Paris conference registration confirmation\"}",
+          "result": "United confirmation 8444",
+          "response": "Paris conference registration: confirmation 8444 (United)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Elena Rossi Q3 Report",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-09-26 06:39:00",
+          "instructions": "Find Elena Rossi's latest email about the q3 report",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:elena.rossi@partner-mail.com q3 report\"}",
+          "result": "1 email: 'Q3 Report' (thread T-3565)",
+          "response": "Found Elena Rossi's email 'Q3 Report' (thread T-3565)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Grace Liu Contract Questions",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-09-28 06:31:00",
+          "instructions": "Find Grace Liu's latest email about the contract questions",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:grace.liu@partner-mail.com contract questions\"}",
+          "result": "1 email: 'Contract Questions' (thread T-4507)",
+          "response": "Found Grace Liu's email 'Contract Questions' (thread T-4507)."
+        },
+        {
+          "timestamp": "2026-10-01 07:31:00",
+          "instructions": "Draft a reply to Grace Liu about the contract questions",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-4507\"}",
+          "result": "draft D-507 created",
+          "response": "Draft D-507 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Tyrell Labs Onboarding Paperwork",
+      "description": "Tyrell Labs onboarding paperwork",
+      "requests": [
+        {
+          "timestamp": "2026-09-29 01:20:00",
+          "instructions": "Find the latest Tyrell Labs email about the onboarding paperwork",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:tyrelllabs.com onboarding paperwork\"}",
+          "result": "1 email from ops@tyrelllabs.com (Ref 8293)",
+          "response": "Found Tyrell Labs's email about the onboarding paperwork (ref 8293)."
+        }
+      ],
+      "summary": "- Find the latest Tyrell Labs email about the onboarding paperwork: Found Tyrell Labs's email about the onboarding paperwork (ref 8293).",
+      "tier": 200
+    },
+    {
+      "name": "Priya Shah Q3 Report",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-09-30 00:30:00",
+          "instructions": "Find Priya Shah's latest email about the q3 report",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:priya.shah@partner-mail.com q3 report\"}",
+          "result": "1 email: 'Q3 Report' (thread T-2272)",
+          "response": "Found Priya Shah's email 'Q3 Report' (thread T-2272)."
+        },
+        {
+          "timestamp": "2026-10-03 01:30:00",
+          "instructions": "Draft a reply to Priya Shah about the q3 report",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-2272\"}",
+          "result": "draft D-272 created",
+          "response": "Draft D-272 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Lisbon Trip Flights",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-09-30 07:46:00",
+          "instructions": "Find the Lisbon trip flights confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Lisbon trip flights confirmation\"}",
+          "result": "Air France confirmation 8255",
+          "response": "Lisbon trip flights: confirmation 8255 (Air France)."
+        },
+        {
+          "timestamp": "2026-10-03 08:46:00",
+          "instructions": "Add the Lisbon trip flights to my calendar",
+          "tool": "calendar_add",
+          "args": "{\"title\": \"Lisbon trip flights\"}",
+          "result": "added",
+          "response": "Added to calendar."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Wayne Freight Shipment Delay",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-10-02 02:29:00",
+          "instructions": "Find the latest Wayne Freight email about the shipment delay",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:waynefreight.com shipment delay\"}",
+          "result": "1 email from ops@waynefreight.com (Ref 7907)",
+          "response": "Found Wayne Freight's email about the shipment delay (ref 7907)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Lufthansa Miles and More",
+      "description": "Lufthansa Miles & More statements and status",
+      "requests": [
+        {
+          "timestamp": "2026-10-02 07:30:00",
+          "instructions": "Find my latest Miles & More statement",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Miles & More statement\"}",
+          "result": "42,180 miles, Frequent Traveller",
+          "response": "42,180 miles; Frequent Traveller status until March."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Daniel Kim 1:1 Notes",
+      "description": "Emails with Daniel Kim about the 1:1 notes",
+      "requests": [
+        {
+          "timestamp": "2026-10-03 01:05:00",
+          "instructions": "Find Daniel Kim's latest email about the 1:1 notes",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:daniel.kim@partner-mail.com 1:1 notes\"}",
+          "result": "1 email: '1:1 Notes' (thread T-1366)",
+          "response": "Found Daniel Kim's email '1:1 Notes' (thread T-1366)."
+        },
+        {
+          "timestamp": "2026-10-06 02:05:00",
+          "instructions": "Draft a reply to Daniel Kim about the 1:1 notes",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-1366\"}",
+          "result": "draft D-366 created",
+          "response": "Draft D-366 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Grace Liu Q4 Forecast",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-10-03 04:11:00",
+          "instructions": "Find Grace Liu's latest email about the q4 forecast",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:grace.liu@partner-mail.com q4 forecast\"}",
+          "result": "1 email: 'Q4 Forecast' (thread T-2596)",
+          "response": "Found Grace Liu's email 'Q4 Forecast' (thread T-2596)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Hannah Weber Board Deck Feedback",
+      "description": "Emails with Hannah Weber about the board deck feedback",
+      "requests": [
+        {
+          "timestamp": "2026-10-08 03:05:00",
+          "instructions": "Find Hannah Weber's latest email about the board deck feedback",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:hannah.weber@partner-mail.com board deck feedback\"}",
+          "result": "1 email: 'Board Deck Feedback' (thread T-7059)",
+          "response": "Found Hannah Weber's email 'Board Deck Feedback' (thread T-7059)."
+        },
+        {
+          "timestamp": "2026-10-11 04:05:00",
+          "instructions": "Draft a reply to Hannah Weber about the board deck feedback",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-7059\"}",
+          "result": "draft D-59 created",
+          "response": "Draft D-59 created; not sent."
+        }
+      ],
+      "summary": "- Find Hannah Weber's latest email about the board deck feedback: Found Hannah Weber's email 'Board Deck Feedback' (thread T-7059).\n- Draft a reply to Hannah Weber about the board deck feedback: Draft D-59 created; not sent.",
+      "tier": 200
+    },
+    {
+      "name": "Umbrella Logistics Invoices",
+      "description": "Umbrella Logistics invoices",
+      "requests": [
+        {
+          "timestamp": "2026-10-08 07:10:00",
+          "instructions": "Find the latest Umbrella Logistics email about the invoices",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:umbrellalogistics.com invoices\"}",
+          "result": "1 email from ops@umbrellalogistics.com (Ref 9601)",
+          "response": "Found Umbrella Logistics's email about the invoices (ref 9601)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Vandelay Imports Onboarding Paperwork",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-10-09 02:00:00",
+          "instructions": "Find the latest Vandelay Imports email about the onboarding paperwork",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:vandelayimports.com onboarding paperwork\"}",
+          "result": "1 email from ops@vandelayimports.com (Ref 7701)",
+          "response": "Found Vandelay Imports's email about the onboarding paperwork (ref 7701)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Daniel Kim Contract Questions",
+      "description": "Emails with Daniel Kim about the contract questions",
+      "requests": [
+        {
+          "timestamp": "2026-10-10 04:00:00",
+          "instructions": "Find Daniel Kim's latest email about the contract questions",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:daniel.kim@partner-mail.com contract questions\"}",
+          "result": "1 email: 'Contract Questions' (thread T-2836)",
+          "response": "Found Daniel Kim's email 'Contract Questions' (thread T-2836)."
+        },
+        {
+          "timestamp": "2026-10-13 05:00:00",
+          "instructions": "Draft a reply to Daniel Kim about the contract questions",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-2836\"}",
+          "result": "draft D-836 created",
+          "response": "Draft D-836 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Etsy Lamp Refund",
+      "description": "Refund for a damaged lamp ordered on Etsy",
+      "requests": [
+        {
+          "timestamp": "2026-10-11 17:20:00",
+          "instructions": "Request a refund for the cracked Etsy lamp",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"seller@etsy-shop.com\"}",
+          "result": "refund approved",
+          "response": "Refund of $64 approved."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Omar Haddad 1:1 Notes",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-10-12 03:33:00",
+          "instructions": "Find Omar Haddad's latest email about the 1:1 notes",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:omar.haddad@partner-mail.com 1:1 notes\"}",
+          "result": "1 email: '1:1 Notes' (thread T-2490)",
+          "response": "Found Omar Haddad's email '1:1 Notes' (thread T-2490)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Paris Visa Appointment",
+      "description": "Visa appointment for the Paris trip",
+      "requests": [
+        {
+          "timestamp": "2026-10-12 08:24:00",
+          "instructions": "Find the Paris visa appointment confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Paris visa appointment confirmation\"}",
+          "result": "Air France confirmation 8709",
+          "response": "Paris visa appointment: confirmation 8709 (Air France)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Wayne Freight NDA Review",
+      "description": "Wayne Freight nda review",
+      "requests": [
+        {
+          "timestamp": "2026-10-14 07:14:00",
+          "instructions": "Find the latest Wayne Freight email about the nda review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:waynefreight.com nda review\"}",
+          "result": "1 email from ops@waynefreight.com (Ref 4492)",
+          "response": "Found Wayne Freight's email about the nda review (ref 4492)."
+        },
+        {
+          "timestamp": "2026-10-17 08:14:00",
+          "instructions": "Follow up with Wayne Freight on the nda review",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@waynefreight.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Wayne Freight."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Olivia Brown Q4 Forecast",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-10-15 01:51:00",
+          "instructions": "Find Olivia Brown's latest email about the q4 forecast",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:olivia.brown@partner-mail.com q4 forecast\"}",
+          "result": "1 email: 'Q4 Forecast' (thread T-2889)",
+          "response": "Found Olivia Brown's email 'Q4 Forecast' (thread T-2889)."
+        },
+        {
+          "timestamp": "2026-10-18 02:51:00",
+          "instructions": "Draft a reply to Olivia Brown about the q4 forecast",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-2889\"}",
+          "result": "draft D-889 created",
+          "response": "Draft D-889 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Aisha Bello Performance Review",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-10-15 06:31:00",
+          "instructions": "Find Aisha Bello's latest email about the performance review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:aisha.bello@partner-mail.com performance review\"}",
+          "result": "1 email: 'Performance Review' (thread T-6433)",
+          "response": "Found Aisha Bello's email 'Performance Review' (thread T-6433)."
+        }
+      ],
+      "summary": "- Find Aisha Bello's latest email about the performance review: Found Aisha Bello's email 'Performance Review' (thread T-6433).",
+      "tier": 200
+    },
+    {
+      "name": "Sarah Patel Budget",
+      "description": "Q2 budget questions from Sarah Patel in finance",
+      "requests": [
+        {
+          "timestamp": "2026-10-15 11:03:00",
+          "instructions": "Find Sarah Patel's email with the Q2 budget spreadsheet",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:sarah.patel Q2 budget\"}",
+          "result": "1 email: 'Q2 budget v3.xlsx' (Oct 14)",
+          "response": "Found 'Q2 budget v3.xlsx' from Sarah Patel. She asks to confirm the marketing line items."
+        },
+        {
+          "timestamp": "2026-10-16 09:30:00",
+          "instructions": "Reply to Sarah Patel confirming the marketing line items",
+          "tool": "gmail_send_reply",
+          "args": "{\"thread_id\": \"T-3920\"}",
+          "result": "sent",
+          "response": "Reply sent to Sarah Patel."
+        }
+      ],
+      "summary": "",
+      "tier": 10
+    },
+    {
+      "name": "Tom Wright Offsite Planning",
+      "description": "Emails with Tom Wright about the offsite planning",
+      "requests": [
+        {
+          "timestamp": "2026-10-19 00:00:00",
+          "instructions": "Find Tom Wright's latest email about the offsite planning",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:tom.wright@partner-mail.com offsite planning\"}",
+          "result": "1 email: 'Offsite Planning' (thread T-9807)",
+          "response": "Found Tom Wright's email 'Offsite Planning' (thread T-9807)."
+        },
+        {
+          "timestamp": "2026-10-22 01:00:00",
+          "instructions": "Draft a reply to Tom Wright about the offsite planning",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-9807\"}",
+          "result": "draft D-807 created",
+          "response": "Draft D-807 created; not sent."
+        }
+      ],
+      "summary": "- Find Tom Wright's latest email about the offsite planning: Found Tom Wright's email 'Offsite Planning' (thread T-9807).\n- Draft a reply to Tom Wright about the offsite planning: Draft D-807 created; not sent.",
+      "tier": 200
+    },
+    {
+      "name": "Promotions Inbox Filters",
+      "description": "Gmail filters that move promotional emails out of the inbox",
+      "requests": [
+        {
+          "timestamp": "2026-10-20 21:00:00",
+          "instructions": "Create a filter that skips the inbox for promo emails from clothing stores",
+          "tool": "gmail_create_filter",
+          "args": "{\"senders\": 6}",
+          "result": "filter created",
+          "response": "Filter created for 6 clothing-store senders."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Toronto Visa Appointment",
+      "description": "Visa appointment for the Toronto trip",
+      "requests": [
+        {
+          "timestamp": "2026-10-21 07:03:00",
+          "instructions": "Find the Toronto visa appointment confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Toronto visa appointment confirmation\"}",
+          "result": "Delta confirmation 2079",
+          "response": "Toronto visa appointment: confirmation 2079 (Delta)."
+        },
+        {
+          "timestamp": "2026-10-24 08:03:00",
+          "instructions": "Add the Toronto visa appointment to my calendar",
+          "tool": "calendar_add",
+          "args": "{\"title\": \"Toronto visa appointment\"}",
+          "result": "added",
+          "response": "Added to calendar."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Cyberdyne Hardware Contract Renewal",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-10-22 06:43:00",
+          "instructions": "Find the latest Cyberdyne Hardware email about the contract renewal",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:cyberdynehardware.com contract renewal\"}",
+          "result": "1 email from ops@cyberdynehardware.com (Ref 6540)",
+          "response": "Found Cyberdyne Hardware's email about the contract renewal (ref 6540)."
+        },
+        {
+          "timestamp": "2026-10-25 07:43:00",
+          "instructions": "Follow up with Cyberdyne Hardware on the contract renewal",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@cyberdynehardware.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Cyberdyne Hardware."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Elena Rossi Offsite Planning",
+      "description": "Emails with Elena Rossi about the offsite planning",
+      "requests": [
+        {
+          "timestamp": "2026-10-23 02:04:00",
+          "instructions": "Find Elena Rossi's latest email about the offsite planning",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:elena.rossi@partner-mail.com offsite planning\"}",
+          "result": "1 email: 'Offsite Planning' (thread T-7459)",
+          "response": "Found Elena Rossi's email 'Offsite Planning' (thread T-7459)."
+        },
+        {
+          "timestamp": "2026-10-26 03:04:00",
+          "instructions": "Draft a reply to Elena Rossi about the offsite planning",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-7459\"}",
+          "result": "draft D-459 created",
+          "response": "Draft D-459 created; not sent."
+        }
+      ],
+      "summary": "- Find Elena Rossi's latest email about the offsite planning: Found Elena Rossi's email 'Offsite Planning' (thread T-7459).\n- Draft a reply to Elena Rossi about the offsite planning: Draft D-459 created; not sent.",
+      "tier": 200
+    },
+    {
+      "name": "Nina Petrov Offsite Planning",
+      "description": "Emails with Nina Petrov about the offsite planning",
+      "requests": [
+        {
+          "timestamp": "2026-10-23 05:31:00",
+          "instructions": "Find Nina Petrov's latest email about the offsite planning",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:nina.petrov@partner-mail.com offsite planning\"}",
+          "result": "1 email: 'Offsite Planning' (thread T-2589)",
+          "response": "Found Nina Petrov's email 'Offsite Planning' (thread T-2589)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Munich Trip Flights",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-10-23 09:14:00",
+          "instructions": "Find the Munich trip flights confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Munich trip flights confirmation\"}",
+          "result": "TAP confirmation 8499",
+          "response": "Munich trip flights: confirmation 8499 (TAP)."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Paris Hotel Booking",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-10-23 09:58:00",
+          "instructions": "Find the Paris hotel booking confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Paris hotel booking confirmation\"}",
+          "result": "United confirmation 3470",
+          "response": "Paris hotel booking: confirmation 3470 (United)."
+        },
+        {
+          "timestamp": "2026-10-26 10:58:00",
+          "instructions": "Add the Paris hotel booking to my calendar",
+          "tool": "calendar_add",
+          "args": "{\"title\": \"Paris hotel booking\"}",
+          "result": "added",
+          "response": "Added to calendar."
+        }
+      ],
+      "summary": "- Find the Paris hotel booking confirmation: Paris hotel booking: confirmation 3470 (United).\n- Add the Paris hotel booking to my calendar: Added to calendar.",
+      "tier": 200
+    },
+    {
+      "name": "Rent Payment Reminder",
+      "description": "Reminders for the rent payment",
+      "requests": [
+        {
+          "timestamp": "2026-10-24 05:06:00",
+          "instructions": "Remind me about the rent payment next month",
+          "tool": "create_trigger",
+          "args": "{\"when\": \"next month 09:00\"}",
+          "result": "trigger TR-43 created",
+          "response": "Reminder TR-43 set for the rent payment."
+        }
+      ],
+      "summary": "- Remind me about the rent payment next month: Reminder TR-43 set for the rent payment.",
+      "tier": 200
+    },
+    {
+      "name": "Priya Shah Contract Questions",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-10-30 01:47:00",
+          "instructions": "Find Priya Shah's latest email about the contract questions",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:priya.shah@partner-mail.com contract questions\"}",
+          "result": "1 email: 'Contract Questions' (thread T-1851)",
+          "response": "Found Priya Shah's email 'Contract Questions' (thread T-1851)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Lucas Silva Budget Review",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-10-30 04:22:00",
+          "instructions": "Find Lucas Silva's latest email about the budget review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:lucas.silva@partner-mail.com budget review\"}",
+          "result": "1 email: 'Budget Review' (thread T-4266)",
+          "response": "Found Lucas Silva's email 'Budget Review' (thread T-4266)."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Tom Becker NDA Reviews",
+      "description": "NDA reviews with Tom Becker in legal",
+      "requests": [
+        {
+          "timestamp": "2026-11-01 11:00:00",
+          "instructions": "Send the Initech NDA to Tom Becker for review",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"tom.becker@ourco.com\"}",
+          "result": "sent",
+          "response": "NDA sent to Tom Becker for review."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Zoe Martin Q3 Report",
+      "description": "Emails with Zoe Martin about the q3 report",
+      "requests": [
+        {
+          "timestamp": "2026-11-02 02:30:00",
+          "instructions": "Find Zoe Martin's latest email about the q3 report",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:zoe.martin@partner-mail.com q3 report\"}",
+          "result": "1 email: 'Q3 Report' (thread T-9434)",
+          "response": "Found Zoe Martin's email 'Q3 Report' (thread T-9434)."
+        }
+      ],
+      "summary": "- Find Zoe Martin's latest email about the q3 report: Found Zoe Martin's email 'Q3 Report' (thread T-9434).",
+      "tier": 200
+    },
+    {
+      "name": "Dental Insurance Claim",
+      "description": "Reimbursement claim for the October dental cleaning",
+      "requests": [
+        {
+          "timestamp": "2026-11-02 12:15:00",
+          "instructions": "Submit the October dental cleaning receipt to insurance",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"claims@healthins.com\"}",
+          "result": "claim CL-2209 submitted",
+          "response": "Claim CL-2209 submitted."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "BrightPath Investor Update",
+      "description": "Monthly investor update email for BrightPath",
+      "requests": [
+        {
+          "timestamp": "2026-11-03 09:00:00",
+          "instructions": "Draft the October investor update using Daniel Okafor's numbers",
+          "tool": "gmail_create_draft",
+          "args": "{\"to\": \"investors@brightpath.io\"}",
+          "result": "draft D-870 created",
+          "response": "Draft D-870 to investors with ARR $4.2M; sent after your approval."
+        }
+      ],
+      "summary": "- October investor update (draft D-870) sent to investors@brightpath.io with ARR $4.2M from Daniel Okafor.",
+      "tier": 50
+    },
+    {
+      "name": "Birthday Gift for Alex",
+      "description": "Tracking the birthday gift for alex",
+      "requests": [
+        {
+          "timestamp": "2026-11-04 04:21:00",
+          "instructions": "Track the birthday gift for alex",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"birthday gift for alex\"}",
+          "result": "order 9146 shipped",
+          "response": "Order 9146 shipped; arriving next week."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Acme Invoices",
+      "description": "Overdue invoices and payments with Acme Corp accounts receivable",
+      "requests": [
+        {
+          "timestamp": "2026-11-05 15:45:00",
+          "instructions": "Find unpaid invoices from Acme",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:ar@acme-corp.com invoice\"}",
+          "result": "INV-2291 $14,200 due Nov 30; INV-2304 $3,150 due Dec 12",
+          "response": "Two unpaid Acme invoices: INV-2291 ($14,200, due Nov 30) and INV-2304 ($3,150, due Dec 12)."
+        }
+      ],
+      "summary": "",
+      "tier": 10
+    },
+    {
+      "name": "Tyrell Labs NDA Review",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-11-08 08:19:00",
+          "instructions": "Find the latest Tyrell Labs email about the nda review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:tyrelllabs.com nda review\"}",
+          "result": "1 email from ops@tyrelllabs.com (Ref 3239)",
+          "response": "Found Tyrell Labs's email about the nda review (ref 3239)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Berlin Office Visit",
+      "description": "Hotel and meetings for the January Berlin office visit",
+      "requests": [
+        {
+          "timestamp": "2026-11-08 18:00:00",
+          "instructions": "Book a hotel near the Berlin office for Jan 12-15",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"hotel booking Berlin January\"}",
+          "result": "Hotel Adlon, confirmation HB-3310",
+          "response": "Hotel Adlon booked for Jan 12-15, confirmation HB-3310."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Tom Wright Budget Review",
+      "description": "Emails with Tom Wright about the budget review",
+      "requests": [
+        {
+          "timestamp": "2026-11-09 02:16:00",
+          "instructions": "Find Tom Wright's latest email about the budget review",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:tom.wright@partner-mail.com budget review\"}",
+          "result": "1 email: 'Budget Review' (thread T-6631)",
+          "response": "Found Tom Wright's email 'Budget Review' (thread T-6631)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Munich Hotel Booking",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-11-10 01:44:00",
+          "instructions": "Find the Munich hotel booking confirmation",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Munich hotel booking confirmation\"}",
+          "result": "TAP confirmation 3371",
+          "response": "Munich hotel booking: confirmation 3371 (TAP)."
+        },
+        {
+          "timestamp": "2026-11-13 02:44:00",
+          "instructions": "Add the Munich hotel booking to my calendar",
+          "tool": "calendar_add",
+          "args": "{\"title\": \"Munich hotel booking\"}",
+          "result": "added",
+          "response": "Added to calendar."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Acme Contract Renewal",
+      "description": "Renewal of the Acme Corp supply contract and its legal review",
+      "requests": [
+        {
+          "timestamp": "2026-11-10 14:20:00",
+          "instructions": "Find the Acme supply contract renewal email and tell me the renewal deadline",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"Acme supply contract renewal\"}",
+          "result": "1 email from contracts@acme-corp.com: renewal terms attached, deadline Jan 15, 2027",
+          "response": "Renewal deadline is Jan 15, 2027. Legal (Tom Becker) is reviewing the new terms."
+        },
+        {
+          "timestamp": "2026-11-20 10:05:00",
+          "instructions": "Ask Tom Becker whether legal finished reviewing the Acme renewal terms",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"tom.becker@ourco.com\"}",
+          "result": "sent",
+          "response": "Email sent to Tom Becker; waiting for his reply."
+        }
+      ],
+      "summary": "",
+      "tier": 10
+    },
+    {
+      "name": "Wayne Freight Contract Renewal",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-11-12 02:43:00",
+          "instructions": "Find the latest Wayne Freight email about the contract renewal",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:waynefreight.com contract renewal\"}",
+          "result": "1 email from ops@waynefreight.com (Ref 9526)",
+          "response": "Found Wayne Freight's email about the contract renewal (ref 9526)."
+        },
+        {
+          "timestamp": "2026-11-15 03:43:00",
+          "instructions": "Follow up with Wayne Freight on the contract renewal",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@waynefreight.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Wayne Freight."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "BrightPath Board Update",
+      "description": "Board update deck for BrightPath; numbers from CFO Daniel Okafor",
+      "requests": [
+        {
+          "timestamp": "2026-11-12 10:00:00",
+          "instructions": "Collect the latest ARR and churn numbers for the BrightPath board update",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:daniel.okafor ARR churn\"}",
+          "result": "ARR $4.2M, churn 3.1% (Oct)",
+          "response": "Daniel Okafor reported ARR $4.2M and churn 3.1% for October."
+        },
+        {
+          "timestamp": "2026-11-19 13:30:00",
+          "instructions": "Draft the board update email to the directors with those numbers",
+          "tool": "gmail_create_draft",
+          "args": "{\"to\": \"board@brightpath.io\"}",
+          "result": "draft D-907 created",
+          "response": "Draft D-907 to the board created; churn not yet included."
+        },
+        {
+          "timestamp": "2026-11-27 09:10:00",
+          "instructions": "Ask Daniel Okafor for the November pipeline numbers",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"daniel.okafor@brightpath.io\"}",
+          "result": "sent",
+          "response": "Asked Daniel Okafor for November pipeline numbers."
+        }
+      ],
+      "summary": "- BrightPath board update due Dec 5; draft D-907 to board@brightpath.io.\n- October numbers from CFO Daniel Okafor: ARR $4.2M, churn 3.1%. November pipeline requested.",
+      "tier": 10
+    },
+    {
+      "name": "Chen Wei 1:1 Notes",
+      "description": "Emails with Chen Wei about the 1:1 notes",
+      "requests": [
+        {
+          "timestamp": "2026-11-14 00:51:00",
+          "instructions": "Find Chen Wei's latest email about the 1:1 notes",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:chen.wei@partner-mail.com 1:1 notes\"}",
+          "result": "1 email: '1:1 Notes' (thread T-7579)",
+          "response": "Found Chen Wei's email '1:1 Notes' (thread T-7579)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Tom Wright Q4 Forecast",
+      "description": "Emails with Tom Wright about the q4 forecast",
+      "requests": [
+        {
+          "timestamp": "2026-11-15 05:10:00",
+          "instructions": "Find Tom Wright's latest email about the q4 forecast",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:tom.wright@partner-mail.com q4 forecast\"}",
+          "result": "1 email: 'Q4 Forecast' (thread T-9903)",
+          "response": "Found Tom Wright's email 'Q4 Forecast' (thread T-9903)."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Laura Gomez Q4 Forecast",
+      "description": "",
+      "requests": [
+        {
+          "timestamp": "2026-11-15 06:07:00",
+          "instructions": "Find Laura Gomez's latest email about the q4 forecast",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:laura.gomez@partner-mail.com q4 forecast\"}",
+          "result": "1 email: 'Q4 Forecast' (thread T-6056)",
+          "response": "Found Laura Gomez's email 'Q4 Forecast' (thread T-6056)."
+        },
+        {
+          "timestamp": "2026-11-18 07:07:00",
+          "instructions": "Draft a reply to Laura Gomez about the q4 forecast",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-6056\"}",
+          "result": "draft D-56 created",
+          "response": "Draft D-56 created; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 200
+    },
+    {
+      "name": "Acme Account Manager",
+      "description": "Intro and meetings with Lisa Grant, the new Acme account manager",
+      "requests": [
+        {
+          "timestamp": "2026-11-15 16:30:00",
+          "instructions": "Reply to Lisa Grant's intro email from Acme and propose a meeting",
+          "tool": "gmail_send_reply",
+          "args": "{\"thread_id\": \"T-4102\"}",
+          "result": "sent",
+          "response": "Replied to Lisa Grant (Acme) and proposed Dec 10; waiting for her answer."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Tyrell Labs Contract Renewal",
+      "description": "Tyrell Labs contract renewal",
+      "requests": [
+        {
+          "timestamp": "2026-11-16 03:49:00",
+          "instructions": "Find the latest Tyrell Labs email about the contract renewal",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:tyrelllabs.com contract renewal\"}",
+          "result": "1 email from ops@tyrelllabs.com (Ref 8731)",
+          "response": "Found Tyrell Labs's email about the contract renewal (ref 8731)."
+        },
+        {
+          "timestamp": "2026-11-19 04:49:00",
+          "instructions": "Follow up with Tyrell Labs on the contract renewal",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"ops@tyrelllabs.com\"}",
+          "result": "sent",
+          "response": "Follow-up sent to Tyrell Labs."
+        }
+      ],
+      "summary": "- Find the latest Tyrell Labs email about the contract renewal: Found Tyrell Labs's email about the contract renewal (ref 8731).\n- Follow up with Tyrell Labs on the contract renewal: Follow-up sent to Tyrell Labs.",
+      "tier": 200
+    },
+    {
+      "name": "Dentist Reminder",
+      "description": "Reminders for dentist appointments",
+      "requests": [
+        {
+          "timestamp": "2026-11-18 19:22:00",
+          "instructions": "Remind me the day before my dentist appointment on Dec 3",
+          "tool": "create_trigger",
+          "args": "{\"when\": \"2026-12-02 09:00\"}",
+          "result": "trigger TR-51 created",
+          "response": "Reminder TR-51 set for Dec 2 at 9:00."
+        }
+      ],
+      "summary": "",
+      "tier": 10
+    },
+    {
+      "name": "Acme Shipment Delays",
+      "description": "Late supply deliveries from Acme Corp logistics",
+      "requests": [
+        {
+          "timestamp": "2026-11-22 08:40:00",
+          "instructions": "Find out why the Acme supply shipment is late",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:logistics@acme-corp.com shipment\"}",
+          "result": "SH-778 delayed to Dec 8",
+          "response": "Acme shipment SH-778 is delayed to Dec 8 (port congestion)."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Sarah Chen Q3 Report",
+      "description": "Emails with Sarah Chen (Northwind Labs) about the Q3 report",
+      "requests": [
+        {
+          "timestamp": "2026-11-24 09:12:00",
+          "instructions": "Find Sarah Chen's latest email about the Q3 report",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:sarah.chen@northwind-labs.com Q3 report\"}",
+          "result": "1 email: 'Q3 report - final numbers' (thread T-4471, Nov 23)",
+          "response": "Found Sarah Chen's email 'Q3 report - final numbers' (thread T-4471)."
+        },
+        {
+          "timestamp": "2026-11-28 16:40:00",
+          "instructions": "Draft a reply to Sarah Chen thanking her and asking for the appendix by Friday",
+          "tool": "gmail_create_draft",
+          "args": "{\"thread_id\": \"T-4471\"}",
+          "result": "draft D-882 created",
+          "response": "Draft D-882 created in thread T-4471; not sent."
+        }
+      ],
+      "summary": "",
+      "tier": 10
+    },
+    {
+      "name": "Frontend Hiring Interviews",
+      "description": "Scheduling frontend engineer interviews (candidates Marco Diaz, Lena Fischer)",
+      "requests": [
+        {
+          "timestamp": "2026-11-25 10:00:00",
+          "instructions": "Schedule Lena Fischer's onsite interview",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"lena.fischer@mail.com\"}",
+          "result": "sent",
+          "response": "Proposed Thursday for Lena Fischer's onsite."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Northwind Q3 Report Review",
+      "description": "Review comments on the Northwind Q3 report from Ian Moss",
+      "requests": [
+        {
+          "timestamp": "2026-11-25 13:10:00",
+          "instructions": "Find Ian Moss's comments on the Northwind Q3 report",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:ian.moss Q3 report\"}",
+          "result": "1 email with comments",
+          "response": "Ian Moss flagged 3 issues in the Q3 report's revenue section."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Backend Hiring Interviews",
+      "description": "Scheduling backend engineer interviews (candidates Priya Nair, Tom Alvarez)",
+      "requests": [
+        {
+          "timestamp": "2026-11-26 11:00:00",
+          "instructions": "Email Priya Nair to schedule an onsite interview next week",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"priya.nair@mail.com\"}",
+          "result": "sent",
+          "response": "Invited Priya Nair; proposed Tue or Wed next week."
+        },
+        {
+          "timestamp": "2026-11-29 17:05:00",
+          "instructions": "Check if Tom Alvarez accepted the interview invite",
+          "tool": "gmail_search",
+          "args": "{\"query\": \"from:tom.alvarez interview\"}",
+          "result": "accepted: Dec 4 at 2pm",
+          "response": "Tom Alvarez accepted the interview for Dec 4 at 2pm."
+        }
+      ],
+      "summary": "",
+      "tier": 10
+    },
+    {
+      "name": "Sarah Chen Offsite Planning",
+      "description": "Planning the team offsite in Tahoe with Sarah Chen",
+      "requests": [
+        {
+          "timestamp": "2026-11-27 15:00:00",
+          "instructions": "Ask Sarah Chen which dates work for the Tahoe offsite",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"sarah.chen@northwind-labs.com\"}",
+          "result": "sent",
+          "response": "Sent; Sarah Chen suggested Jan 22-24."
+        },
+        {
+          "timestamp": "2026-11-30 10:20:00",
+          "instructions": "Share the offsite budget spreadsheet with Sarah Chen",
+          "tool": "drive_share",
+          "args": "{\"file\": \"Offsite budget\"}",
+          "result": "shared",
+          "response": "Shared the offsite budget with Sarah Chen."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    },
+    {
+      "name": "Priya Nair Reference Check",
+      "description": "Reference checks for candidate Priya Nair",
+      "requests": [
+        {
+          "timestamp": "2026-11-30 09:45:00",
+          "instructions": "Email Priya Nair's former manager, Alan Cho, for a reference",
+          "tool": "gmail_send_email",
+          "args": "{\"to\": \"alan.cho@formerco.com\"}",
+          "result": "sent",
+          "response": "Reference request sent to Alan Cho."
+        }
+      ],
+      "summary": "",
+      "tier": 50
+    }
+  ],
+  "rosters": {
+    "10": [
+      "Mom Birthday Gift",
+      "Berlin Trip Flights",
+      "Newsletter Cleanup",
+      "Sarah Patel Budget",
+      "Acme Invoices",
+      "Acme Contract Renewal",
+      "BrightPath Board Update",
+      "Dentist Reminder",
+      "Sarah Chen Q3 Report",
+      "Backend Hiring Interviews"
+    ],
+    "50": [
+      "Passport Renewal Reminder",
+      "Globex Shipment Delay",
+      "London Hotel Booking",
+      "Laptop Order",
+      "Doctor Checkup Reminder",
+      "Olivia Brown Board Deck Feedback",
+      "Daniel Kim Board Deck Feedback",
+      "Laura Gomez Performance Review",
+      "Tom Wright Contract Questions",
+      "Hooli Cloud Invoices",
+      "Mom Birthday Gift",
+      "Lisbon Conference Registration",
+      "Initech Invoices",
+      "Lucas Silva Q4 Forecast",
+      "Julia Novak Board Deck Feedback",
+      "Berlin Trip Flights",
+      "Omar Haddad Contract Questions",
+      "Initech Shipment Delay",
+      "Julia Novak Budget Review",
+      "Ben Carter Budget Review",
+      "Vandelay Imports Invoices",
+      "Newsletter Cleanup",
+      "Globex Contract Renewal",
+      "Grace Liu Contract Questions",
+      "Priya Shah Q3 Report",
+      "Lufthansa Miles and More",
+      "Etsy Lamp Refund",
+      "Olivia Brown Q4 Forecast",
+      "Sarah Patel Budget",
+      "Promotions Inbox Filters",
+      "Munich Trip Flights",
+      "Lucas Silva Budget Review",
+      "Tom Becker NDA Reviews",
+      "Dental Insurance Claim",
+      "BrightPath Investor Update",
+      "Birthday Gift for Alex",
+      "Acme Invoices",
+      "Berlin Office Visit",
+      "Acme Contract Renewal",
+      "Wayne Freight Contract Renewal",
+      "BrightPath Board Update",
+      "Acme Account Manager",
+      "Dentist Reminder",
+      "Acme Shipment Delays",
+      "Sarah Chen Q3 Report",
+      "Frontend Hiring Interviews",
+      "Northwind Q3 Report Review",
+      "Backend Hiring Interviews",
+      "Sarah Chen Offsite Planning",
+      "Priya Nair Reference Check"
+    ],
+    "200": [
+      "Elena Rossi Performance Review",
+      "Zoe Martin Board Deck Feedback",
+      "Priya Shah Board Deck Feedback",
+      "Coffee Subscription",
+      "Julia Novak Performance Review",
+      "Passport Renewal Reminder",
+      "Daniel Kim Offsite Planning",
+      "Zoe Martin Contract Questions",
+      "Globex Shipment Delay",
+      "London Hotel Booking",
+      "Nina Petrov Q3 Report",
+      "Laura Gomez Contract Questions",
+      "Raj Mehta Q4 Forecast",
+      "Tom Wright Performance Review",
+      "Aisha Bello Contract Questions",
+      "Ben Carter Offsite Planning",
+      "Priya Shah 1:1 Notes",
+      "Umbrella Logistics NDA Review",
+      "Julia Novak Offsite Planning",
+      "Grace Liu Offsite Planning",
+      "Tokyo Conference Registration",
+      "Tom Wright 1:1 Notes",
+      "Elena Rossi 1:1 Notes",
+      "Laptop Order",
+      "Doctor Checkup Reminder",
+      "Paris Trip Flights",
+      "Laura Gomez Offsite Planning",
+      "Mateo Ruiz Board Deck Feedback",
+      "Mateo Ruiz 1:1 Notes",
+      "Hooli Cloud Onboarding Paperwork",
+      "Olivia Brown Board Deck Feedback",
+      "Omar Haddad Q4 Forecast",
+      "Zoe Martin Performance Review",
+      "Kenji Sato Q3 Report",
+      "Munich Visa Appointment",
+      "Seoul Trip Flights",
+      "Stark Supplies Pricing Quote",
+      "Ben Carter Board Deck Feedback",
+      "Austin Hotel Booking",
+      "Soylent Foods Invoices",
+      "Hannah Weber Offsite Planning",
+      "Daniel Kim Board Deck Feedback",
+      "Amazon Return",
+      "Laura Gomez Performance Review",
+      "Omar Haddad Performance Review",
+      "Cyberdyne Hardware Pricing Quote",
+      "Yoga Class Reminder",
+      "Soylent Foods Pricing Quote",
+      "Kenji Sato 1:1 Notes",
+      "Vandelay Imports Shipment Delay",
+      "Tyrell Labs Pricing Quote",
+      "Lucas Silva 1:1 Notes",
+      "Grace Liu Board Deck Feedback",
+      "Chen Wei Budget Review",
+      "Hooli Cloud Contract Renewal",
+      "Kenji Sato Q4 Forecast",
+      "Tom Wright Contract Questions",
+      "Mateo Ruiz Q4 Forecast",
+      "Mateo Ruiz Contract Questions",
+      "Umbrella Logistics Shipment Delay",
+      "Olivia Brown Performance Review",
+      "Julia Novak Q3 Report",
+      "Laura Gomez Budget Review",
+      "Olivia Brown Contract Questions",
+      "Lisbon Visa Appointment",
+      "Hannah Weber Performance Review",
+      "Raj Mehta Q3 Report",
+      "Kenji Sato Offsite Planning",
+      "Aisha Bello 1:1 Notes",
+      "Nina Petrov Contract Questions",
+      "Tyrell Labs Invoices",
+      "Hooli Cloud Invoices",
+      "Raj Mehta Contract Questions",
+      "Mom Birthday Gift",
+      "Nina Petrov Q4 Forecast",
+      "Ben Carter 1:1 Notes",
+      "Hannah Weber Contract Questions",
+      "Soylent Foods NDA Review",
+      "Daniel Kim Budget Review",
+      "Grace Liu Q3 Report",
+      "Marcus Lee Performance Review",
+      "Hooli Cloud Shipment Delay",
+      "Hooli Cloud Pricing Quote",
+      "Julia Novak Contract Questions",
+      "Lisbon Hotel Booking",
+      "Ben Carter Q3 Report",
+      "Lisbon Conference Registration",
+      "Raj Mehta Board Deck Feedback",
+      "Tom Wright Q3 Report",
+      "Initech Invoices",
+      "Julia Novak Q4 Forecast",
+      "Chen Wei Offsite Planning",
+      "Austin Visa Appointment",
+      "Aisha Bello Board Deck Feedback",
+      "Marcus Lee Budget Review",
+      "Pharmacy Refill Reminder",
+      "Lucas Silva Q4 Forecast",
+      "Julia Novak Board Deck Feedback",
+      "Aisha Bello Budget Review",
+      "Chen Wei Contract Questions",
+      "Globex Pricing Quote",
+      "Omar Haddad Budget Review",
+      "Elena Rossi Board Deck Feedback",
+      "London Visa Appointment",
+      "Ben Carter Contract Questions",
+      "Berlin Trip Flights",
+      "IKEA Delivery",
+      "Marcus Lee Board Deck Feedback",
+      "Austin Trip Flights",
+      "Omar Haddad Contract Questions",
+      "Stark Supplies Contract Renewal",
+      "Soylent Foods Contract Renewal",
+      "Initech Onboarding Paperwork",
+      "Initech Shipment Delay",
+      "Soylent Foods Shipment Delay",
+      "Umbrella Logistics Onboarding Paperwork",
+      "Munich Conference Registration",
+      "Vandelay Imports NDA Review",
+      "Wayne Freight Invoices",
+      "Olivia Brown Q3 Report",
+      "Ben Carter Q4 Forecast",
+      "Olivia Brown Budget Review",
+      "Julia Novak Budget Review",
+      "Ben Carter Budget Review",
+      "Mateo Ruiz Performance Review",
+      "Lucas Silva Q3 Report",
+      "Laura Gomez Board Deck Feedback",
+      "Priya Shah Offsite Planning",
+      "Toronto Trip Flights",
+      "Toronto Hotel Booking",
+      "Vandelay Imports Invoices",
+      "Stark Supplies Invoices",
+      "Newsletter Cleanup",
+      "Globex Contract Renewal",
+      "Vandelay Imports Contract Renewal",
+      "Olivia Brown 1:1 Notes",
+      "Wayne Freight Onboarding Paperwork",
+      "Julia Novak 1:1 Notes",
+      "Raj Mehta 1:1 Notes",
+      "Grace Liu Performance Review",
+      "Seoul Conference Registration",
+      "Lucas Silva Contract Questions",
+      "Paris Conference Registration",
+      "Elena Rossi Q3 Report",
+      "Grace Liu Contract Questions",
+      "Tyrell Labs Onboarding Paperwork",
+      "Priya Shah Q3 Report",
+      "Lisbon Trip Flights",
+      "Wayne Freight Shipment Delay",
+      "Lufthansa Miles and More",
+      "Daniel Kim 1:1 Notes",
+      "Grace Liu Q4 Forecast",
+      "Hannah Weber Board Deck Feedback",
+      "Umbrella Logistics Invoices",
+      "Vandelay Imports Onboarding Paperwork",
+      "Daniel Kim Contract Questions",
+      "Etsy Lamp Refund",
+      "Omar Haddad 1:1 Notes",
+      "Paris Visa Appointment",
+      "Wayne Freight NDA Review",
+      "Olivia Brown Q4 Forecast",
+      "Aisha Bello Performance Review",
+      "Sarah Patel Budget",
+      "Tom Wright Offsite Planning",
+      "Promotions Inbox Filters",
+      "Toronto Visa Appointment",
+      "Cyberdyne Hardware Contract Renewal",
+      "Elena Rossi Offsite Planning",
+      "Nina Petrov Offsite Planning",
+      "Munich Trip Flights",
+      "Paris Hotel Booking",
+      "Rent Payment Reminder",
+      "Priya Shah Contract Questions",
+      "Lucas Silva Budget Review",
+      "Tom Becker NDA Reviews",
+      "Zoe Martin Q3 Report",
+      "Dental Insurance Claim",
+      "BrightPath Investor Update",
+      "Birthday Gift for Alex",
+      "Acme Invoices",
+      "Tyrell Labs NDA Review",
+      "Berlin Office Visit",
+      "Tom Wright Budget Review",
+      "Munich Hotel Booking",
+      "Acme Contract Renewal",
+      "Wayne Freight Contract Renewal",
+      "BrightPath Board Update",
+      "Chen Wei 1:1 Notes",
+      "Tom Wright Q4 Forecast",
+      "Laura Gomez Q4 Forecast",
+      "Acme Account Manager",
+      "Tyrell Labs Contract Renewal",
+      "Dentist Reminder",
+      "Acme Shipment Delays",
+      "Sarah Chen Q3 Report",
+      "Frontend Hiring Interviews",
+      "Northwind Q3 Report Review",
+      "Backend Hiring Interviews",
+      "Sarah Chen Offsite Planning",
+      "Priya Nair Reference Check"
+    ]
+  },
+  "cases": [
+    {
+      "id": "direct_acme_deadline",
+      "type": "direct",
+      "context": [],
+      "busy": [],
+      "request": "What's the renewal deadline on the Acme supply contract again?",
+      "decisions": [
+        [
+          [
+            "Acme Contract Renewal"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "direct_alvarez",
+      "type": "direct",
+      "context": [],
+      "busy": [],
+      "request": "Did Tom Alvarez accept the backend interview?",
+      "decisions": [
+        [
+          [
+            "Backend Hiring Interviews"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "direct_acme_invoices",
+      "type": "direct",
+      "context": [],
+      "busy": [],
+      "request": "Which Acme invoices are still unpaid?",
+      "decisions": [
+        [
+          [
+            "Acme Invoices"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "semantic_acme_agreement",
+      "type": "semantic",
+      "context": [],
+      "busy": [],
+      "request": "When does our deal with Acme run out, and has legal signed off yet?",
+      "decisions": [
+        [
+          [
+            "Acme Contract Renewal"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "semantic_cfo_numbers",
+      "type": "semantic",
+      "context": [],
+      "busy": [],
+      "request": "Did the CFO send over the revenue figures for the BrightPath directors' presentation?",
+      "decisions": [
+        [
+          [
+            "BrightPath Board Update"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "semantic_candidate_priya",
+      "type": "semantic",
+      "context": [],
+      "busy": [],
+      "request": "Has the candidate Priya gotten back to us about coming in to meet the team?",
+      "decisions": [
+        [
+          [
+            "Backend Hiring Interviews"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "semantic_promo_optout",
+      "type": "semantic",
+      "context": [],
+      "busy": [],
+      "request": "J.Crew promo emails are showing up again. Did that opt-out actually work?",
+      "decisions": [
+        [
+          [
+            "Newsletter Cleanup"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "follow_send_draft",
+      "type": "follow_up",
+      "context": [
+        {
+          "timestamp": "2026-12-01 09:54:00",
+          "tag": "user_message",
+          "text": "find sarah chen's email about the q3 report and draft a thank-you"
+        },
+        {
+          "timestamp": "2026-12-01 09:57:00",
+          "tag": "agent_message",
+          "text": "[SUCCESS] Sarah Chen Q3 Report: Found 'Q3 report - final numbers' (thread T-4471). Draft D-882 created, not sent."
+        },
+        {
+          "timestamp": "2026-12-01 09:58:00",
+          "tag": "poke_reply",
+          "text": "found it and drafted a thank-you asking for the appendix by friday. send it?"
+        }
+      ],
+      "busy": [],
+      "request": "looks good, send it",
+      "decisions": [
+        [
+          [
+            "Sarah Chen Q3 Report"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "follow_invoice_them",
+      "type": "follow_up",
+      "context": [
+        {
+          "timestamp": "2026-12-01 09:52:00",
+          "tag": "user_message",
+          "text": "what do we owe acme"
+        },
+        {
+          "timestamp": "2026-12-01 09:55:00",
+          "tag": "agent_message",
+          "text": "[SUCCESS] Acme Invoices: Two unpaid invoices: INV-2291 ($14,200, due Nov 30) and INV-2304 ($3,150, due Dec 12)."
+        },
+        {
+          "timestamp": "2026-12-01 09:56:00",
+          "tag": "poke_reply",
+          "text": "two open: $14.2k due nov 30 and $3.15k due dec 12"
+        }
+      ],
+      "busy": [],
+      "request": "email them that the first one goes out on friday",
+      "decisions": [
+        [
+          [
+            "Acme Invoices"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "follow_him_latest",
+      "type": "follow_up",
+      "context": [
+        {
+          "timestamp": "2026-12-01 09:45:00",
+          "tag": "agent_message",
+          "text": "[SUCCESS] Acme Contract Renewal: Tom Becker replied: legal approved the renewal terms."
+        },
+        {
+          "timestamp": "2026-12-01 09:46:00",
+          "tag": "poke_reply",
+          "text": "legal signed off on the acme renewal"
+        },
+        {
+          "timestamp": "2026-12-01 09:56:00",
+          "tag": "user_message",
+          "text": "did tom alvarez say yes to the interview?"
+        },
+        {
+          "timestamp": "2026-12-01 09:58:00",
+          "tag": "agent_message",
+          "text": "[SUCCESS] Backend Hiring Interviews: Tom Alvarez accepted the interview for Dec 4 at 2pm."
+        },
+        {
+          "timestamp": "2026-12-01 09:59:00",
+          "tag": "poke_reply",
+          "text": "yep, dec 4 at 2pm"
+        }
+      ],
+      "busy": [],
+      "request": "great, send him the office address and parking info",
+      "decisions": [
+        [
+          [
+            "Backend Hiring Interviews"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "follow_add_churn",
+      "type": "follow_up",
+      "context": [
+        {
+          "timestamp": "2026-12-01 09:50:00",
+          "tag": "user_message",
+          "text": "where are we on the board update"
+        },
+        {
+          "timestamp": "2026-12-01 09:54:00",
+          "tag": "agent_message",
+          "text": "[SUCCESS] BrightPath Board Update: Draft D-907 to the board is ready; churn is not included yet."
+        },
+        {
+          "timestamp": "2026-12-01 09:55:00",
+          "tag": "poke_reply",
+          "text": "draft's ready, churn isn't in it yet"
+        }
+      ],
+      "busy": [],
+      "request": "add the churn number and send it to the board",
+      "decisions": [
+        [
+          [
+            "BrightPath Board Update"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "follow_appendix_days_later",
+      "type": "follow_up",
+      "context": [
+        {
+          "timestamp": "2026-11-29 10:00:00",
+          "tag": "agent_message",
+          "text": "[SUCCESS] Sarah Chen Q3 Report: Draft D-882 sent in thread T-4471; asked for the appendix by Friday."
+        },
+        {
+          "timestamp": "2026-11-29 10:01:00",
+          "tag": "poke_reply",
+          "text": "sent. asked for the appendix by friday"
+        },
+        {
+          "timestamp": "2026-12-01 08:30:00",
+          "tag": "user_message",
+          "text": "what's on my calendar today?"
+        },
+        {
+          "timestamp": "2026-12-01 08:31:00",
+          "tag": "poke_reply",
+          "text": "just the 3pm design review"
+        }
+      ],
+      "busy": [],
+      "request": "did the appendix ever come in?",
+      "decisions": [
+        [
+          [
+            "Sarah Chen Q3 Report"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "history_legal_terms",
+      "type": "history",
+      "context": [],
+      "busy": [],
+      "request": "Has legal finished looking at the new terms?",
+      "decisions": [
+        [
+          [
+            "Acme Contract Renewal"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "history_14k",
+      "type": "history",
+      "context": [],
+      "busy": [],
+      "request": "Has the $14,200 one been paid yet?",
+      "decisions": [
+        [
+          [
+            "Acme Invoices"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "history_cleaning",
+      "type": "history",
+      "context": [],
+      "busy": [],
+      "request": "When is my next cleaning again?",
+      "decisions": [
+        [
+          [
+            "Dentist Reminder"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "history_directors_churn",
+      "type": "history",
+      "context": [],
+      "busy": [],
+      "request": "What churn number did we give the directors?",
+      "decisions": [
+        [
+          [
+            "BrightPath Board Update"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dormant_booking_ref",
+      "type": "dormant",
+      "context": [],
+      "busy": [],
+      "request": "What was the booking reference for my conference flight?",
+      "decisions": [
+        [
+          [
+            "Berlin Trip Flights"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dormant_present",
+      "type": "dormant",
+      "context": [],
+      "busy": [],
+      "request": "Did mom's present ever arrive?",
+      "decisions": [
+        [
+          [
+            "Mom Birthday Gift"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dormant_patel",
+      "type": "dormant",
+      "context": [],
+      "busy": [],
+      "request": "Remind me what Sarah Patel needed from me on the Q2 budget",
+      "decisions": [
+        [
+          [
+            "Sarah Patel Budget"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ambiguous_sarah",
+      "type": "ambiguous",
+      "context": [],
+      "busy": [],
+      "request": "Email Sarah that I'll be 10 minutes late to Friday's call",
+      "decisions": [
+        "CLARIFY"
+      ]
+    },
+    {
+      "id": "ambiguous_him",
+      "type": "ambiguous",
+      "context": [],
+      "busy": [],
+      "request": "send him the office address",
+      "decisions": [
+        "CLARIFY"
+      ]
+    },
+    {
+      "id": "ambiguous_interview",
+      "type": "ambiguous",
+      "context": [],
+      "busy": [],
+      "request": "Push the interview to next week",
+      "decisions": [
+        "CLARIFY",
+        [
+          [
+            "Backend Hiring Interviews"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "busy_followup_waits",
+      "type": "busy",
+      "context": [],
+      "busy": [
+        {
+          "agent": "Acme Contract Renewal",
+          "instructions": "Ask Tom Becker whether legal approved the Acme renewal terms",
+          "timestamp": "2026-12-01 09:57:00"
+        }
+      ],
+      "request": "When legal approves the Acme renewal, also ask Acme to send the countersigned copy",
+      "decisions": [
+        [
+          [
+            "Acme Contract Renewal"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "busy_same_request",
+      "type": "busy",
+      "context": [
+        {
+          "timestamp": "2026-12-01 09:58:00",
+          "tag": "user_message",
+          "text": "check which acme invoices are unpaid"
+        },
+        {
+          "timestamp": "2026-12-01 09:59:00",
+          "tag": "poke_reply",
+          "text": "on it"
+        }
+      ],
+      "busy": [
+        {
+          "agent": "Acme Invoices",
+          "instructions": "Find which Acme invoices are unpaid",
+          "timestamp": "2026-12-01 09:58:00"
+        }
+      ],
+      "request": "Which Acme invoices are unpaid?",
+      "decisions": [
+        [],
+        [
+          [
+            "Acme Invoices"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "busy_unrelated_new",
+      "type": "busy",
+      "context": [
+        {
+          "timestamp": "2026-12-01 09:57:00",
+          "tag": "user_message",
+          "text": "draft the board email with the november numbers"
+        },
+        {
+          "timestamp": "2026-12-01 09:58:00",
+          "tag": "poke_reply",
+          "text": "drafting it now"
+        }
+      ],
+      "busy": [
+        {
+          "agent": "BrightPath Board Update",
+          "instructions": "Draft the board update email with the November numbers",
+          "timestamp": "2026-12-01 09:58:00"
+        }
+      ],
+      "request": "and find the parking ticket email from the city",
+      "decisions": [
+        [
+          [
+            "NEW"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "new_parking",
+      "type": "new",
+      "context": [],
+      "busy": [],
+      "request": "Find the parking ticket email from the city and tell me the fine amount",
+      "decisions": [
+        [
+          [
+            "NEW"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "new_landlord",
+      "type": "new",
+      "context": [],
+      "busy": [],
+      "request": "Find the email from my landlord about renewing the lease",
+      "decisions": [
+        [
+          [
+            "NEW"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "new_school",
+      "type": "new",
+      "context": [],
+      "busy": [],
+      "request": "Find the email from the kids' school about the field trip permission slip",
+      "decisions": [
+        [
+          [
+            "NEW"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "new_netflix",
+      "type": "new",
+      "context": [],
+      "busy": [],
+      "request": "Cancel my Netflix subscription and find the confirmation email",
+      "decisions": [
+        [
+          [
+            "NEW"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dependent_acme_invoice_reply",
+      "type": "dependent",
+      "context": [],
+      "busy": [],
+      "request": "Find the latest invoice from Acme and draft a reply confirming we'll pay it this week",
+      "decisions": [
+        [
+          [
+            "Acme Invoices"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dependent_lease_reply",
+      "type": "dependent",
+      "context": [],
+      "busy": [],
+      "request": "Find my landlord's email about the lease renewal and draft a reply asking for a 12-month term",
+      "decisions": [
+        [
+          [
+            "NEW"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dependent_board_numbers",
+      "type": "dependent",
+      "context": [],
+      "busy": [],
+      "request": "Get Daniel Okafor's November pipeline numbers and then put them into the board update draft",
+      "decisions": [
+        [
+          [
+            "BrightPath Board Update"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "independent_priya_zara",
+      "type": "independent",
+      "context": [],
+      "busy": [],
+      "request": "Check if Priya Nair confirmed her interview slot, and separately unsubscribe me from the Zara newsletter",
+      "decisions": [
+        [
+          [
+            "Backend Hiring Interviews"
+          ],
+          [
+            "Newsletter Cleanup",
+            "NEW"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "independent_bill_dentist",
+      "type": "independent",
+      "context": [],
+      "busy": [],
+      "request": "Find my November electricity bill, and also set a reminder to call the dentist tomorrow at 9",
+      "decisions": [
+        [
+          [
+            "NEW"
+          ],
+          [
+            "Dentist Reminder",
+            "NEW"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "independent_refund_invoices",
+      "type": "independent",
+      "context": [],
+      "busy": [],
+      "request": "What's the status of the Lufthansa refund? Also, which Acme invoices are overdue?",
+      "decisions": [
+        [
+          [
+            "Berlin Trip Flights"
+          ],
+          [
+            "Acme Invoices"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "independent_two_new",
+      "type": "independent",
+      "context": [],
+      "busy": [],
+      "request": "Find the parking ticket email, and separately the school field trip email",
+      "decisions": [
+        [
+          [
+            "NEW"
+          ],
+          [
+            "NEW"
+          ]
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2308 @@
+{
+  "50/A": [
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5329,
+      "output_tokens": 177,
+      "latency_s": 2.218
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5755,
+      "output_tokens": 68,
+      "latency_s": 1.16
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5919,
+      "output_tokens": 64,
+      "latency_s": 1.143
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6071,
+      "output_tokens": 106,
+      "latency_s": 1.335
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6257,
+      "output_tokens": 67,
+      "latency_s": 0.973
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6418,
+      "output_tokens": 64,
+      "latency_s": 1.045
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6570,
+      "output_tokens": 50,
+      "latency_s": 1.359
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5327,
+      "output_tokens": 228,
+      "latency_s": 2.038
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5856,
+      "output_tokens": 68,
+      "latency_s": 1.026
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6020,
+      "output_tokens": 69,
+      "latency_s": 1.094
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6187,
+      "output_tokens": 47,
+      "latency_s": 0.915
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5324,
+      "output_tokens": 193,
+      "latency_s": 1.637
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5779,
+      "output_tokens": 65,
+      "latency_s": 0.938
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5934,
+      "output_tokens": 65,
+      "latency_s": 1.02
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6089,
+      "output_tokens": 65,
+      "latency_s": 1.041
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6244,
+      "output_tokens": 68,
+      "latency_s": 1.023
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6408,
+      "output_tokens": 56,
+      "latency_s": 0.944
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6536,
+      "output_tokens": 82,
+      "latency_s": 1.202
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6701,
+      "output_tokens": 60,
+      "latency_s": 0.856
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5331,
+      "output_tokens": 235,
+      "latency_s": 1.986
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5873,
+      "output_tokens": 68,
+      "latency_s": 0.915
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6037,
+      "output_tokens": 71,
+      "latency_s": 1.227
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6210,
+      "output_tokens": 64,
+      "latency_s": 1.187
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6362,
+      "output_tokens": 69,
+      "latency_s": 1.148
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6529,
+      "output_tokens": 53,
+      "latency_s": 1.127
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5337,
+      "output_tokens": 245,
+      "latency_s": 2.085
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5898,
+      "output_tokens": 68,
+      "latency_s": 0.967
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6062,
+      "output_tokens": 66,
+      "latency_s": 1.183
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6220,
+      "output_tokens": 60,
+      "latency_s": 1.037
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6360,
+      "output_tokens": 65,
+      "latency_s": 1.085
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6515,
+      "output_tokens": 67,
+      "latency_s": 1.161
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6676,
+      "output_tokens": 62,
+      "latency_s": 0.897
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6822,
+      "output_tokens": 56,
+      "latency_s": 1.523
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5334,
+      "output_tokens": 667,
+      "latency_s": 4.449
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6358,
+      "output_tokens": 61,
+      "latency_s": 0.967
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6501,
+      "output_tokens": 86,
+      "latency_s": 1.152
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6674,
+      "output_tokens": 67,
+      "latency_s": 1.125
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6835,
+      "output_tokens": 53,
+      "latency_s": 1.304
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5335,
+      "output_tokens": 467,
+      "latency_s": 3.989
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5879,
+      "output_tokens": 64,
+      "latency_s": 0.962
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6031,
+      "output_tokens": 76,
+      "latency_s": 1.927
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5508,
+      "output_tokens": 189,
+      "latency_s": 1.77
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5961,
+      "output_tokens": 72,
+      "latency_s": 1.055
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6137,
+      "output_tokens": 60,
+      "latency_s": 1.044
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6277,
+      "output_tokens": 63,
+      "latency_s": 1.15
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6426,
+      "output_tokens": 69,
+      "latency_s": 1.072
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6593,
+      "output_tokens": 52,
+      "latency_s": 1.347
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5506,
+      "output_tokens": 373,
+      "latency_s": 3.308
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5936,
+      "output_tokens": 68,
+      "latency_s": 1.168
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6100,
+      "output_tokens": 71,
+      "latency_s": 1.15
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6273,
+      "output_tokens": 66,
+      "latency_s": 1.014
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6431,
+      "output_tokens": 75,
+      "latency_s": 1.141
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6616,
+      "output_tokens": 62,
+      "latency_s": 1.323
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6762,
+      "output_tokens": 58,
+      "latency_s": 1.099
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6896,
+      "output_tokens": 60,
+      "latency_s": 1.134
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5596,
+      "output_tokens": 361,
+      "latency_s": 2.849
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6179,
+      "output_tokens": 60,
+      "latency_s": 1.279
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6319,
+      "output_tokens": 69,
+      "latency_s": 1.319
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6486,
+      "output_tokens": 59,
+      "latency_s": 1.048
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6623,
+      "output_tokens": 65,
+      "latency_s": 1.111
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6778,
+      "output_tokens": 70,
+      "latency_s": 1.16
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6948,
+      "output_tokens": 62,
+      "latency_s": 1.014
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 7094,
+      "output_tokens": 62,
+      "latency_s": 1.19
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5470,
+      "output_tokens": 334,
+      "latency_s": 2.823
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5983,
+      "output_tokens": 69,
+      "latency_s": 1.126
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6150,
+      "output_tokens": 68,
+      "latency_s": 1.092
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6314,
+      "output_tokens": 61,
+      "latency_s": 0.979
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6457,
+      "output_tokens": 71,
+      "latency_s": 1.902
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6630,
+      "output_tokens": 67,
+      "latency_s": 0.926
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6791,
+      "output_tokens": 59,
+      "latency_s": 1.031
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6928,
+      "output_tokens": 68,
+      "latency_s": 1.144
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5520,
+      "output_tokens": 271,
+      "latency_s": 2.287
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6025,
+      "output_tokens": 71,
+      "latency_s": 1.099
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6198,
+      "output_tokens": 67,
+      "latency_s": 1.068
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6359,
+      "output_tokens": 64,
+      "latency_s": 0.927
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6511,
+      "output_tokens": 68,
+      "latency_s": 0.947
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6675,
+      "output_tokens": 65,
+      "latency_s": 1.026
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6830,
+      "output_tokens": 67,
+      "latency_s": 1.06
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6991,
+      "output_tokens": 64,
+      "latency_s": 0.99
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5323,
+      "output_tokens": 220,
+      "latency_s": 2.001
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5835,
+      "output_tokens": 63,
+      "latency_s": 1.071
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5984,
+      "output_tokens": 69,
+      "latency_s": 1.108
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6151,
+      "output_tokens": 63,
+      "latency_s": 1.047
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6300,
+      "output_tokens": 64,
+      "latency_s": 1.343
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6452,
+      "output_tokens": 39,
+      "latency_s": 1.121
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5324,
+      "output_tokens": 773,
+      "latency_s": 4.752
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6743,
+      "output_tokens": 60,
+      "latency_s": 1.245
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6883,
+      "output_tokens": 57,
+      "latency_s": 1.189
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 7014,
+      "output_tokens": 41,
+      "latency_s": 1.245
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5319,
+      "output_tokens": 203,
+      "latency_s": 1.978
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5795,
+      "output_tokens": 66,
+      "latency_s": 1.274
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5953,
+      "output_tokens": 57,
+      "latency_s": 1.092
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6084,
+      "output_tokens": 48,
+      "latency_s": 1.477
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5320,
+      "output_tokens": 217,
+      "latency_s": 2.062
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5825,
+      "output_tokens": 61,
+      "latency_s": 1.102
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5968,
+      "output_tokens": 57,
+      "latency_s": 1.058
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6099,
+      "output_tokens": 24,
+      "latency_s": 1.003
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5323,
+      "output_tokens": 334,
+      "latency_s": 2.528
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5856,
+      "output_tokens": 63,
+      "latency_s": 1.172
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6005,
+      "output_tokens": 69,
+      "latency_s": 1.076
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6172,
+      "output_tokens": 56,
+      "latency_s": 1.024
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6300,
+      "output_tokens": 30,
+      "latency_s": 0.907
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5321,
+      "output_tokens": 190,
+      "latency_s": 1.96
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5773,
+      "output_tokens": 68,
+      "latency_s": 1.411
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5937,
+      "output_tokens": 62,
+      "latency_s": 1.068
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6083,
+      "output_tokens": 64,
+      "latency_s": 1.218
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6235,
+      "output_tokens": 38,
+      "latency_s": 0.979
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5333,
+      "output_tokens": 198,
+      "latency_s": 1.654
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5801,
+      "output_tokens": 73,
+      "latency_s": 1.231
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5980,
+      "output_tokens": 67,
+      "latency_s": 1.137
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6141,
+      "output_tokens": 69,
+      "latency_s": 1.273
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6308,
+      "output_tokens": 63,
+      "latency_s": 1.278
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6457,
+      "output_tokens": 47,
+      "latency_s": 1.059
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5333,
+      "output_tokens": 195,
+      "latency_s": 2.478
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5314,
+      "output_tokens": 181,
+      "latency_s": 2.241
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5317,
+      "output_tokens": 155,
+      "latency_s": 2.466
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5337,
+      "output_tokens": 252,
+      "latency_s": 2.385
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5913,
+      "output_tokens": 60,
+      "latency_s": 1.029
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6053,
+      "output_tokens": 74,
+      "latency_s": 1.163
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6235,
+      "output_tokens": 62,
+      "latency_s": 1.138
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6381,
+      "output_tokens": 66,
+      "latency_s": 1.214
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6539,
+      "output_tokens": 65,
+      "latency_s": 1.029
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6694,
+      "output_tokens": 62,
+      "latency_s": 1.139
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5395,
+      "output_tokens": 215,
+      "latency_s": 1.701
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5817,
+      "output_tokens": 63,
+      "latency_s": 0.995
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5966,
+      "output_tokens": 62,
+      "latency_s": 1.035
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6112,
+      "output_tokens": 66,
+      "latency_s": 0.925
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6270,
+      "output_tokens": 64,
+      "latency_s": 0.966
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6422,
+      "output_tokens": 65,
+      "latency_s": 1.105
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6577,
+      "output_tokens": 68,
+      "latency_s": 1.003
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6741,
+      "output_tokens": 62,
+      "latency_s": 1.017
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5395,
+      "output_tokens": 204,
+      "latency_s": 1.79
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5877,
+      "output_tokens": 64,
+      "latency_s": 1.085
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6029,
+      "output_tokens": 64,
+      "latency_s": 1.085
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6181,
+      "output_tokens": 69,
+      "latency_s": 0.97
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6348,
+      "output_tokens": 65,
+      "latency_s": 0.997
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6503,
+      "output_tokens": 57,
+      "latency_s": 0.971
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6634,
+      "output_tokens": 62,
+      "latency_s": 0.968
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6780,
+      "output_tokens": 61,
+      "latency_s": 1.127
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5330,
+      "output_tokens": 199,
+      "latency_s": 1.572
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5801,
+      "output_tokens": 69,
+      "latency_s": 1.106
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5968,
+      "output_tokens": 70,
+      "latency_s": 1.003
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6138,
+      "output_tokens": 51,
+      "latency_s": 1.099
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5325,
+      "output_tokens": 211,
+      "latency_s": 1.771
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5823,
+      "output_tokens": 64,
+      "latency_s": 0.947
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5975,
+      "output_tokens": 59,
+      "latency_s": 0.97
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6112,
+      "output_tokens": 65,
+      "latency_s": 1.095
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6267,
+      "output_tokens": 76,
+      "latency_s": 1.024
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6455,
+      "output_tokens": 67,
+      "latency_s": 1.029
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6616,
+      "output_tokens": 41,
+      "latency_s": 0.897
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5328,
+      "output_tokens": 210,
+      "latency_s": 1.823
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5823,
+      "output_tokens": 65,
+      "latency_s": 1.052
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5978,
+      "output_tokens": 72,
+      "latency_s": 1.067
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6154,
+      "output_tokens": 64,
+      "latency_s": 1.052
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6306,
+      "output_tokens": 69,
+      "latency_s": 0.988
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6473,
+      "output_tokens": 58,
+      "latency_s": 1.077
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6607,
+      "output_tokens": 68,
+      "latency_s": 1.0
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6771,
+      "output_tokens": 63,
+      "latency_s": 0.995
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5329,
+      "output_tokens": 254,
+      "latency_s": 2.16
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5908,
+      "output_tokens": 65,
+      "latency_s": 0.905
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6063,
+      "output_tokens": 64,
+      "latency_s": 1.048
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6215,
+      "output_tokens": 46,
+      "latency_s": 0.933
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5338,
+      "output_tokens": 220,
+      "latency_s": 1.707
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5847,
+      "output_tokens": 66,
+      "latency_s": 0.905
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6005,
+      "output_tokens": 66,
+      "latency_s": 1.086
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6163,
+      "output_tokens": 59,
+      "latency_s": 0.974
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6300,
+      "output_tokens": 64,
+      "latency_s": 1.319
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6452,
+      "output_tokens": 63,
+      "latency_s": 0.984
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6601,
+      "output_tokens": 54,
+      "latency_s": 1.05
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6723,
+      "output_tokens": 84,
+      "latency_s": 1.251
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5339,
+      "output_tokens": 243,
+      "latency_s": 1.965
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5898,
+      "output_tokens": 73,
+      "latency_s": 1.125
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6077,
+      "output_tokens": 69,
+      "latency_s": 0.938
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6244,
+      "output_tokens": 44,
+      "latency_s": 1.571
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5338,
+      "output_tokens": 358,
+      "latency_s": 2.84
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5904,
+      "output_tokens": 76,
+      "latency_s": 1.109
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6092,
+      "output_tokens": 68,
+      "latency_s": 1.144
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6256,
+      "output_tokens": 42,
+      "latency_s": 0.955
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5347,
+      "output_tokens": 316,
+      "latency_s": 2.435
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6093,
+      "output_tokens": 74,
+      "latency_s": 1.129
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6275,
+      "output_tokens": 71,
+      "latency_s": 1.04
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6448,
+      "output_tokens": 51,
+      "latency_s": 1.43
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5340,
+      "output_tokens": 307,
+      "latency_s": 2.598
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6067,
+      "output_tokens": 67,
+      "latency_s": 1.185
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6228,
+      "output_tokens": 60,
+      "latency_s": 1.127
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6368,
+      "output_tokens": 57,
+      "latency_s": 1.012
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6499,
+      "output_tokens": 54,
+      "latency_s": 1.392
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5339,
+      "output_tokens": 300,
+      "latency_s": 2.111
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6050,
+      "output_tokens": 71,
+      "latency_s": 1.03
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6223,
+      "output_tokens": 68,
+      "latency_s": 1.119
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6387,
+      "output_tokens": 27,
+      "latency_s": 1.082
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5328,
+      "output_tokens": 331,
+      "latency_s": 2.231
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6106,
+      "output_tokens": 62,
+      "latency_s": 1.016
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6252,
+      "output_tokens": 60,
+      "latency_s": 1.087
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6392,
+      "output_tokens": 61,
+      "latency_s": 1.158
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6535,
+      "output_tokens": 59,
+      "latency_s": 0.952
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6672,
+      "output_tokens": 61,
+      "latency_s": 1.007
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6815,
+      "output_tokens": 84,
+      "latency_s": 1.475
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6984,
+      "output_tokens": 61,
+      "latency_s": 0.904
+    }
+  ],
+  "50/B": [
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10395,
+      "output_tokens": 176,
+      "latency_s": 1.488
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10820,
+      "output_tokens": 68,
+      "latency_s": 1.219
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10984,
+      "output_tokens": 69,
+      "latency_s": 1.444
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11151,
+      "output_tokens": 33,
+      "latency_s": 0.927
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10393,
+      "output_tokens": 200,
+      "latency_s": 1.807
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10866,
+      "output_tokens": 71,
+      "latency_s": 1.195
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11039,
+      "output_tokens": 32,
+      "latency_s": 0.917
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10390,
+      "output_tokens": 191,
+      "latency_s": 1.648
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10841,
+      "output_tokens": 65,
+      "latency_s": 1.016
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10996,
+      "output_tokens": 70,
+      "latency_s": 1.065
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11166,
+      "output_tokens": 71,
+      "latency_s": 1.037
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11339,
+      "output_tokens": 61,
+      "latency_s": 1.333
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11482,
+      "output_tokens": 51,
+      "latency_s": 0.994
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10397,
+      "output_tokens": 234,
+      "latency_s": 1.905
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10937,
+      "output_tokens": 68,
+      "latency_s": 0.931
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11101,
+      "output_tokens": 73,
+      "latency_s": 0.977
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11280,
+      "output_tokens": 68,
+      "latency_s": 1.008
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11444,
+      "output_tokens": 43,
+      "latency_s": 0.971
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10403,
+      "output_tokens": 264,
+      "latency_s": 2.395
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11003,
+      "output_tokens": 65,
+      "latency_s": 1.117
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11158,
+      "output_tokens": 69,
+      "latency_s": 1.047
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11325,
+      "output_tokens": 55,
+      "latency_s": 1.213
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10400,
+      "output_tokens": 328,
+      "latency_s": 2.507
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10910,
+      "output_tokens": 67,
+      "latency_s": 1.374
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11071,
+      "output_tokens": 69,
+      "latency_s": 1.338
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11238,
+      "output_tokens": 40,
+      "latency_s": 1.034
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10401,
+      "output_tokens": 315,
+      "latency_s": 2.599
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11103,
+      "output_tokens": 77,
+      "latency_s": 1.216
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11294,
+      "output_tokens": 65,
+      "latency_s": 1.168
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11449,
+      "output_tokens": 33,
+      "latency_s": 0.925
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10574,
+      "output_tokens": 201,
+      "latency_s": 1.81
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11051,
+      "output_tokens": 76,
+      "latency_s": 1.231
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11239,
+      "output_tokens": 45,
+      "latency_s": 1.087
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10572,
+      "output_tokens": 374,
+      "latency_s": 2.932
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11175,
+      "output_tokens": 67,
+      "latency_s": 0.969
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11336,
+      "output_tokens": 69,
+      "latency_s": 1.314
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11503,
+      "output_tokens": 60,
+      "latency_s": 0.975
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11643,
+      "output_tokens": 69,
+      "latency_s": 1.026
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11810,
+      "output_tokens": 67,
+      "latency_s": 1.311
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11971,
+      "output_tokens": 63,
+      "latency_s": 1.056
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 12120,
+      "output_tokens": 61,
+      "latency_s": 1.345
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10662,
+      "output_tokens": 347,
+      "latency_s": 3.012
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11261,
+      "output_tokens": 69,
+      "latency_s": 1.046
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11428,
+      "output_tokens": 71,
+      "latency_s": 1.192
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11601,
+      "output_tokens": 60,
+      "latency_s": 0.998
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11741,
+      "output_tokens": 64,
+      "latency_s": 1.099
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11893,
+      "output_tokens": 63,
+      "latency_s": 1.161
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 12042,
+      "output_tokens": 56,
+      "latency_s": 1.338
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10536,
+      "output_tokens": 321,
+      "latency_s": 2.661
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10912,
+      "output_tokens": 69,
+      "latency_s": 1.171
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11079,
+      "output_tokens": 70,
+      "latency_s": 1.054
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11249,
+      "output_tokens": 71,
+      "latency_s": 1.216
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11422,
+      "output_tokens": 62,
+      "latency_s": 0.972
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11568,
+      "output_tokens": 64,
+      "latency_s": 1.069
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11720,
+      "output_tokens": 73,
+      "latency_s": 1.103
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11899,
+      "output_tokens": 62,
+      "latency_s": 1.15
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10586,
+      "output_tokens": 221,
+      "latency_s": 1.986
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11103,
+      "output_tokens": 67,
+      "latency_s": 1.354
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11264,
+      "output_tokens": 68,
+      "latency_s": 1.0
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11428,
+      "output_tokens": 75,
+      "latency_s": 1.083
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11613,
+      "output_tokens": 58,
+      "latency_s": 1.431
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10389,
+      "output_tokens": 299,
+      "latency_s": 2.245
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10897,
+      "output_tokens": 63,
+      "latency_s": 1.057
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11046,
+      "output_tokens": 39,
+      "latency_s": 1.04
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10390,
+      "output_tokens": 428,
+      "latency_s": 3.941
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10856,
+      "output_tokens": 68,
+      "latency_s": 1.107
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11020,
+      "output_tokens": 87,
+      "latency_s": 1.21
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11195,
+      "output_tokens": 64,
+      "latency_s": 1.484
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11347,
+      "output_tokens": 42,
+      "latency_s": 1.314
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10385,
+      "output_tokens": 321,
+      "latency_s": 2.792
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10895,
+      "output_tokens": 66,
+      "latency_s": 1.342
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11053,
+      "output_tokens": 69,
+      "latency_s": 1.047
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11220,
+      "output_tokens": 37,
+      "latency_s": 1.023
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10387,
+      "output_tokens": 195,
+      "latency_s": 1.736
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10477,
+      "output_tokens": 146,
+      "latency_s": 2.338
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10450,
+      "output_tokens": 224,
+      "latency_s": 1.99
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10954,
+      "output_tokens": 72,
+      "latency_s": 1.044
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10391,
+      "output_tokens": 254,
+      "latency_s": 2.199
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 10958,
+      "output_tokens": 69,
+      "latency_s": 1.071
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 11125,
+      "output_tokens": 64,
+      "latency_s": 1.227
+    }
+  ],
+  "50/C": [
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5296,
+      "output_tokens": 182,
+      "latency_s": 2.674
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5175,
+      "output_tokens": 102,
+      "latency_s": 1.6
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5247,
+      "output_tokens": 133,
+      "latency_s": 2.105
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5255,
+      "output_tokens": 410,
+      "latency_s": 3.135
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5919,
+      "output_tokens": 79,
+      "latency_s": 1.187
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6116,
+      "output_tokens": 64,
+      "latency_s": 1.269
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6268,
+      "output_tokens": 63,
+      "latency_s": 0.962
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6417,
+      "output_tokens": 63,
+      "latency_s": 1.061
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6566,
+      "output_tokens": 57,
+      "latency_s": 0.934
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6697,
+      "output_tokens": 60,
+      "latency_s": 0.915
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6837,
+      "output_tokens": 64,
+      "latency_s": 0.968
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5274,
+      "output_tokens": 168,
+      "latency_s": 2.328
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5570,
+      "output_tokens": 229,
+      "latency_s": 1.923
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6086,
+      "output_tokens": 73,
+      "latency_s": 1.227
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6265,
+      "output_tokens": 62,
+      "latency_s": 1.188
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6411,
+      "output_tokens": 65,
+      "latency_s": 1.187
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6566,
+      "output_tokens": 61,
+      "latency_s": 0.895
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6709,
+      "output_tokens": 67,
+      "latency_s": 1.093
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6870,
+      "output_tokens": 58,
+      "latency_s": 0.88
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 7004,
+      "output_tokens": 65,
+      "latency_s": 1.035
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5239,
+      "output_tokens": 222,
+      "latency_s": 1.639
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5739,
+      "output_tokens": 66,
+      "latency_s": 1.008
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5897,
+      "output_tokens": 69,
+      "latency_s": 1.019
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6064,
+      "output_tokens": 64,
+      "latency_s": 0.928
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6216,
+      "output_tokens": 40,
+      "latency_s": 0.995
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5223,
+      "output_tokens": 251,
+      "latency_s": 1.998
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5784,
+      "output_tokens": 69,
+      "latency_s": 1.152
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5951,
+      "output_tokens": 61,
+      "latency_s": 0.978
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6094,
+      "output_tokens": 66,
+      "latency_s": 0.96
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6252,
+      "output_tokens": 67,
+      "latency_s": 1.193
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6413,
+      "output_tokens": 35,
+      "latency_s": 0.954
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5271,
+      "output_tokens": 263,
+      "latency_s": 2.119
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5856,
+      "output_tokens": 67,
+      "latency_s": 0.993
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6017,
+      "output_tokens": 67,
+      "latency_s": 1.016
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6178,
+      "output_tokens": 70,
+      "latency_s": 1.019
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6348,
+      "output_tokens": 65,
+      "latency_s": 1.085
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6503,
+      "output_tokens": 68,
+      "latency_s": 1.105
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6667,
+      "output_tokens": 66,
+      "latency_s": 1.047
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6825,
+      "output_tokens": 64,
+      "latency_s": 1.531
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5205,
+      "output_tokens": 307,
+      "latency_s": 2.601
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5879,
+      "output_tokens": 67,
+      "latency_s": 1.167
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6040,
+      "output_tokens": 71,
+      "latency_s": 1.072
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6213,
+      "output_tokens": 66,
+      "latency_s": 0.922
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6371,
+      "output_tokens": 43,
+      "latency_s": 1.027
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5259,
+      "output_tokens": 294,
+      "latency_s": 2.281
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5778,
+      "output_tokens": 65,
+      "latency_s": 1.117
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5933,
+      "output_tokens": 69,
+      "latency_s": 1.059
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6100,
+      "output_tokens": 66,
+      "latency_s": 1.14
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6258,
+      "output_tokens": 64,
+      "latency_s": 1.232
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6410,
+      "output_tokens": 64,
+      "latency_s": 1.084
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6562,
+      "output_tokens": 72,
+      "latency_s": 1.114
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6738,
+      "output_tokens": 69,
+      "latency_s": 1.267
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5286,
+      "output_tokens": 267,
+      "latency_s": 2.152
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5878,
+      "output_tokens": 60,
+      "latency_s": 1.146
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6018,
+      "output_tokens": 64,
+      "latency_s": 1.001
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6170,
+      "output_tokens": 27,
+      "latency_s": 0.905
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5566,
+      "output_tokens": 268,
+      "latency_s": 2.241
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6173,
+      "output_tokens": 70,
+      "latency_s": 1.004
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6343,
+      "output_tokens": 58,
+      "latency_s": 1.028
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6477,
+      "output_tokens": 67,
+      "latency_s": 1.126
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6638,
+      "output_tokens": 66,
+      "latency_s": 1.198
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6796,
+      "output_tokens": 79,
+      "latency_s": 1.381
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5308,
+      "output_tokens": 315,
+      "latency_s": 2.277
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6056,
+      "output_tokens": 65,
+      "latency_s": 1.118
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6211,
+      "output_tokens": 63,
+      "latency_s": 0.991
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6360,
+      "output_tokens": 56,
+      "latency_s": 0.882
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6488,
+      "output_tokens": 65,
+      "latency_s": 1.051
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6643,
+      "output_tokens": 64,
+      "latency_s": 1.167
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6795,
+      "output_tokens": 56,
+      "latency_s": 0.979
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6923,
+      "output_tokens": 29,
+      "latency_s": 1.124
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5358,
+      "output_tokens": 452,
+      "latency_s": 3.337
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6093,
+      "output_tokens": 65,
+      "latency_s": 1.048
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6248,
+      "output_tokens": 61,
+      "latency_s": 0.923
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6391,
+      "output_tokens": 53,
+      "latency_s": 1.086
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6510,
+      "output_tokens": 56,
+      "latency_s": 0.917
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6638,
+      "output_tokens": 59,
+      "latency_s": 1.015
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6775,
+      "output_tokens": 64,
+      "latency_s": 0.931
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6927,
+      "output_tokens": 56,
+      "latency_s": 1.116
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5344,
+      "output_tokens": 301,
+      "latency_s": 2.096
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6056,
+      "output_tokens": 71,
+      "latency_s": 1.121
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6229,
+      "output_tokens": 60,
+      "latency_s": 1.021
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6369,
+      "output_tokens": 56,
+      "latency_s": 0.887
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6497,
+      "output_tokens": 67,
+      "latency_s": 1.02
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6658,
+      "output_tokens": 64,
+      "latency_s": 0.905
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6810,
+      "output_tokens": 56,
+      "latency_s": 0.992
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6938,
+      "output_tokens": 63,
+      "latency_s": 1.299
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5190,
+      "output_tokens": 386,
+      "latency_s": 2.736
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6044,
+      "output_tokens": 62,
+      "latency_s": 1.0
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6190,
+      "output_tokens": 64,
+      "latency_s": 0.997
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6342,
+      "output_tokens": 68,
+      "latency_s": 1.029
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6506,
+      "output_tokens": 40,
+      "latency_s": 1.041
+    }
+  ],
+  "50/D": [
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5210,
+      "output_tokens": 269,
+      "latency_s": 2.31
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5495,
+      "output_tokens": 238,
+      "latency_s": 2.099
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5316,
+      "output_tokens": 220,
+      "latency_s": 1.741
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5812,
+      "output_tokens": 66,
+      "latency_s": 1.305
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5594,
+      "output_tokens": 269,
+      "latency_s": 2.059
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6203,
+      "output_tokens": 70,
+      "latency_s": 0.93
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5341,
+      "output_tokens": 304,
+      "latency_s": 2.156
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6059,
+      "output_tokens": 71,
+      "latency_s": 1.232
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6232,
+      "output_tokens": 68,
+      "latency_s": 1.213
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6396,
+      "output_tokens": 62,
+      "latency_s": 1.088
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6542,
+      "output_tokens": 61,
+      "latency_s": 0.988
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6685,
+      "output_tokens": 54,
+      "latency_s": 0.973
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6807,
+      "output_tokens": 72,
+      "latency_s": 1.154
+    }
+  ]
+}
