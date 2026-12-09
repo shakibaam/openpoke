@@ -1,0 +1,531 @@
+{
+  "baseline": [
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18587,
+      "output_tokens": 25,
+      "latency_s": 1.101
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18600,
+      "output_tokens": 13,
+      "latency_s": 1.176
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18594,
+      "output_tokens": 23,
+      "latency_s": 0.928
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18594,
+      "output_tokens": 25,
+      "latency_s": 0.73
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18597,
+      "output_tokens": 154,
+      "latency_s": 2.075
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18602,
+      "output_tokens": 16,
+      "latency_s": 0.859
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18606,
+      "output_tokens": 14,
+      "latency_s": 0.742
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18606,
+      "output_tokens": 13,
+      "latency_s": 0.715
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18593,
+      "output_tokens": 24,
+      "latency_s": 0.868
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18598,
+      "output_tokens": 17,
+      "latency_s": 0.772
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18539,
+      "output_tokens": 23,
+      "latency_s": 0.686
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18554,
+      "output_tokens": 14,
+      "latency_s": 0.8
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18544,
+      "output_tokens": 23,
+      "latency_s": 0.787
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18544,
+      "output_tokens": 24,
+      "latency_s": 0.907
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18547,
+      "output_tokens": 135,
+      "latency_s": 1.813
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18554,
+      "output_tokens": 16,
+      "latency_s": 0.755
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18559,
+      "output_tokens": 14,
+      "latency_s": 0.745
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18558,
+      "output_tokens": 13,
+      "latency_s": 0.68
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18545,
+      "output_tokens": 24,
+      "latency_s": 0.807
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18549,
+      "output_tokens": 17,
+      "latency_s": 0.72
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18484,
+      "output_tokens": 22,
+      "latency_s": 0.761
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18499,
+      "output_tokens": 15,
+      "latency_s": 0.74
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18489,
+      "output_tokens": 23,
+      "latency_s": 0.706
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18489,
+      "output_tokens": 22,
+      "latency_s": 0.959
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18492,
+      "output_tokens": 111,
+      "latency_s": 1.711
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18498,
+      "output_tokens": 16,
+      "latency_s": 0.641
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18503,
+      "output_tokens": 14,
+      "latency_s": 0.747
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18503,
+      "output_tokens": 13,
+      "latency_s": 0.796
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18491,
+      "output_tokens": 23,
+      "latency_s": 0.683
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18497,
+      "output_tokens": 17,
+      "latency_s": 0.619
+    }
+  ],
+  "proposed": [
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 2140,
+      "output_tokens": 943,
+      "latency_s": 5.47
+    },
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 2897,
+      "output_tokens": 1922,
+      "latency_s": 9.745
+    },
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 4042,
+      "output_tokens": 2826,
+      "latency_s": 13.298
+    },
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5155,
+      "output_tokens": 4134,
+      "latency_s": 19.027
+    },
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6304,
+      "output_tokens": 4933,
+      "latency_s": 21.435
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9052,
+      "output_tokens": 25,
+      "latency_s": 0.764
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9065,
+      "output_tokens": 13,
+      "latency_s": 0.633
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9059,
+      "output_tokens": 23,
+      "latency_s": 0.63
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9059,
+      "output_tokens": 25,
+      "latency_s": 0.961
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9062,
+      "output_tokens": 151,
+      "latency_s": 2.158
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9067,
+      "output_tokens": 16,
+      "latency_s": 0.785
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9071,
+      "output_tokens": 14,
+      "latency_s": 0.663
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9071,
+      "output_tokens": 13,
+      "latency_s": 0.615
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9058,
+      "output_tokens": 24,
+      "latency_s": 0.61
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9063,
+      "output_tokens": 17,
+      "latency_s": 0.691
+    },
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 2175,
+      "output_tokens": 977,
+      "latency_s": 5.793
+    },
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 2954,
+      "output_tokens": 1977,
+      "latency_s": 10.223
+    },
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 4076,
+      "output_tokens": 2805,
+      "latency_s": 13.051
+    },
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5087,
+      "output_tokens": 3712,
+      "latency_s": 17.005
+    },
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6098,
+      "output_tokens": 4677,
+      "latency_s": 20.683
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8780,
+      "output_tokens": 23,
+      "latency_s": 0.674
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8795,
+      "output_tokens": 14,
+      "latency_s": 0.89
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8785,
+      "output_tokens": 23,
+      "latency_s": 0.701
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8785,
+      "output_tokens": 24,
+      "latency_s": 0.628
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8788,
+      "output_tokens": 164,
+      "latency_s": 2.217
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8795,
+      "output_tokens": 16,
+      "latency_s": 0.649
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8800,
+      "output_tokens": 14,
+      "latency_s": 0.585
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8799,
+      "output_tokens": 13,
+      "latency_s": 0.549
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8786,
+      "output_tokens": 24,
+      "latency_s": 0.614
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8790,
+      "output_tokens": 17,
+      "latency_s": 0.621
+    },
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 2120,
+      "output_tokens": 896,
+      "latency_s": 5.448
+    },
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 2830,
+      "output_tokens": 1825,
+      "latency_s": 10.205
+    },
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 3717,
+      "output_tokens": 2357,
+      "latency_s": 12.028
+    },
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 4677,
+      "output_tokens": 3232,
+      "latency_s": 14.901
+    },
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5631,
+      "output_tokens": 4119,
+      "latency_s": 18.427
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8201,
+      "output_tokens": 22,
+      "latency_s": 0.606
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8216,
+      "output_tokens": 15,
+      "latency_s": 0.638
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8206,
+      "output_tokens": 23,
+      "latency_s": 0.788
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8206,
+      "output_tokens": 22,
+      "latency_s": 0.677
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8209,
+      "output_tokens": 108,
+      "latency_s": 1.677
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8215,
+      "output_tokens": 16,
+      "latency_s": 0.806
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8220,
+      "output_tokens": 14,
+      "latency_s": 0.593
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8220,
+      "output_tokens": 13,
+      "latency_s": 0.613
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8208,
+      "output_tokens": 23,
+      "latency_s": 0.603
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 8214,
+      "output_tokens": 17,
+      "latency_s": 0.652
+    }
+  ]
+}

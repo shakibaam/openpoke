@@ -1,0 +1,7 @@
+{
+  "dry_run": false,
+  "execution_agent_model": "anthropic/claude-sonnet-5.5",
+  "summarizer_model": "anthropic/claude-sonnet-5.5",
+  "threshold": 40,
+  "tail_size": 8
+}

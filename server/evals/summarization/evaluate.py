@@ -13,6 +13,7 @@ Run:
   python -m server.evals.summarization.evaluate --dry-run                       # fake LLM, no network
   python -m server.evals.summarization.evaluate --scenario sarah_q3_report      # pilot, real LLM
   python -m server.evals.summarization.evaluate                                 # all scenarios
+  python -m server.evals.summarization.evaluate --resume results/<timestamp>    # finish an interrupted run
   python -m server.evals.summarization.evaluate --report results/<timestamp>    # re-print a saved run
 """
 
@@ -35,6 +36,7 @@ from ...agents.execution_agent import runtime as runtime_module
 from ...agents.execution_agent.agent import ExecutionAgent
 from ...agents.execution_agent.runtime import ExecutionAgentRuntime
 from ...config import get_settings
+from ...openrouter_client import OpenRouterError
 from ...services.conversation.summarization import summarizer as summarizer_module
 from ...services.execution import log_store
 from ...services.execution.summarization import get_agent_working_memory, summarize_agent
@@ -55,6 +57,19 @@ Question: {question}"""
 
 # ---------------------------------------------------------------- LLM call recording
 
+MAX_RETRIES = 3          # per LLM call, for temporary budget / rate-limit errors
+DEFAULT_WAIT_S = 60      # when the error does not say how long to wait
+MAX_WAIT_S = 300
+_RETRYABLE = re.compile(r"\((402|429)\)")                     # "OpenRouter request failed (402): ..."
+_RETRY_AFTER = re.compile(r"Retry-After['\"]?\s*:\s*['\"]?(\d+)")  # OpenRouter puts it in the error body
+
+
+class BudgetExhausted(Exception):
+    """OpenRouter still refuses after MAX_RETRIES (not enough credits): stop and resume later.
+
+    Not an OpenRouterError on purpose, so it is never scored as a wrong answer or retried again by the summarizer."""
+
+
 class CallRecorder:
     """Wraps request_chat_completion to record tokens and latency of every LLM call."""
 
@@ -64,13 +79,26 @@ class CallRecorder:
         self.calls: List[dict] = []
         self.purpose = "unknown"
 
+    async def _fake_call(self, **kwargs):
+        return _fake_response(self.purpose, kwargs)
+
     async def __call__(self, **kwargs):
-        started = time.perf_counter()
-        if self.dry_run:
-            response = _fake_response(self.purpose, kwargs)
-        else:
-            response = await self.real_call(**kwargs)
-        latency = time.perf_counter() - started
+        call = self._fake_call if self.dry_run else self.real_call
+        for attempt in range(MAX_RETRIES + 1):
+            started = time.perf_counter()
+            try:
+                response = await call(**kwargs)
+                break
+            except OpenRouterError as exc:
+                if not _RETRYABLE.search(str(exc)):
+                    raise
+                if attempt == MAX_RETRIES:
+                    raise BudgetExhausted(str(exc)) from exc
+                match = _RETRY_AFTER.search(str(exc))
+                wait = min(int(match.group(1)) if match else DEFAULT_WAIT_S, MAX_WAIT_S)
+                print(f"  OpenRouter budget/rate limit; waiting {wait}s (retry {attempt + 1}/{MAX_RETRIES})")
+                await asyncio.sleep(wait)
+        latency = time.perf_counter() - started  # last (successful) attempt only
         usage = response.get("usage") or {}
         self.calls.append({
             "purpose": self.purpose,
@@ -193,6 +221,8 @@ async def _ask(agent_name: str, question: dict, recorder: CallRecorder) -> dict:
         response = await runtime._make_llm_call(system_prompt, [{"role": "user", "content": content}], with_tools=False)
         raw = (response.get("choices") or [{}])[0].get("message", {}).get("content") or ""
         error = None
+    except BudgetExhausted:
+        raise  # stop the whole run; this question is asked again on --resume
     except Exception as exc:  # API failure: recorded as "error", never scored as a wrong prediction
         raw, error = "", str(exc)
         print(f"  API error on {question['id']}: {error}")
@@ -372,21 +402,11 @@ def _print_table(metrics: dict) -> None:
     base, prop = metrics["baseline"], metrics["proposed"]
     pct = lambda v: "n/a" if v is None else f"{v * 100:.1f}%"  # noqa: E731
     pp = lambda b, a: "n/a" if None in (b, a) else f"{(a - b) * 100:+.1f} pp"  # noqa: E731
-    usd = lambda v: f"${v:.4f}"  # noqa: E731
     sections = [
-        ("Effectiveness", [
+        ("Main results", [
             ("Fact retention", pct, pp, lambda m: m["overall"]["fact_retention"]),
             (f"Answer accuracy ({prop['overall']['questions']} q)", pct, pp, lambda m: m["overall"]["accuracy"]),
-        ]),
-        ("Efficiency", [
             ("History size (chars, mean)", "{:,}".format, _change, lambda m: m["history_chars_mean"]),
-            ("Question input tokens", "{:,}".format, _change, lambda m: m["questions"]["input_tokens"]),
-            ("Question latency (s, mean)", "{:.2f}".format, _change, lambda m: m["questions"]["latency_s_mean"]),
-        ]),
-        ("Cost (USD)", [
-            ("Question answering", usd, _change, lambda m: m["questions"]["cost_usd"]),
-            ("Summarization", usd, _change, lambda m: m["summarization"]["cost_usd"]),
-            ("Total (incl. summarization)", usd, _change, lambda m: m["total_cost_usd"]),
         ]),
     ]
     print(f"\n{'':<30}{'Baseline':>12}{'Proposed':>12}{'Change':>12}")
@@ -398,7 +418,7 @@ def _print_table(metrics: dict) -> None:
     errors = {c: metrics[c]["overall"]["api_errors"] for c in ("baseline", "proposed")}
     if any(errors.values()):
         print(f"API errors (excluded from accuracy): baseline {errors['baseline']}, proposed {errors['proposed']}")
-    print("Detailed metrics (by region, by question type, tokens, steps): metrics.json")
+    print("Detailed metrics (tokens, latency, cost, by region, by question type, steps): metrics.json")
 
 
 def report(folder: Path) -> None:
@@ -423,6 +443,7 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="fake LLM, no network calls")
     parser.add_argument("--out", type=Path, help="output folder (default: results/<timestamp>)")
     parser.add_argument("--report", type=Path, help="re-print the table of a saved results folder (no LLM calls)")
+    parser.add_argument("--resume", type=Path, help="continue an interrupted run in this folder, skipping finished runs")
     args = parser.parse_args()
     if args.report:
         return report(args.report)
@@ -449,21 +470,48 @@ def main() -> None:
     print(f"execution model: {settings.execution_agent_model} | summarizer model: {settings.summarizer_model}")
     print(f"prices (USD per 1M tokens): {prices}")
 
+    # Every finished (config, scenario) run is appended to completed_runs.jsonl; --resume skips those.
+    out = args.resume or args.out or RESULTS_DIR / datetime.now().strftime("%Y%m%d-%H%M%S")
+    out.mkdir(parents=True, exist_ok=True)
+    run_settings = {"dry_run": args.dry_run, "execution_agent_model": settings.execution_agent_model,
+                    "summarizer_model": settings.summarizer_model, "threshold": CONFIGS["proposed"],
+                    "tail_size": settings.execution_summary_tail_size}
+    settings_file, checkpoint = out / "run_settings.json", out / "completed_runs.jsonl"
+    if args.resume and settings_file.exists() and json.loads(settings_file.read_text()) != run_settings:
+        parser.error(f"{out} was run with different settings: {settings_file.read_text()}")
+    settings_file.write_text(json.dumps(run_settings, indent=2), encoding="utf-8")
+    done = {}
+    if checkpoint.exists():
+        for line in checkpoint.open(encoding="utf-8"):
+            saved = json.loads(line)
+            done[(saved["run"]["config"], saved["run"]["scenario"])] = saved
+
     recorder = CallRecorder(summarizer_module.request_chat_completion, args.dry_run)
     originals = (summarizer_module.request_chat_completion, runtime_module.request_chat_completion)
     summarizer_module.request_chat_completion = recorder
     runtime_module.request_chat_completion = recorder
-
-    results, calls = [], {}
     try:
         for config in CONFIGS:
-            start = len(recorder.calls)
             for scenario in dataset:
+                if (config, scenario["id"]) in done:
+                    print(f"skipping {scenario['id']} / {config} (already done)")
+                    continue
                 print(f"running {scenario['id']} / {config} ...")
-                results.append(run_config(scenario, config, recorder))
-            calls[config] = recorder.calls[start:]
+                start = len(recorder.calls)
+                saved = {"run": run_config(scenario, config, recorder), "calls": recorder.calls[start:]}
+                with checkpoint.open("a", encoding="utf-8") as f:
+                    f.write(json.dumps(saved, ensure_ascii=False) + "\n")
+                done[(config, scenario["id"])] = saved
+    except BudgetExhausted as exc:
+        print(f"\nStopped: OpenRouter still refuses after {MAX_RETRIES} retries ({str(exc)[:120]}...).")
+        print(f"{len(done)} finished runs are saved. Add credits, then: --resume {out}")
+        raise SystemExit(1)
     finally:
         summarizer_module.request_chat_completion, runtime_module.request_chat_completion = originals
+
+    keys = [(config, scenario["id"]) for config in CONFIGS for scenario in dataset]
+    results = [done[key]["run"] for key in keys]
+    calls = {config: [c for key in keys if key[0] == config for c in done[key]["calls"]] for config in CONFIGS}
 
     by_id = {s["id"]: s for s in dataset}
     proposed_last_index = {r["scenario"]: r["last_index"] for r in results if r["config"] == "proposed"}
@@ -483,8 +531,6 @@ def main() -> None:
         "price_per_million_tokens": prices,
     }
 
-    out = args.out or RESULTS_DIR / datetime.now().strftime("%Y%m%d-%H%M%S")
-    out.mkdir(parents=True, exist_ok=True)
     with (out / "predictions.jsonl").open("w", encoding="utf-8") as f:
         for r in results:
             for a in r["answers"]:
