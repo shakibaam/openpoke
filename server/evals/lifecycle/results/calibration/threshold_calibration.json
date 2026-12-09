@@ -1,0 +1,558 @@
+{
+  "note": "Calibration on the routing dataset; not an independent evaluation.",
+  "selection_rule": "largest threshold with pooled Recall@5 >= Recall@5 without a threshold",
+  "chosen_threshold": 0.25,
+  "top_k": 5,
+  "sizes": [
+    50,
+    200
+  ],
+  "model_load_s": 5.19,
+  "pooled": [
+    {
+      "threshold": null,
+      "recall_at_5": 0.981,
+      "reuse_cases": 52,
+      "cases_missing_a_relevant_agent": 1,
+      "other_cases": 12,
+      "shown_mean": 5.0,
+      "irrelevant_shown_mean": 4.236,
+      "new_cases_empty_rate": 0.0,
+      "new_cases": 8
+    },
+    {
+      "threshold": 0.0,
+      "recall_at_5": 0.981,
+      "reuse_cases": 52,
+      "cases_missing_a_relevant_agent": 1,
+      "other_cases": 12,
+      "shown_mean": 5.0,
+      "irrelevant_shown_mean": 4.236,
+      "new_cases_empty_rate": 0.0,
+      "new_cases": 8
+    },
+    {
+      "threshold": 0.05,
+      "recall_at_5": 0.981,
+      "reuse_cases": 52,
+      "cases_missing_a_relevant_agent": 1,
+      "other_cases": 12,
+      "shown_mean": 5.0,
+      "irrelevant_shown_mean": 4.236,
+      "new_cases_empty_rate": 0.0,
+      "new_cases": 8
+    },
+    {
+      "threshold": 0.1,
+      "recall_at_5": 0.981,
+      "reuse_cases": 52,
+      "cases_missing_a_relevant_agent": 1,
+      "other_cases": 12,
+      "shown_mean": 5.0,
+      "irrelevant_shown_mean": 4.236,
+      "new_cases_empty_rate": 0.0,
+      "new_cases": 8
+    },
+    {
+      "threshold": 0.15,
+      "recall_at_5": 0.981,
+      "reuse_cases": 52,
+      "cases_missing_a_relevant_agent": 1,
+      "other_cases": 12,
+      "shown_mean": 5.0,
+      "irrelevant_shown_mean": 4.236,
+      "new_cases_empty_rate": 0.0,
+      "new_cases": 8
+    },
+    {
+      "threshold": 0.2,
+      "recall_at_5": 0.981,
+      "reuse_cases": 52,
+      "cases_missing_a_relevant_agent": 1,
+      "other_cases": 12,
+      "shown_mean": 4.986,
+      "irrelevant_shown_mean": 4.222,
+      "new_cases_empty_rate": 0.0,
+      "new_cases": 8
+    },
+    {
+      "threshold": 0.25,
+      "recall_at_5": 0.981,
+      "reuse_cases": 52,
+      "cases_missing_a_relevant_agent": 1,
+      "other_cases": 12,
+      "shown_mean": 4.583,
+      "irrelevant_shown_mean": 3.819,
+      "new_cases_empty_rate": 0.0,
+      "new_cases": 8
+    },
+    {
+      "threshold": 0.3,
+      "recall_at_5": 0.962,
+      "reuse_cases": 52,
+      "cases_missing_a_relevant_agent": 2,
+      "other_cases": 12,
+      "shown_mean": 4.181,
+      "irrelevant_shown_mean": 3.431,
+      "new_cases_empty_rate": 0.0,
+      "new_cases": 8
+    },
+    {
+      "threshold": 0.35,
+      "recall_at_5": 0.923,
+      "reuse_cases": 52,
+      "cases_missing_a_relevant_agent": 4,
+      "other_cases": 12,
+      "shown_mean": 3.444,
+      "irrelevant_shown_mean": 2.722,
+      "new_cases_empty_rate": 0.25,
+      "new_cases": 8
+    },
+    {
+      "threshold": 0.4,
+      "recall_at_5": 0.846,
+      "reuse_cases": 52,
+      "cases_missing_a_relevant_agent": 8,
+      "other_cases": 12,
+      "shown_mean": 2.472,
+      "irrelevant_shown_mean": 1.806,
+      "new_cases_empty_rate": 0.5,
+      "new_cases": 8
+    },
+    {
+      "threshold": 0.45,
+      "recall_at_5": 0.808,
+      "reuse_cases": 52,
+      "cases_missing_a_relevant_agent": 10,
+      "other_cases": 12,
+      "shown_mean": 1.5,
+      "irrelevant_shown_mean": 0.861,
+      "new_cases_empty_rate": 0.75,
+      "new_cases": 8
+    },
+    {
+      "threshold": 0.5,
+      "recall_at_5": 0.615,
+      "reuse_cases": 52,
+      "cases_missing_a_relevant_agent": 20,
+      "other_cases": 12,
+      "shown_mean": 0.819,
+      "irrelevant_shown_mean": 0.319,
+      "new_cases_empty_rate": 0.75,
+      "new_cases": 8
+    },
+    {
+      "threshold": 0.55,
+      "recall_at_5": 0.462,
+      "reuse_cases": 52,
+      "cases_missing_a_relevant_agent": 28,
+      "other_cases": 12,
+      "shown_mean": 0.569,
+      "irrelevant_shown_mean": 0.181,
+      "new_cases_empty_rate": 1.0,
+      "new_cases": 8
+    },
+    {
+      "threshold": 0.6,
+      "recall_at_5": 0.385,
+      "reuse_cases": 52,
+      "cases_missing_a_relevant_agent": 32,
+      "other_cases": 12,
+      "shown_mean": 0.375,
+      "irrelevant_shown_mean": 0.069,
+      "new_cases_empty_rate": 1.0,
+      "new_cases": 8
+    },
+    {
+      "threshold": 0.65,
+      "recall_at_5": 0.308,
+      "reuse_cases": 52,
+      "cases_missing_a_relevant_agent": 36,
+      "other_cases": 12,
+      "shown_mean": 0.222,
+      "irrelevant_shown_mean": 0.0,
+      "new_cases_empty_rate": 1.0,
+      "new_cases": 8
+    },
+    {
+      "threshold": 0.7,
+      "recall_at_5": 0.231,
+      "reuse_cases": 52,
+      "cases_missing_a_relevant_agent": 40,
+      "other_cases": 12,
+      "shown_mean": 0.167,
+      "irrelevant_shown_mean": 0.0,
+      "new_cases_empty_rate": 1.0,
+      "new_cases": 8
+    }
+  ],
+  "by_size": {
+    "50": [
+      {
+        "threshold": null,
+        "recall_at_5": 1.0,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 0,
+        "other_cases": 6,
+        "shown_mean": 5.0,
+        "irrelevant_shown_mean": 4.222,
+        "new_cases_empty_rate": 0.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.0,
+        "recall_at_5": 1.0,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 0,
+        "other_cases": 6,
+        "shown_mean": 5.0,
+        "irrelevant_shown_mean": 4.222,
+        "new_cases_empty_rate": 0.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.05,
+        "recall_at_5": 1.0,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 0,
+        "other_cases": 6,
+        "shown_mean": 5.0,
+        "irrelevant_shown_mean": 4.222,
+        "new_cases_empty_rate": 0.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.1,
+        "recall_at_5": 1.0,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 0,
+        "other_cases": 6,
+        "shown_mean": 5.0,
+        "irrelevant_shown_mean": 4.222,
+        "new_cases_empty_rate": 0.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.15,
+        "recall_at_5": 1.0,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 0,
+        "other_cases": 6,
+        "shown_mean": 5.0,
+        "irrelevant_shown_mean": 4.222,
+        "new_cases_empty_rate": 0.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.2,
+        "recall_at_5": 1.0,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 0,
+        "other_cases": 6,
+        "shown_mean": 4.972,
+        "irrelevant_shown_mean": 4.194,
+        "new_cases_empty_rate": 0.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.25,
+        "recall_at_5": 1.0,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 0,
+        "other_cases": 6,
+        "shown_mean": 4.444,
+        "irrelevant_shown_mean": 3.667,
+        "new_cases_empty_rate": 0.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.3,
+        "recall_at_5": 0.962,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 1,
+        "other_cases": 6,
+        "shown_mean": 4.056,
+        "irrelevant_shown_mean": 3.306,
+        "new_cases_empty_rate": 0.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.35,
+        "recall_at_5": 0.923,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 2,
+        "other_cases": 6,
+        "shown_mean": 3.194,
+        "irrelevant_shown_mean": 2.472,
+        "new_cases_empty_rate": 0.25,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.4,
+        "recall_at_5": 0.846,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 4,
+        "other_cases": 6,
+        "shown_mean": 2.194,
+        "irrelevant_shown_mean": 1.528,
+        "new_cases_empty_rate": 0.5,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.45,
+        "recall_at_5": 0.808,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 5,
+        "other_cases": 6,
+        "shown_mean": 1.389,
+        "irrelevant_shown_mean": 0.75,
+        "new_cases_empty_rate": 0.75,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.5,
+        "recall_at_5": 0.615,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 10,
+        "other_cases": 6,
+        "shown_mean": 0.778,
+        "irrelevant_shown_mean": 0.278,
+        "new_cases_empty_rate": 0.75,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.55,
+        "recall_at_5": 0.462,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 14,
+        "other_cases": 6,
+        "shown_mean": 0.528,
+        "irrelevant_shown_mean": 0.139,
+        "new_cases_empty_rate": 1.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.6,
+        "recall_at_5": 0.385,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 16,
+        "other_cases": 6,
+        "shown_mean": 0.333,
+        "irrelevant_shown_mean": 0.028,
+        "new_cases_empty_rate": 1.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.65,
+        "recall_at_5": 0.308,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 18,
+        "other_cases": 6,
+        "shown_mean": 0.222,
+        "irrelevant_shown_mean": 0.0,
+        "new_cases_empty_rate": 1.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.7,
+        "recall_at_5": 0.231,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 20,
+        "other_cases": 6,
+        "shown_mean": 0.167,
+        "irrelevant_shown_mean": 0.0,
+        "new_cases_empty_rate": 1.0,
+        "new_cases": 4
+      }
+    ],
+    "200": [
+      {
+        "threshold": null,
+        "recall_at_5": 0.962,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 1,
+        "other_cases": 6,
+        "shown_mean": 5.0,
+        "irrelevant_shown_mean": 4.25,
+        "new_cases_empty_rate": 0.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.0,
+        "recall_at_5": 0.962,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 1,
+        "other_cases": 6,
+        "shown_mean": 5.0,
+        "irrelevant_shown_mean": 4.25,
+        "new_cases_empty_rate": 0.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.05,
+        "recall_at_5": 0.962,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 1,
+        "other_cases": 6,
+        "shown_mean": 5.0,
+        "irrelevant_shown_mean": 4.25,
+        "new_cases_empty_rate": 0.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.1,
+        "recall_at_5": 0.962,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 1,
+        "other_cases": 6,
+        "shown_mean": 5.0,
+        "irrelevant_shown_mean": 4.25,
+        "new_cases_empty_rate": 0.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.15,
+        "recall_at_5": 0.962,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 1,
+        "other_cases": 6,
+        "shown_mean": 5.0,
+        "irrelevant_shown_mean": 4.25,
+        "new_cases_empty_rate": 0.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.2,
+        "recall_at_5": 0.962,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 1,
+        "other_cases": 6,
+        "shown_mean": 5.0,
+        "irrelevant_shown_mean": 4.25,
+        "new_cases_empty_rate": 0.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.25,
+        "recall_at_5": 0.962,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 1,
+        "other_cases": 6,
+        "shown_mean": 4.722,
+        "irrelevant_shown_mean": 3.972,
+        "new_cases_empty_rate": 0.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.3,
+        "recall_at_5": 0.962,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 1,
+        "other_cases": 6,
+        "shown_mean": 4.306,
+        "irrelevant_shown_mean": 3.556,
+        "new_cases_empty_rate": 0.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.35,
+        "recall_at_5": 0.923,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 2,
+        "other_cases": 6,
+        "shown_mean": 3.694,
+        "irrelevant_shown_mean": 2.972,
+        "new_cases_empty_rate": 0.25,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.4,
+        "recall_at_5": 0.846,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 4,
+        "other_cases": 6,
+        "shown_mean": 2.75,
+        "irrelevant_shown_mean": 2.083,
+        "new_cases_empty_rate": 0.5,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.45,
+        "recall_at_5": 0.808,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 5,
+        "other_cases": 6,
+        "shown_mean": 1.611,
+        "irrelevant_shown_mean": 0.972,
+        "new_cases_empty_rate": 0.75,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.5,
+        "recall_at_5": 0.615,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 10,
+        "other_cases": 6,
+        "shown_mean": 0.861,
+        "irrelevant_shown_mean": 0.361,
+        "new_cases_empty_rate": 0.75,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.55,
+        "recall_at_5": 0.462,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 14,
+        "other_cases": 6,
+        "shown_mean": 0.611,
+        "irrelevant_shown_mean": 0.222,
+        "new_cases_empty_rate": 1.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.6,
+        "recall_at_5": 0.385,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 16,
+        "other_cases": 6,
+        "shown_mean": 0.417,
+        "irrelevant_shown_mean": 0.111,
+        "new_cases_empty_rate": 1.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.65,
+        "recall_at_5": 0.308,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 18,
+        "other_cases": 6,
+        "shown_mean": 0.222,
+        "irrelevant_shown_mean": 0.0,
+        "new_cases_empty_rate": 1.0,
+        "new_cases": 4
+      },
+      {
+        "threshold": 0.7,
+        "recall_at_5": 0.231,
+        "reuse_cases": 26,
+        "cases_missing_a_relevant_agent": 20,
+        "other_cases": 6,
+        "shown_mean": 0.167,
+        "irrelevant_shown_mean": 0.0,
+        "new_cases_empty_rate": 1.0,
+        "new_cases": 4
+      }
+    ]
+  },
+  "score_distribution": {
+    "gold_best_score": {
+      "min": 0.253,
+      "p10": 0.358,
+      "median": 0.544
+    },
+    "new_case_top_score": {
+      "median": 0.413,
+      "max": 0.548
+    }
+  }
+}

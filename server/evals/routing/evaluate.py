@@ -41,7 +41,7 @@ from ...agents.interaction_agent import agent as interaction_agent_module
 from ...agents.interaction_agent import runtime as interaction_runtime_module
 from ...agents.interaction_agent import tools as tools_module
 from ...agents.interaction_agent.runtime import InteractionAgentRuntime
-from ...agents.execution_agent.batch_manager import PendingExecution
+from ...agents.execution_agent.batch_manager import mark_agent_busy, mark_agent_idle
 from ...agents.execution_agent.runtime import ExecutionResult
 from ...config import get_settings
 from ...services.conversation import log as conversation_log_module
@@ -162,17 +162,15 @@ def _write_context(case: dict) -> None:
 
 
 def _start_busy(case: dict) -> List[str]:
-    """Busy agents: the request is in their log and the real batch manager lists it as running."""
-    logs, pending = log_store.get_execution_agent_logs(), tools_module._EXECUTION_BATCH_MANAGER._pending
-    ids = []
+    """Busy agents: the request is in their log and the shared busy tracker marks them as running."""
+    logs, names = log_store.get_execution_agent_logs(), []
     with _clock(log_store) as clock:
-        for i, busy in enumerate(case["busy"]):
+        for busy in case["busy"]:
             clock["now"] = busy["timestamp"]
             logs.record_request(busy["agent"], busy["instructions"])
-            ids.append(f"eval-busy-{i}")
-            pending[ids[-1]] = PendingExecution(request_id=ids[-1], agent_name=busy["agent"],
-                                                instructions=busy["instructions"], batch_id="eval")
-    return ids
+            mark_agent_busy(busy["agent"])
+            names.append(busy["agent"])
+    return names
 
 
 # ---------------------------------------------------------------- one case
@@ -582,8 +580,8 @@ def main() -> None:
                                 run = asyncio.run(_run_case(case, recorder, probe))
                         finally:
                             undo()
-                            for request_id in busy_ids:
-                                tools_module._EXECUTION_BATCH_MANAGER._pending.pop(request_id, None)
+                            for name in busy_ids:
+                                mark_agent_idle(name)
                             forget_agent_working_memories()
                             shutil.rmtree(folder, ignore_errors=True)
                         cold = config == "D" and i == 0

@@ -1,0 +1,28 @@
+{
+  "dry_run": true,
+  "model": "anthropic/claude-sonnet-5.5",
+  "threshold": 0.25,
+  "top_k": 5,
+  "max_active_agents_E": 20,
+  "roster_size": 50,
+  "configs": {
+    "A": {
+      "agent_retrieval": "off",
+      "delegation_prompt": "original",
+      "agent_name_matching": "exact",
+      "max_active_agents": 0
+    },
+    "D": {
+      "agent_retrieval": "dense",
+      "delegation_prompt": "improved",
+      "agent_name_matching": "slug",
+      "max_active_agents": 0
+    },
+    "E": {
+      "agent_retrieval": "dense_threshold",
+      "delegation_prompt": "improved",
+      "agent_name_matching": "slug",
+      "max_active_agents": 20
+    }
+  }
+}

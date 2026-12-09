@@ -1,0 +1,175 @@
+{
+  "results": {
+    "A": {
+      "scenarios": 15,
+      "api_errors": 0,
+      "routing_accuracy": 0.933,
+      "accuracy_by_type": {
+        "reuse_active": 1.0,
+        "reactivate": 0.75,
+        "new": 1.0,
+        "similar_distinct": 1.0
+      },
+      "reactivation_success": null,
+      "redundant_creation_rate": 0.0,
+      "correct_reuse_rate": 1.0,
+      "correct_dormant_or_archived_rate": 0.75,
+      "new_agent_correct_rate": 1.0,
+      "gold_agent_shown": 1.0,
+      "shown_agents_mean": 50.0,
+      "active_agents_chars_mean": 2079.0,
+      "first_call_input_tokens_mean": 5344.7,
+      "input_tokens_mean": 28702.5,
+      "llm_calls_mean": 4.8,
+      "max_active_after": 51,
+      "mean_active_after": 50.3,
+      "output_tokens_mean": 483.1,
+      "llm_latency_s_mean": 5.6,
+      "delegations_mean": 1.0,
+      "cost_usd": 0.9335
+    },
+    "D": {
+      "scenarios": 15,
+      "api_errors": 0,
+      "routing_accuracy": 1.0,
+      "accuracy_by_type": {
+        "reuse_active": 1.0,
+        "reactivate": 1.0,
+        "new": 1.0,
+        "similar_distinct": 1.0
+      },
+      "reactivation_success": null,
+      "redundant_creation_rate": 0.0,
+      "correct_reuse_rate": 1.0,
+      "correct_dormant_or_archived_rate": 1.0,
+      "new_agent_correct_rate": 1.0,
+      "gold_agent_shown": 1.0,
+      "shown_agents_mean": 5.0,
+      "active_agents_chars_mean": 1382.9,
+      "first_call_input_tokens_mean": 5279.8,
+      "input_tokens_mean": 44098.1,
+      "llm_calls_mean": 7.2,
+      "max_active_after": 51,
+      "mean_active_after": 50.3,
+      "output_tokens_mean": 644.9,
+      "llm_latency_s_mean": 7.4,
+      "delegations_mean": 1.0,
+      "cost_usd": 1.4197
+    },
+    "E": {
+      "scenarios": 15,
+      "api_errors": 0,
+      "routing_accuracy": 1.0,
+      "accuracy_by_type": {
+        "reuse_active": 1.0,
+        "reactivate": 1.0,
+        "new": 1.0,
+        "similar_distinct": 1.0
+      },
+      "reactivation_success": 1.0,
+      "redundant_creation_rate": 0.0,
+      "correct_reuse_rate": 1.0,
+      "correct_dormant_or_archived_rate": 1.0,
+      "new_agent_correct_rate": 1.0,
+      "gold_agent_shown": 1.0,
+      "shown_agents_mean": 3.9,
+      "active_agents_chars_mean": 1144.2,
+      "first_call_input_tokens_mean": 5377.7,
+      "input_tokens_mean": 40419.7,
+      "llm_calls_mean": 6.5,
+      "max_active_after": 20,
+      "mean_active_after": 20.0,
+      "output_tokens_mean": 595.7,
+      "llm_latency_s_mean": 6.9,
+      "delegations_mean": 1.0,
+      "cost_usd": 1.3019
+    }
+  },
+  "run": {
+    "dry_run": false,
+    "model": "anthropic/claude-sonnet-5.5",
+    "threshold": 0.25,
+    "top_k": 5,
+    "max_active_agents_E": 20,
+    "roster_size": 50,
+    "configs": {
+      "A": {
+        "agent_retrieval": "off",
+        "delegation_prompt": "original",
+        "agent_name_matching": "exact",
+        "max_active_agents": 0
+      },
+      "D": {
+        "agent_retrieval": "dense",
+        "delegation_prompt": "improved",
+        "agent_name_matching": "slug",
+        "max_active_agents": 0
+      },
+      "E": {
+        "agent_retrieval": "dense_threshold",
+        "delegation_prompt": "improved",
+        "agent_name_matching": "slug",
+        "max_active_agents": 20
+      }
+    },
+    "prices": {
+      "anthropic/claude-sonnet-5.5": {
+        "input": 2.0,
+        "output": 10.0
+      }
+    },
+    "scenarios": [
+      "reuse_invoice_due",
+      "reuse_dentist_move",
+      "reuse_shipment_eta",
+      "reuse_hotel_checkout",
+      "reactivate_patel",
+      "reactivate_lh_refund",
+      "reactivate_mom_vase",
+      "reactivate_wayfair",
+      "new_restaurant",
+      "new_car_insurance",
+      "new_gym",
+      "new_paris_flights",
+      "similar_acme_lisa",
+      "similar_dental_claim",
+      "similar_sarah_offsite"
+    ],
+    "archived_at_start_E": [
+      "Passport Renewal Reminder",
+      "London Hotel Booking",
+      "Globex Shipment Delay",
+      "Laptop Order",
+      "Doctor Checkup Reminder",
+      "Olivia Brown Board Deck Feedback",
+      "Daniel Kim Board Deck Feedback",
+      "Laura Gomez Performance Review",
+      "Tom Wright Contract Questions",
+      "Hooli Cloud Invoices",
+      "Mom Birthday Gift",
+      "Lisbon Conference Registration",
+      "Initech Invoices",
+      "Lucas Silva Q4 Forecast",
+      "Julia Novak Board Deck Feedback",
+      "Berlin Trip Flights",
+      "Omar Haddad Contract Questions",
+      "Initech Shipment Delay",
+      "Julia Novak Budget Review",
+      "Ben Carter Budget Review",
+      "Newsletter Cleanup",
+      "Globex Contract Renewal",
+      "Vandelay Imports Invoices",
+      "Grace Liu Contract Questions",
+      "Lufthansa Miles and More",
+      "Priya Shah Q3 Report",
+      "Etsy Lamp Refund",
+      "Sarah Patel Budget",
+      "Olivia Brown Q4 Forecast",
+      "Promotions Inbox Filters"
+    ],
+    "dense_model_load_s": 3.41,
+    "external_action_attempts": 0,
+    "total_cost_usd": 3.6552,
+    "estimated_paid_cost_usd": null
+  }
+}
