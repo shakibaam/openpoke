@@ -74,6 +74,15 @@ class Settings(BaseModel):
     execution_summary_threshold: int = Field(default=40)
     execution_summary_tail_size: int = Field(default=8)
 
+    # Agent roster shown to the interaction agent
+    # off = original names-only roster | all = every agent with details | bm25 / dense = top-k with details
+    agent_retrieval: str = Field(default=os.getenv("AGENT_RETRIEVAL", "off"))
+    agent_retrieval_top_k: int = Field(default=_env_int("AGENT_RETRIEVAL_TOP_K", 5))
+    # original = original interaction prompt | improved = clearer create/reuse/parallel rules
+    delegation_prompt: str = Field(default=os.getenv("DELEGATION_PROMPT", "original"))
+    # exact = original (names must match exactly) | slug = names that map to the same log file are one agent
+    agent_name_matching: str = Field(default=os.getenv("AGENT_NAME_MATCHING", "exact"))
+
     @property
     def cors_allow_origins(self) -> List[str]:
         """Parse CORS origins from comma-separated string."""

@@ -1,10 +1,12 @@
 """Tool definitions for interaction agent."""
 
 import asyncio
+import copy
 import json
 from dataclasses import dataclass
 from typing import Any, Optional
 
+from ...config import get_settings
 from ...logging_config import logger
 from ...services.conversation import get_conversation_log
 from ...services.execution import get_agent_roster, get_execution_agent_logs
@@ -105,19 +107,32 @@ TOOL_SCHEMAS = [
     },
 ]
 
+# Optional argument, offered only with the improved delegation prompt (keeps the original schema unchanged)
+AGENT_DESCRIPTION_PROPERTY = {
+    "type": "string",
+    "description": "Only when creating a new agent: one sentence describing what it handles (people, topic, task). Ignored for existing agents.",
+}
+
 _EXECUTION_BATCH_MANAGER = ExecutionBatchManager()
 
 
+def busy_agent_names() -> set[str]:
+    """Agents with an execution still running."""
+    return {pending["agent_name"] for pending in _EXECUTION_BATCH_MANAGER.get_pending_executions()}
+
+
 # Create or reuse execution agent and dispatch instructions asynchronously
-def send_message_to_agent(agent_name: str, instructions: str) -> ToolResult:
+def send_message_to_agent(agent_name: str, instructions: str, agent_description: str = "") -> ToolResult:
     """Send instructions to an execution agent."""
     roster = get_agent_roster()
     roster.load()
+    if get_settings().agent_name_matching == "slug":
+        agent_name = roster.resolve_name(agent_name)  # same log file => same agent
     existing_agents = set(roster.get_agents())
     is_new = agent_name not in existing_agents
 
     if is_new:
-        roster.add_agent(agent_name)
+        roster.add_agent(agent_name, agent_description)
 
     get_execution_agent_logs().record_request(agent_name, instructions)
 
@@ -211,7 +226,11 @@ def wait(reason: str) -> ToolResult:
 # Return predefined tool schemas for LLM function calling
 def get_tool_schemas():
     """Return OpenAI-compatible tool schemas."""
-    return TOOL_SCHEMAS
+    if get_settings().delegation_prompt != "improved":
+        return TOOL_SCHEMAS
+    schemas = copy.deepcopy(TOOL_SCHEMAS)
+    schemas[0]["function"]["parameters"]["properties"]["agent_description"] = AGENT_DESCRIPTION_PROPERTY
+    return schemas
 
 
 # Route tool calls to appropriate handlers with argument validation and error handling

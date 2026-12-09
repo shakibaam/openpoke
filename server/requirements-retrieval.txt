@@ -1,0 +1,4 @@
+# Optional: dense agent retrieval (AGENT_RETRIEVAL=dense). Large: pulls in PyTorch.
+-r requirements.txt
+sentence-transformers>=3.0
+scipy<1.15  # 1.15.x macOS wheels fail to load on recent macOS (dlopen __thread_bss error)

@@ -4,15 +4,21 @@ from html import escape
 from pathlib import Path
 from typing import Dict, List
 
+from ...config import get_settings
 from ...services.execution import get_agent_roster
+from ...services.execution.agent_cards import render_cards
+from ...services.execution.agent_retrieval import select_agents
 
 _prompt_path = Path(__file__).parent / "system_prompt.md"
 SYSTEM_PROMPT = _prompt_path.read_text(encoding="utf-8").strip()
+IMPROVED_SYSTEM_PROMPT = _prompt_path.with_name("system_prompt_improved.md").read_text(encoding="utf-8").strip()
 
 
 # Load and return the pre-defined system prompt from markdown file
 def build_system_prompt() -> str:
     """Return the static system prompt for the interaction agent."""
+    if get_settings().delegation_prompt == "improved":
+        return IMPROVED_SYSTEM_PROMPT
     return SYSTEM_PROMPT
 
 
@@ -26,7 +32,7 @@ def prepare_message_with_history(
     sections: List[str] = []
 
     sections.append(_render_conversation_history(transcript))
-    sections.append(f"<active_agents>\n{_render_active_agents()}\n</active_agents>")
+    sections.append(_render_active_agents_section(latest_text))
     sections.append(_render_current_turn(latest_text, message_type))
 
     content = "\n\n".join(sections)
@@ -39,6 +45,17 @@ def _render_conversation_history(transcript: str) -> str:
     if not history:
         history = "None"
     return f"<conversation_history>\n{history}\n</conversation_history>"
+
+
+# Agent roster section: original names-only list, or the selected agents with short details
+def _render_active_agents_section(latest_text: str) -> str:
+    if get_settings().agent_retrieval == "off":
+        return f"<active_agents>\n{_render_active_agents()}\n</active_agents>"
+
+    from .tools import busy_agent_names  # lazy: tools imports the execution batch manager
+
+    cards, total = select_agents(latest_text, busy_agent_names())
+    return f'<active_agents shown="{len(cards)}" total="{total}">\n{render_cards(cards)}\n</active_agents>'
 
 
 # Format currently active execution agents into XML tags for LLM awareness

@@ -1,0 +1,105 @@
+"""Pick the execution agents shown to the interaction agent: all of them, or the top-k by BM25 or dense similarity.
+
+The interaction agent still makes the routing decision; retrieval only decides which candidates it sees.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+from typing import Callable, Dict, List, Optional, Set, Tuple
+
+import numpy as np
+from rank_bm25 import BM25Okapi
+
+from ...config import get_settings
+from ...logging_config import logger
+from ..conversation import get_conversation_log
+from .agent_cards import AgentCard, agent_document, build_cards
+from .roster import get_agent_roster
+
+CONTEXT_MESSAGES = 5
+DENSE_MODEL = "all-MiniLM-L6-v2"
+
+
+def build_query(latest_text: str) -> str:
+    """Current message first, then the last 5 conversation messages, newest first.
+
+    Order matters for the dense model, which truncates long input: old context is cut, not the request."""
+    entries = [payload for tag, _, payload in get_conversation_log().iter_entries() if tag != "wait"]
+    if entries and entries[-1].strip() == latest_text.strip():
+        entries = entries[:-1]  # the runtime records the current message before building the prompt
+    context = list(reversed(entries[-CONTEXT_MESSAGES:]))
+    return "\n".join([latest_text.strip(), *context])
+
+
+def _tokens(text: str) -> List[str]:
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+
+def rank_bm25(query: str, cards: List[AgentCard], k: int) -> List[AgentCard]:
+    index = BM25Okapi([_tokens(agent_document(card)) or [""] for card in cards])
+    scores = index.get_scores(_tokens(query))
+    order = sorted(range(len(cards)), key=lambda i: -scores[i])  # stable: ties keep roster order
+    return [cards[i] for i in order[:k]]
+
+
+class DenseRanker:
+    """Cosine similarity between the query and each agent document; embeddings cached per agent."""
+
+    def __init__(self, encode: Optional[Callable[[List[str]], np.ndarray]] = None) -> None:
+        self._encode = encode
+        self._cache: Dict[str, Tuple[str, np.ndarray]] = {}  # agent name -> (document hash, vector)
+
+    def _encoder(self) -> Callable[[List[str]], np.ndarray]:
+        if self._encode is None:
+            from sentence_transformers import SentenceTransformer  # optional dependency, loaded once
+
+            model = SentenceTransformer(DENSE_MODEL)
+            self._encode = lambda texts: model.encode(texts, show_progress_bar=False)
+        return self._encode
+
+    def _embed(self, texts: List[str]) -> np.ndarray:
+        vectors = np.asarray(self._encoder()(texts), dtype=float)
+        return vectors / np.maximum(np.linalg.norm(vectors, axis=1, keepdims=True), 1e-12)
+
+    def _agent_vectors(self, cards: List[AgentCard]) -> np.ndarray:
+        documents = [agent_document(card) for card in cards]
+        hashes = [hashlib.sha1(doc.encode("utf-8")).hexdigest() for doc in documents]
+        stale = [i for i, card in enumerate(cards) if self._cache.get(card.name, ("",))[0] != hashes[i]]
+        if stale:
+            for i, vector in zip(stale, self._embed([documents[i] for i in stale])):
+                self._cache[cards[i].name] = (hashes[i], vector)
+        return np.stack([self._cache[card.name][1] for card in cards])
+
+    def rank(self, query: str, cards: List[AgentCard], k: int) -> List[AgentCard]:
+        scores = self._agent_vectors(cards) @ self._embed([query])[0]  # unit vectors: dot = cosine
+        order = sorted(range(len(cards)), key=lambda i: -scores[i])
+        return [cards[i] for i in order[:k]]
+
+    def clear(self) -> None:
+        self._cache.clear()
+
+
+_dense_ranker = DenseRanker()
+
+
+def clear_retrieval_cache() -> None:
+    _dense_ranker.clear()
+
+
+def select_agents(latest_text: str, busy_names: Set[str] = frozenset()) -> Tuple[List[AgentCard], int]:
+    """Return (cards to show, total number of agents) according to settings.agent_retrieval."""
+    settings = get_settings()
+    cards = build_cards(get_agent_roster().get_agents(), busy_names)
+    k = settings.agent_retrieval_top_k
+    if settings.agent_retrieval == "all" or len(cards) <= k:
+        return cards, len(cards)
+
+    query = build_query(latest_text)
+    if settings.agent_retrieval == "dense":
+        try:
+            return _dense_ranker.rank(query, cards, k), len(cards)
+        except ImportError:
+            logger.warning("sentence-transformers is not installed; falling back to BM25 agent retrieval")
+    return rank_bm25(query, cards, k), len(cards)

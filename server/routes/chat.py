@@ -38,6 +38,11 @@ def clear_history() -> ChatHistoryClearResponse:
     roster = get_agent_roster()
     roster.clear()
 
+    # Clear cached agent embeddings
+    from ..services.execution.agent_retrieval import clear_retrieval_cache
+
+    clear_retrieval_cache()
+
     # Clear stored triggers
     trigger_service = get_trigger_service()
     trigger_service.clear_all()
