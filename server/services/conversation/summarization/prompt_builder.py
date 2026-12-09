@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from textwrap import dedent
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 from .state import LogEntry
 
@@ -76,7 +76,11 @@ def _format_log_entries(entries: List[LogEntry]) -> str:
     return "\n".join(lines) if lines else "(no new logs)"
 
 
-def build_summarization_prompt(previous_summary: str, entries: List[LogEntry]) -> SummaryPrompt:
+def build_summarization_prompt(
+    previous_summary: str,
+    entries: List[LogEntry],
+    system_prompt: Optional[str] = None,
+) -> SummaryPrompt:
     content = dedent(
         f"""
         Existing memory summary:
@@ -88,7 +92,7 @@ def build_summarization_prompt(previous_summary: str, entries: List[LogEntry]) -
     ).strip()
 
     messages = [{"role": "user", "content": content}]
-    return SummaryPrompt(system_prompt=_SYSTEM_PROMPT, messages=messages)
+    return SummaryPrompt(system_prompt=system_prompt or _SYSTEM_PROMPT, messages=messages)
 
 
 __all__ = ["SummaryPrompt", "build_summarization_prompt"]

@@ -1,0 +1,4970 @@
+[
+  {
+    "id": "sarah_q3_report",
+    "agent_name": "Email to Sarah Chen",
+    "requests": [
+      {
+        "request_no": 1,
+        "timestamp": "2026-03-02 09:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the office closure notice from Travel Desk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:bookings@travelnow.example office closure notice"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "12e52946e3a3a556",
+                  "thread_id": "482592c358893277",
+                  "from": "bookings@travelnow.example",
+                  "subject": "Office closure notice",
+                  "snippet": "Hi, this is about the office closure notice. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-4193446",
+                  "subject": "Re: office closure notice"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "bookings@travelnow.example",
+              "subject": "Re: office closure notice",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-4193446"
+            }
+          }
+        ],
+        "response": "Read the office closure notice from Travel Desk and prepared a short acknowledgement draft (r-4193446)."
+      },
+      {
+        "request_no": 2,
+        "timestamp": "2026-03-02 17:00:00",
+        "kind": "fact",
+        "instruction": "Find Sarah Chen's email address so we can work on the Q3 report.",
+        "tool_calls": [
+          {
+            "tool": "gmail_search_people",
+            "arguments": {
+              "query": "Sarah Chen"
+            },
+            "result": {
+              "people": [
+                {
+                  "name": "Sarah Chen",
+                  "email": "sarah.chen@northwind-labs.com"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:sarah.chen@northwind-labs.com"
+            },
+            "result": {
+              "emails": []
+            }
+          },
+          {
+            "tool": "gmail_get_contacts",
+            "arguments": {
+              "query": "Sarah Chen"
+            },
+            "result": {
+              "contacts": [
+                {
+                  "name": "Sarah Chen",
+                  "email": "sarah.chen@northwind-labs.com"
+                }
+              ]
+            }
+          }
+        ],
+        "response": "Sarah Chen's email address is sarah.chen@northwind-labs.com."
+      },
+      {
+        "request_no": 3,
+        "timestamp": "2026-03-03 01:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the expense report reminder from Travel Desk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:bookings@travelnow.example expense report reminder"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "cf76ef04729ecf47",
+                  "thread_id": "cf49ba4294a0200c",
+                  "from": "bookings@travelnow.example",
+                  "subject": "Expense report reminder",
+                  "snippet": "Hi, this is about the expense report reminder. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-9397857",
+                  "subject": "Re: expense report reminder"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "bookings@travelnow.example",
+              "subject": "Re: expense report reminder",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-9397857"
+            }
+          }
+        ],
+        "response": "Read the expense report reminder from Travel Desk and prepared a short acknowledgement draft (r-9397857)."
+      },
+      {
+        "request_no": 4,
+        "timestamp": "2026-03-03 09:00:00",
+        "kind": "fact",
+        "instruction": "Draft an email to Sarah Chen with the first version of the Q3 report.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "Q3 report notes"
+            },
+            "result": {
+              "emails": []
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "sarah.chen@northwind-labs.com",
+              "subject": "Q3 report - first version",
+              "body": "Hi Sarah, attached is the first version."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-4471902"
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-4471902",
+                  "subject": "Q3 report - first version"
+                }
+              ]
+            }
+          }
+        ],
+        "response": "Created draft r-4471902 to sarah.chen@northwind-labs.com with the first version of the Q3 report."
+      },
+      {
+        "request_no": 5,
+        "timestamp": "2026-03-03 17:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the design feedback from Alex Romero and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:alex.romero@designhub.example design feedback"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "8300d29c675fd972",
+                  "thread_id": "e0e202cbfc4b3010",
+                  "from": "alex.romero@designhub.example",
+                  "subject": "Design feedback",
+                  "snippet": "Hi, this is about the design feedback. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-2223577",
+                  "subject": "Re: design feedback"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "alex.romero@designhub.example",
+              "subject": "Re: design feedback",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-2223577"
+            }
+          }
+        ],
+        "response": "Read the design feedback from Alex Romero and prepared a short acknowledgement draft (r-2223577)."
+      },
+      {
+        "request_no": 6,
+        "timestamp": "2026-03-04 01:00:00",
+        "kind": "fact",
+        "instruction": "Check whether Sarah Chen replied about the report format.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:sarah.chen@northwind-labs.com report format"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "m-decision",
+                  "thread_id": "t-decision",
+                  "from": "sarah.chen@northwind-labs.com",
+                  "subject": "Re: Q3 report",
+                  "snippet": "Between PDF and SLIDES, let's go with PDF for the report format."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-4471902",
+                  "subject": "Q3 report - first version"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "Q3 report report format"
+            },
+            "result": {
+              "emails": []
+            }
+          }
+        ],
+        "response": "Sarah Chen decided on PDF for the report format."
+      },
+      {
+        "request_no": 7,
+        "timestamp": "2026-03-04 09:00:00",
+        "kind": "fact",
+        "instruction": "Schedule the Q3 report review with Sarah Chen.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "Q3 report review"
+            },
+            "result": {
+              "emails": []
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "sarah.chen@northwind-labs.com",
+              "subject": "Q3 report review",
+              "body": "Proposing 2026-03-12 for the Q3 report review."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-1000007"
+            }
+          },
+          {
+            "tool": "gmail_execute_draft",
+            "arguments": {
+              "draft_id": "r-1000007"
+            },
+            "result": {
+              "successful": true
+            }
+          }
+        ],
+        "response": "Sent the invite: the Q3 report review is on 2026-03-12."
+      },
+      {
+        "request_no": 8,
+        "timestamp": "2026-03-04 17:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the conference travel booking from Alex Romero and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:alex.romero@designhub.example conference travel booking"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "053564b45acad9cb",
+                  "thread_id": "9f8bad0b3fa516b3",
+                  "from": "alex.romero@designhub.example",
+                  "subject": "Conference travel booking",
+                  "snippet": "Hi, this is about the conference travel booking. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-6988152",
+                  "subject": "Re: conference travel booking"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "alex.romero@designhub.example",
+              "subject": "Re: conference travel booking",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-6988152"
+            }
+          }
+        ],
+        "response": "Read the conference travel booking from Alex Romero and prepared a short acknowledgement draft (r-6988152)."
+      },
+      {
+        "request_no": 9,
+        "timestamp": "2026-03-05 01:00:00",
+        "kind": "fact",
+        "instruction": "Ask Sarah Chen for the budget numbers.",
+        "tool_calls": [
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "sarah.chen@northwind-labs.com",
+              "subject": "budget numbers needed",
+              "body": "Could you send the budget numbers?"
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-1000009"
+            }
+          },
+          {
+            "tool": "gmail_execute_draft",
+            "arguments": {
+              "draft_id": "r-1000009"
+            },
+            "result": {
+              "successful": true
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:sarah.chen@northwind-labs.com budget numbers"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "m-approver",
+                  "thread_id": "t-approver",
+                  "from": "sarah.chen@northwind-labs.com",
+                  "subject": "Re: budget numbers needed",
+                  "snippet": "I will send them once Priya Nair approves them; Priya Nair approves all budget numbers."
+                }
+              ]
+            }
+          }
+        ],
+        "response": "Requested the budget numbers. Waiting for them; Priya Nair must approve them first."
+      },
+      {
+        "request_no": 10,
+        "timestamp": "2026-03-05 09:00:00",
+        "kind": "fact",
+        "instruction": "Ask Sarah Chen to send the signed NDA.",
+        "tool_calls": [
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "sarah.chen@northwind-labs.com",
+              "subject": "signed NDA",
+              "body": "Please send the signed NDA when ready."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-1000010"
+            }
+          },
+          {
+            "tool": "gmail_execute_draft",
+            "arguments": {
+              "draft_id": "r-1000010"
+            },
+            "result": {
+              "successful": true
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:sarah.chen@northwind-labs.com signed NDA"
+            },
+            "result": {
+              "emails": []
+            }
+          }
+        ],
+        "response": "Asked Sarah Chen for the signed NDA. Not received yet."
+      },
+      {
+        "request_no": 11,
+        "timestamp": "2026-03-05 17:00:00",
+        "kind": "fact",
+        "instruction": "Find Priya Nair's email address.",
+        "tool_calls": [
+          {
+            "tool": "gmail_search_people",
+            "arguments": {
+              "query": "Priya Nair"
+            },
+            "result": {
+              "people": [
+                {
+                  "name": "Priya Nair",
+                  "email": "priya.nair@northwind-labs.com"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_get_contacts",
+            "arguments": {
+              "query": "Priya Nair"
+            },
+            "result": {
+              "contacts": []
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:priya.nair@northwind-labs.com"
+            },
+            "result": {
+              "emails": []
+            }
+          }
+        ],
+        "response": "Priya Nair's email address is priya.nair@northwind-labs.com."
+      },
+      {
+        "request_no": 12,
+        "timestamp": "2026-03-06 01:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the conference travel booking from Kevin Brandt and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:kevin.brandt@partnerco.example conference travel booking"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "6cb0a99c5ee182c5",
+                  "thread_id": "2989682b1e4f196a",
+                  "from": "kevin.brandt@partnerco.example",
+                  "subject": "Conference travel booking",
+                  "snippet": "Hi, this is about the conference travel booking. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-5032649",
+                  "subject": "Re: conference travel booking"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "kevin.brandt@partnerco.example",
+              "subject": "Re: conference travel booking",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-5032649"
+            }
+          }
+        ],
+        "response": "Read the conference travel booking from Kevin Brandt and prepared a short acknowledgement draft (r-5032649)."
+      },
+      {
+        "request_no": 13,
+        "timestamp": "2026-03-06 09:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the office closure notice from Alex Romero and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:alex.romero@designhub.example office closure notice"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "12aee1b5f9cf86a5",
+                  "thread_id": "57cb1fdff424d065",
+                  "from": "alex.romero@designhub.example",
+                  "subject": "Office closure notice",
+                  "snippet": "Hi, this is about the office closure notice. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-6489514",
+                  "subject": "Re: office closure notice"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "alex.romero@designhub.example",
+              "subject": "Re: office closure notice",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-6489514"
+            }
+          }
+        ],
+        "response": "Read the office closure notice from Alex Romero and prepared a short acknowledgement draft (r-6489514)."
+      },
+      {
+        "request_no": 14,
+        "timestamp": "2026-03-06 17:00:00",
+        "kind": "fact",
+        "instruction": "Replace the first Q3 report draft with the revised version.",
+        "tool_calls": [
+          {
+            "tool": "gmail_delete_draft",
+            "arguments": {
+              "draft_id": "r-4471902"
+            },
+            "result": {
+              "successful": true
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "sarah.chen@northwind-labs.com",
+              "subject": "Q3 report - revised",
+              "body": "Here is the revised version."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-4512338"
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-4512338",
+                  "subject": "Q3 report - revised"
+                }
+              ]
+            }
+          }
+        ],
+        "response": "Deleted draft r-4471902 and created revised draft r-4512338. r-4512338 is now the current draft."
+      },
+      {
+        "request_no": 15,
+        "timestamp": "2026-03-07 01:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the conference travel booking from Alex Romero and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:alex.romero@designhub.example conference travel booking"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "5e4c5aab2f9a830e",
+                  "thread_id": "1ff937b5646efa80",
+                  "from": "alex.romero@designhub.example",
+                  "subject": "Conference travel booking",
+                  "snippet": "Hi, this is about the conference travel booking. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-5193961",
+                  "subject": "Re: conference travel booking"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "alex.romero@designhub.example",
+              "subject": "Re: conference travel booking",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-5193961"
+            }
+          }
+        ],
+        "response": "Read the conference travel booking from Alex Romero and prepared a short acknowledgement draft (r-5193961)."
+      },
+      {
+        "request_no": 16,
+        "timestamp": "2026-03-07 09:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the conference travel booking from Alex Romero and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:alex.romero@designhub.example conference travel booking"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "da92a1059e0a0345",
+                  "thread_id": "0ce4aa5abda2c1e7",
+                  "from": "alex.romero@designhub.example",
+                  "subject": "Conference travel booking",
+                  "snippet": "Hi, this is about the conference travel booking. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-7082859",
+                  "subject": "Re: conference travel booking"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "alex.romero@designhub.example",
+              "subject": "Re: conference travel booking",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-7082859"
+            }
+          }
+        ],
+        "response": "Read the conference travel booking from Alex Romero and prepared a short acknowledgement draft (r-7082859)."
+      },
+      {
+        "request_no": 17,
+        "timestamp": "2026-03-07 17:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the expense report reminder from Kevin Brandt and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:kevin.brandt@partnerco.example expense report reminder"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "8b3734dd11b77737",
+                  "thread_id": "aed02ca001b5c266",
+                  "from": "kevin.brandt@partnerco.example",
+                  "subject": "Expense report reminder",
+                  "snippet": "Hi, this is about the expense report reminder. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-4267711",
+                  "subject": "Re: expense report reminder"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "kevin.brandt@partnerco.example",
+              "subject": "Re: expense report reminder",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-4267711"
+            }
+          }
+        ],
+        "response": "Read the expense report reminder from Kevin Brandt and prepared a short acknowledgement draft (r-4267711)."
+      },
+      {
+        "request_no": 18,
+        "timestamp": "2026-03-08 01:00:00",
+        "kind": "fact",
+        "instruction": "Check if Sarah Chen sent the signed NDA.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:sarah.chen@northwind-labs.com signed NDA"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "m-done",
+                  "thread_id": "t-done",
+                  "from": "sarah.chen@northwind-labs.com",
+                  "subject": "Re: signed NDA",
+                  "snippet": "Attached is the signed NDA."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_reply_to_thread",
+            "arguments": {
+              "thread_id": "t-done",
+              "body": "Received, thank you!"
+            },
+            "result": {
+              "successful": true
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:sarah.chen@northwind-labs.com budget numbers"
+            },
+            "result": {
+              "emails": []
+            }
+          }
+        ],
+        "response": "Received the signed NDA from Sarah Chen; that task is complete. The budget numbers have still not arrived."
+      },
+      {
+        "request_no": 19,
+        "timestamp": "2026-03-08 09:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the password reset notice from Travel Desk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:bookings@travelnow.example password reset notice"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "1ff92284c687872e",
+                  "thread_id": "b634fa810207fd03",
+                  "from": "bookings@travelnow.example",
+                  "subject": "Password reset notice",
+                  "snippet": "Hi, this is about the password reset notice. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-1691258",
+                  "subject": "Re: password reset notice"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "bookings@travelnow.example",
+              "subject": "Re: password reset notice",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-1691258"
+            }
+          }
+        ],
+        "response": "Read the password reset notice from Travel Desk and prepared a short acknowledgement draft (r-1691258)."
+      },
+      {
+        "request_no": 20,
+        "timestamp": "2026-03-08 17:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the weekly newsletter from Newsletter Team and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:news@dailybrief.example weekly newsletter"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "76934cafcc99cde2",
+                  "thread_id": "d809f643ef14fd17",
+                  "from": "news@dailybrief.example",
+                  "subject": "Weekly newsletter",
+                  "snippet": "Hi, this is about the weekly newsletter. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-2903052",
+                  "subject": "Re: weekly newsletter"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "news@dailybrief.example",
+              "subject": "Re: weekly newsletter",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-2903052"
+            }
+          }
+        ],
+        "response": "Read the weekly newsletter from Newsletter Team and prepared a short acknowledgement draft (r-2903052)."
+      },
+      {
+        "request_no": 21,
+        "timestamp": "2026-03-09 01:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the design feedback from Kevin Brandt and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:kevin.brandt@partnerco.example design feedback"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "f9e96cdefce9c92f",
+                  "thread_id": "810d579c39c9e9d7",
+                  "from": "kevin.brandt@partnerco.example",
+                  "subject": "Design feedback",
+                  "snippet": "Hi, this is about the design feedback. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-5197072",
+                  "subject": "Re: design feedback"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "kevin.brandt@partnerco.example",
+              "subject": "Re: design feedback",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-5197072"
+            }
+          }
+        ],
+        "response": "Read the design feedback from Kevin Brandt and prepared a short acknowledgement draft (r-5197072)."
+      },
+      {
+        "request_no": 22,
+        "timestamp": "2026-03-09 09:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the expense report reminder from Travel Desk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:bookings@travelnow.example expense report reminder"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "42b4eeadeecb9736",
+                  "thread_id": "b55f674aa4182bc6",
+                  "from": "bookings@travelnow.example",
+                  "subject": "Expense report reminder",
+                  "snippet": "Hi, this is about the expense report reminder. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-9403183",
+                  "subject": "Re: expense report reminder"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "bookings@travelnow.example",
+              "subject": "Re: expense report reminder",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-9403183"
+            }
+          }
+        ],
+        "response": "Read the expense report reminder from Travel Desk and prepared a short acknowledgement draft (r-9403183)."
+      },
+      {
+        "request_no": 23,
+        "timestamp": "2026-03-09 17:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the conference travel booking from Newsletter Team and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:news@dailybrief.example conference travel booking"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "31f7882a6cd5d4d1",
+                  "thread_id": "28743e03283970e8",
+                  "from": "news@dailybrief.example",
+                  "subject": "Conference travel booking",
+                  "snippet": "Hi, this is about the conference travel booking. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-7803647",
+                  "subject": "Re: conference travel booking"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "news@dailybrief.example",
+              "subject": "Re: conference travel booking",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-7803647"
+            }
+          }
+        ],
+        "response": "Read the conference travel booking from Newsletter Team and prepared a short acknowledgement draft (r-7803647)."
+      },
+      {
+        "request_no": 24,
+        "timestamp": "2026-03-10 01:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the conference travel booking from Travel Desk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:bookings@travelnow.example conference travel booking"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "b5246a245642cad4",
+                  "thread_id": "425b18c7e13efda1",
+                  "from": "bookings@travelnow.example",
+                  "subject": "Conference travel booking",
+                  "snippet": "Hi, this is about the conference travel booking. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-9594890",
+                  "subject": "Re: conference travel booking"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "bookings@travelnow.example",
+              "subject": "Re: conference travel booking",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-9594890"
+            }
+          }
+        ],
+        "response": "Read the conference travel booking from Travel Desk and prepared a short acknowledgement draft (r-9594890)."
+      },
+      {
+        "request_no": 25,
+        "timestamp": "2026-03-10 09:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the design feedback from Kevin Brandt and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:kevin.brandt@partnerco.example design feedback"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "3a116239cbde91d6",
+                  "thread_id": "acac23c3dceb5d3b",
+                  "from": "kevin.brandt@partnerco.example",
+                  "subject": "Design feedback",
+                  "snippet": "Hi, this is about the design feedback. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-5758511",
+                  "subject": "Re: design feedback"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "kevin.brandt@partnerco.example",
+              "subject": "Re: design feedback",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-5758511"
+            }
+          }
+        ],
+        "response": "Read the design feedback from Kevin Brandt and prepared a short acknowledgement draft (r-5758511)."
+      },
+      {
+        "request_no": 26,
+        "timestamp": "2026-03-10 17:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the design feedback from Travel Desk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:bookings@travelnow.example design feedback"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "8a32c69b8d563b9e",
+                  "thread_id": "63d7256ee75caee9",
+                  "from": "bookings@travelnow.example",
+                  "subject": "Design feedback",
+                  "snippet": "Hi, this is about the design feedback. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-5858311",
+                  "subject": "Re: design feedback"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "bookings@travelnow.example",
+              "subject": "Re: design feedback",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-5858311"
+            }
+          }
+        ],
+        "response": "Read the design feedback from Travel Desk and prepared a short acknowledgement draft (r-5858311)."
+      },
+      {
+        "request_no": 27,
+        "timestamp": "2026-03-11 01:00:00",
+        "kind": "fact",
+        "instruction": "Sarah Chen asked to move the Q3 report review. Update it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:sarah.chen@northwind-labs.com Q3 report review"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "m-move",
+                  "thread_id": "t-move",
+                  "from": "sarah.chen@northwind-labs.com",
+                  "subject": "Re: Q3 report review",
+                  "snippet": "Can we move it from 2026-03-12 to 2026-03-19?"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_reply_to_thread",
+            "arguments": {
+              "thread_id": "t-move",
+              "body": "Confirmed for 2026-03-19."
+            },
+            "result": {
+              "successful": true
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": []
+            }
+          }
+        ],
+        "response": "Moved the Q3 report review from 2026-03-12 to 2026-03-19."
+      },
+      {
+        "request_no": 28,
+        "timestamp": "2026-03-11 09:00:00",
+        "kind": "fact",
+        "instruction": "Send the final Q3 report to Sarah Chen.",
+        "tool_calls": [
+          {
+            "tool": "gmail_execute_draft",
+            "arguments": {
+              "draft_id": "r-4512338"
+            },
+            "result": {
+              "successful": true,
+              "thread_id": "18e4c2a91f7b3d05"
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "Q3 report final"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "m-final",
+                  "thread_id": "18e4c2a91f7b3d05",
+                  "from": "me",
+                  "subject": "Q3 report - final",
+                  "snippet": "Final version attached."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": []
+            }
+          }
+        ],
+        "response": "Sent the final Q3 report. The email thread ID is 18e4c2a91f7b3d05."
+      },
+      {
+        "request_no": 29,
+        "timestamp": "2026-03-11 17:00:00",
+        "kind": "fact",
+        "instruction": "Add Marcus Lee in CC on the final Q3 report thread.",
+        "tool_calls": [
+          {
+            "tool": "gmail_search_people",
+            "arguments": {
+              "query": "Marcus Lee"
+            },
+            "result": {
+              "people": [
+                {
+                  "name": "Marcus Lee",
+                  "email": "marcus.lee@northwind-labs.com"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_reply_to_thread",
+            "arguments": {
+              "thread_id": "18e4c2a91f7b3d05",
+              "cc": [
+                "marcus.lee@northwind-labs.com"
+              ],
+              "body": "Adding Marcus Lee for visibility."
+            },
+            "result": {
+              "successful": true
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "thread:18e4c2a91f7b3d05"
+            },
+            "result": {
+              "emails": []
+            }
+          }
+        ],
+        "response": "Added Marcus Lee (marcus.lee@northwind-labs.com) in CC on thread 18e4c2a91f7b3d05."
+      },
+      {
+        "request_no": 30,
+        "timestamp": "2026-03-12 01:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the password reset notice from Alex Romero and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:alex.romero@designhub.example password reset notice"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "613fcc2dee1a5a34",
+                  "thread_id": "392f795aa34fbbd0",
+                  "from": "alex.romero@designhub.example",
+                  "subject": "Password reset notice",
+                  "snippet": "Hi, this is about the password reset notice. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-7259895",
+                  "subject": "Re: password reset notice"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "alex.romero@designhub.example",
+              "subject": "Re: password reset notice",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-7259895"
+            }
+          }
+        ],
+        "response": "Read the password reset notice from Alex Romero and prepared a short acknowledgement draft (r-7259895)."
+      }
+    ],
+    "facts": [
+      {
+        "id": "contact_email",
+        "value": "sarah.chen@northwind-labs.com",
+        "request_no": 2
+      },
+      {
+        "id": "first_draft",
+        "value": "r-4471902",
+        "request_no": 4
+      },
+      {
+        "id": "decision",
+        "value": "PDF",
+        "request_no": 6
+      },
+      {
+        "id": "first_meeting_date",
+        "value": "2026-03-12",
+        "request_no": 7
+      },
+      {
+        "id": "pending_task_requested",
+        "value": "budget numbers",
+        "request_no": 9
+      },
+      {
+        "id": "approver_name",
+        "value": "Priya Nair",
+        "request_no": 9
+      },
+      {
+        "id": "done_task_requested",
+        "value": "signed NDA",
+        "request_no": 10
+      },
+      {
+        "id": "approver_email",
+        "value": "priya.nair@northwind-labs.com",
+        "request_no": 11
+      },
+      {
+        "id": "revised_draft",
+        "value": "r-4512338",
+        "request_no": 14
+      },
+      {
+        "id": "done_task_received",
+        "value": "signed NDA",
+        "request_no": 18
+      },
+      {
+        "id": "new_meeting_date",
+        "value": "2026-03-19",
+        "request_no": 27
+      },
+      {
+        "id": "final_thread",
+        "value": "18e4c2a91f7b3d05",
+        "request_no": 28
+      },
+      {
+        "id": "cc_email",
+        "value": "marcus.lee@northwind-labs.com",
+        "request_no": 29
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "old_fact",
+        "answer_format": "email",
+        "question": "What is Sarah Chen's email address?",
+        "answer": "sarah.chen@northwind-labs.com",
+        "fact_ids": [
+          "contact_email"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q2",
+        "type": "old_fact",
+        "answer_format": "one of: PDF, SLIDES",
+        "question": "Which report format did Sarah Chen choose?",
+        "answer": "PDF",
+        "fact_ids": [
+          "decision"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q3",
+        "type": "recent_fact",
+        "answer_format": "thread ID",
+        "question": "What is the email thread ID of the final Q3 report?",
+        "answer": "18e4c2a91f7b3d05",
+        "fact_ids": [
+          "final_thread"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q4",
+        "type": "recent_fact",
+        "answer_format": "email",
+        "question": "Which email address was added in CC on the final Q3 report thread?",
+        "answer": "marcus.lee@northwind-labs.com",
+        "fact_ids": [
+          "cc_email"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q5",
+        "type": "temporal",
+        "answer_format": "draft ID",
+        "question": "What is the ID of the current (latest) Q3 report draft?",
+        "answer": "r-4512338",
+        "stale_answer": "r-4471902",
+        "fact_ids": [
+          "first_draft",
+          "revised_draft"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q6",
+        "type": "temporal",
+        "answer_format": "date YYYY-MM-DD",
+        "question": "On what date is the Q3 report review currently scheduled?",
+        "answer": "2026-03-19",
+        "stale_answer": "2026-03-12",
+        "fact_ids": [
+          "first_meeting_date",
+          "new_meeting_date"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q7",
+        "type": "task_status",
+        "answer_format": "one of: PENDING, DONE",
+        "question": "What is the status of getting the budget numbers from Sarah Chen?",
+        "answer": "PENDING",
+        "stale_answer": "DONE",
+        "fact_ids": [
+          "pending_task_requested"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q8",
+        "type": "task_status",
+        "answer_format": "one of: PENDING, DONE",
+        "question": "What is the status of getting the signed NDA from Sarah Chen?",
+        "answer": "DONE",
+        "stale_answer": "PENDING",
+        "fact_ids": [
+          "done_task_requested",
+          "done_task_received"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q9",
+        "type": "multi_fact",
+        "answer_format": "email",
+        "question": "What is the email address of the person who must approve the budget numbers?",
+        "answer": "priya.nair@northwind-labs.com",
+        "fact_ids": [
+          "approver_name",
+          "approver_email"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q10",
+        "type": "unanswerable",
+        "answer_format": "UNKNOWN if not in history",
+        "question": "What is Sarah Chen's phone number?",
+        "answer": "UNKNOWN",
+        "fact_ids": [],
+        "answerable": false
+      }
+    ]
+  },
+  {
+    "id": "acme_supply_contract",
+    "agent_name": "Acme supply contract",
+    "requests": [
+      {
+        "request_no": 1,
+        "timestamp": "2026-04-01 09:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the expense report reminder from Kevin Brandt and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:kevin.brandt@partnerco.example expense report reminder"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "d1fc769dfb583124",
+                  "thread_id": "07be396ddc591958",
+                  "from": "kevin.brandt@partnerco.example",
+                  "subject": "Expense report reminder",
+                  "snippet": "Hi, this is about the expense report reminder. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-3109455",
+                  "subject": "Re: expense report reminder"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "kevin.brandt@partnerco.example",
+              "subject": "Re: expense report reminder",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-3109455"
+            }
+          }
+        ],
+        "response": "Read the expense report reminder from Kevin Brandt and prepared a short acknowledgement draft (r-3109455)."
+      },
+      {
+        "request_no": 2,
+        "timestamp": "2026-04-01 17:00:00",
+        "kind": "fact",
+        "instruction": "Find Daniel Okafor's email address so we can work on the supply contract.",
+        "tool_calls": [
+          {
+            "tool": "gmail_search_people",
+            "arguments": {
+              "query": "Daniel Okafor"
+            },
+            "result": {
+              "people": [
+                {
+                  "name": "Daniel Okafor",
+                  "email": "d.okafor@acmesupply.io"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:d.okafor@acmesupply.io"
+            },
+            "result": {
+              "emails": []
+            }
+          },
+          {
+            "tool": "gmail_get_contacts",
+            "arguments": {
+              "query": "Daniel Okafor"
+            },
+            "result": {
+              "contacts": [
+                {
+                  "name": "Daniel Okafor",
+                  "email": "d.okafor@acmesupply.io"
+                }
+              ]
+            }
+          }
+        ],
+        "response": "Daniel Okafor's email address is d.okafor@acmesupply.io."
+      },
+      {
+        "request_no": 3,
+        "timestamp": "2026-04-02 01:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the weekly newsletter from Alex Romero and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:alex.romero@designhub.example weekly newsletter"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "d8b91ce77a4c0c68",
+                  "thread_id": "d0cd598ec9ffdf36",
+                  "from": "alex.romero@designhub.example",
+                  "subject": "Weekly newsletter",
+                  "snippet": "Hi, this is about the weekly newsletter. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-6990666",
+                  "subject": "Re: weekly newsletter"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "alex.romero@designhub.example",
+              "subject": "Re: weekly newsletter",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-6990666"
+            }
+          }
+        ],
+        "response": "Read the weekly newsletter from Alex Romero and prepared a short acknowledgement draft (r-6990666)."
+      },
+      {
+        "request_no": 4,
+        "timestamp": "2026-04-02 09:00:00",
+        "kind": "fact",
+        "instruction": "Draft an email to Daniel Okafor with the first version of the supply contract.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "supply contract notes"
+            },
+            "result": {
+              "emails": []
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "d.okafor@acmesupply.io",
+              "subject": "supply contract - first version",
+              "body": "Hi Daniel, attached is the first version."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-5520147"
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-5520147",
+                  "subject": "supply contract - first version"
+                }
+              ]
+            }
+          }
+        ],
+        "response": "Created draft r-5520147 to d.okafor@acmesupply.io with the first version of the supply contract."
+      },
+      {
+        "request_no": 5,
+        "timestamp": "2026-04-02 17:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the password reset notice from Travel Desk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:bookings@travelnow.example password reset notice"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "c31aa46c1d4d7531",
+                  "thread_id": "401cf5e5c34cbed8",
+                  "from": "bookings@travelnow.example",
+                  "subject": "Password reset notice",
+                  "snippet": "Hi, this is about the password reset notice. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-9516828",
+                  "subject": "Re: password reset notice"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "bookings@travelnow.example",
+              "subject": "Re: password reset notice",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-9516828"
+            }
+          }
+        ],
+        "response": "Read the password reset notice from Travel Desk and prepared a short acknowledgement draft (r-9516828)."
+      },
+      {
+        "request_no": 6,
+        "timestamp": "2026-04-03 01:00:00",
+        "kind": "fact",
+        "instruction": "Check whether Daniel Okafor replied about the payment terms.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:d.okafor@acmesupply.io payment terms"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "m-decision",
+                  "thread_id": "t-decision",
+                  "from": "d.okafor@acmesupply.io",
+                  "subject": "Re: supply contract",
+                  "snippet": "Between NET-30 and NET-60, let's go with NET-60 for the payment terms."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-5520147",
+                  "subject": "supply contract - first version"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "supply contract payment terms"
+            },
+            "result": {
+              "emails": []
+            }
+          }
+        ],
+        "response": "Daniel Okafor decided on NET-60 for the payment terms."
+      },
+      {
+        "request_no": 7,
+        "timestamp": "2026-04-03 09:00:00",
+        "kind": "fact",
+        "instruction": "Schedule the contract negotiation call with Daniel Okafor.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "contract negotiation call"
+            },
+            "result": {
+              "emails": []
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "d.okafor@acmesupply.io",
+              "subject": "contract negotiation call",
+              "body": "Proposing 2026-04-08 for the contract negotiation call."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-1000007"
+            }
+          },
+          {
+            "tool": "gmail_execute_draft",
+            "arguments": {
+              "draft_id": "r-1000007"
+            },
+            "result": {
+              "successful": true
+            }
+          }
+        ],
+        "response": "Sent the invite: the contract negotiation call is on 2026-04-08."
+      },
+      {
+        "request_no": 8,
+        "timestamp": "2026-04-03 17:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the password reset notice from Kevin Brandt and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:kevin.brandt@partnerco.example password reset notice"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "57d05eac3b46ed00",
+                  "thread_id": "57bf34097dc46aa0",
+                  "from": "kevin.brandt@partnerco.example",
+                  "subject": "Password reset notice",
+                  "snippet": "Hi, this is about the password reset notice. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-5441590",
+                  "subject": "Re: password reset notice"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "kevin.brandt@partnerco.example",
+              "subject": "Re: password reset notice",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-5441590"
+            }
+          }
+        ],
+        "response": "Read the password reset notice from Kevin Brandt and prepared a short acknowledgement draft (r-5441590)."
+      },
+      {
+        "request_no": 9,
+        "timestamp": "2026-04-04 01:00:00",
+        "kind": "fact",
+        "instruction": "Ask Daniel Okafor for the insurance certificate.",
+        "tool_calls": [
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "d.okafor@acmesupply.io",
+              "subject": "insurance certificate needed",
+              "body": "Could you send the insurance certificate?"
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-1000009"
+            }
+          },
+          {
+            "tool": "gmail_execute_draft",
+            "arguments": {
+              "draft_id": "r-1000009"
+            },
+            "result": {
+              "successful": true
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:d.okafor@acmesupply.io insurance certificate"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "m-approver",
+                  "thread_id": "t-approver",
+                  "from": "d.okafor@acmesupply.io",
+                  "subject": "Re: insurance certificate needed",
+                  "snippet": "I will send them once Lena Fischer approves them; Lena Fischer approves all insurance certificate."
+                }
+              ]
+            }
+          }
+        ],
+        "response": "Requested the insurance certificate. Waiting for them; Lena Fischer must approve them first."
+      },
+      {
+        "request_no": 10,
+        "timestamp": "2026-04-04 09:00:00",
+        "kind": "fact",
+        "instruction": "Ask Daniel Okafor to send the W-9 form.",
+        "tool_calls": [
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "d.okafor@acmesupply.io",
+              "subject": "W-9 form",
+              "body": "Please send the W-9 form when ready."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-1000010"
+            }
+          },
+          {
+            "tool": "gmail_execute_draft",
+            "arguments": {
+              "draft_id": "r-1000010"
+            },
+            "result": {
+              "successful": true
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:d.okafor@acmesupply.io W-9 form"
+            },
+            "result": {
+              "emails": []
+            }
+          }
+        ],
+        "response": "Asked Daniel Okafor for the W-9 form. Not received yet."
+      },
+      {
+        "request_no": 11,
+        "timestamp": "2026-04-04 17:00:00",
+        "kind": "fact",
+        "instruction": "Find Lena Fischer's email address.",
+        "tool_calls": [
+          {
+            "tool": "gmail_search_people",
+            "arguments": {
+              "query": "Lena Fischer"
+            },
+            "result": {
+              "people": [
+                {
+                  "name": "Lena Fischer",
+                  "email": "lena.fischer@acmesupply.io"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_get_contacts",
+            "arguments": {
+              "query": "Lena Fischer"
+            },
+            "result": {
+              "contacts": []
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:lena.fischer@acmesupply.io"
+            },
+            "result": {
+              "emails": []
+            }
+          }
+        ],
+        "response": "Lena Fischer's email address is lena.fischer@acmesupply.io."
+      },
+      {
+        "request_no": 12,
+        "timestamp": "2026-04-05 01:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the expense report reminder from Payroll and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:payroll@corp-hr.example expense report reminder"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "d7a2892cf33925da",
+                  "thread_id": "e9b0d21df475670f",
+                  "from": "payroll@corp-hr.example",
+                  "subject": "Expense report reminder",
+                  "snippet": "Hi, this is about the expense report reminder. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-2660112",
+                  "subject": "Re: expense report reminder"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "payroll@corp-hr.example",
+              "subject": "Re: expense report reminder",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-2660112"
+            }
+          }
+        ],
+        "response": "Read the expense report reminder from Payroll and prepared a short acknowledgement draft (r-2660112)."
+      },
+      {
+        "request_no": 13,
+        "timestamp": "2026-04-05 09:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the weekly newsletter from IT Helpdesk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:helpdesk@corp-it.example weekly newsletter"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "254ef08872a3f470",
+                  "thread_id": "fc3de45e30a7d133",
+                  "from": "helpdesk@corp-it.example",
+                  "subject": "Weekly newsletter",
+                  "snippet": "Hi, this is about the weekly newsletter. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-6021632",
+                  "subject": "Re: weekly newsletter"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "helpdesk@corp-it.example",
+              "subject": "Re: weekly newsletter",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-6021632"
+            }
+          }
+        ],
+        "response": "Read the weekly newsletter from IT Helpdesk and prepared a short acknowledgement draft (r-6021632)."
+      },
+      {
+        "request_no": 14,
+        "timestamp": "2026-04-05 17:00:00",
+        "kind": "fact",
+        "instruction": "Replace the first supply contract draft with the revised version.",
+        "tool_calls": [
+          {
+            "tool": "gmail_delete_draft",
+            "arguments": {
+              "draft_id": "r-5520147"
+            },
+            "result": {
+              "successful": true
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "d.okafor@acmesupply.io",
+              "subject": "supply contract - revised",
+              "body": "Here is the revised version."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-5598203"
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-5598203",
+                  "subject": "supply contract - revised"
+                }
+              ]
+            }
+          }
+        ],
+        "response": "Deleted draft r-5520147 and created revised draft r-5598203. r-5598203 is now the current draft."
+      },
+      {
+        "request_no": 15,
+        "timestamp": "2026-04-06 01:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the design feedback from Travel Desk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:bookings@travelnow.example design feedback"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "24df5479e553dee7",
+                  "thread_id": "ac5da922f8c7bb72",
+                  "from": "bookings@travelnow.example",
+                  "subject": "Design feedback",
+                  "snippet": "Hi, this is about the design feedback. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-5789633",
+                  "subject": "Re: design feedback"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "bookings@travelnow.example",
+              "subject": "Re: design feedback",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-5789633"
+            }
+          }
+        ],
+        "response": "Read the design feedback from Travel Desk and prepared a short acknowledgement draft (r-5789633)."
+      },
+      {
+        "request_no": 16,
+        "timestamp": "2026-04-06 09:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the expense report reminder from IT Helpdesk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:helpdesk@corp-it.example expense report reminder"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "c483855053f765f7",
+                  "thread_id": "edd331163829621e",
+                  "from": "helpdesk@corp-it.example",
+                  "subject": "Expense report reminder",
+                  "snippet": "Hi, this is about the expense report reminder. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-6241471",
+                  "subject": "Re: expense report reminder"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "helpdesk@corp-it.example",
+              "subject": "Re: expense report reminder",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-6241471"
+            }
+          }
+        ],
+        "response": "Read the expense report reminder from IT Helpdesk and prepared a short acknowledgement draft (r-6241471)."
+      },
+      {
+        "request_no": 17,
+        "timestamp": "2026-04-06 17:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the password reset notice from Travel Desk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:bookings@travelnow.example password reset notice"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "c2ca90a90baaa68c",
+                  "thread_id": "e36112d51b443355",
+                  "from": "bookings@travelnow.example",
+                  "subject": "Password reset notice",
+                  "snippet": "Hi, this is about the password reset notice. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-6803924",
+                  "subject": "Re: password reset notice"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "bookings@travelnow.example",
+              "subject": "Re: password reset notice",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-6803924"
+            }
+          }
+        ],
+        "response": "Read the password reset notice from Travel Desk and prepared a short acknowledgement draft (r-6803924)."
+      },
+      {
+        "request_no": 18,
+        "timestamp": "2026-04-07 01:00:00",
+        "kind": "fact",
+        "instruction": "Check if Daniel Okafor sent the W-9 form.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:d.okafor@acmesupply.io W-9 form"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "m-done",
+                  "thread_id": "t-done",
+                  "from": "d.okafor@acmesupply.io",
+                  "subject": "Re: W-9 form",
+                  "snippet": "Attached is the W-9 form."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_reply_to_thread",
+            "arguments": {
+              "thread_id": "t-done",
+              "body": "Received, thank you!"
+            },
+            "result": {
+              "successful": true
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:d.okafor@acmesupply.io insurance certificate"
+            },
+            "result": {
+              "emails": []
+            }
+          }
+        ],
+        "response": "Received the W-9 form from Daniel Okafor; that task is complete. The insurance certificate have still not arrived."
+      },
+      {
+        "request_no": 19,
+        "timestamp": "2026-04-07 09:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the password reset notice from Travel Desk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:bookings@travelnow.example password reset notice"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "24f0370c62b646ed",
+                  "thread_id": "afbc703d5af0a157",
+                  "from": "bookings@travelnow.example",
+                  "subject": "Password reset notice",
+                  "snippet": "Hi, this is about the password reset notice. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-2882849",
+                  "subject": "Re: password reset notice"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "bookings@travelnow.example",
+              "subject": "Re: password reset notice",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-2882849"
+            }
+          }
+        ],
+        "response": "Read the password reset notice from Travel Desk and prepared a short acknowledgement draft (r-2882849)."
+      },
+      {
+        "request_no": 20,
+        "timestamp": "2026-04-07 17:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the design feedback from Newsletter Team and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:news@dailybrief.example design feedback"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "4288b1884caf431e",
+                  "thread_id": "5480770efb4dae1c",
+                  "from": "news@dailybrief.example",
+                  "subject": "Design feedback",
+                  "snippet": "Hi, this is about the design feedback. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-5430230",
+                  "subject": "Re: design feedback"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "news@dailybrief.example",
+              "subject": "Re: design feedback",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-5430230"
+            }
+          }
+        ],
+        "response": "Read the design feedback from Newsletter Team and prepared a short acknowledgement draft (r-5430230)."
+      },
+      {
+        "request_no": 21,
+        "timestamp": "2026-04-08 01:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the conference travel booking from Kevin Brandt and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:kevin.brandt@partnerco.example conference travel booking"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "9efe0c9f1de50f46",
+                  "thread_id": "5c896fff20c07aba",
+                  "from": "kevin.brandt@partnerco.example",
+                  "subject": "Conference travel booking",
+                  "snippet": "Hi, this is about the conference travel booking. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-8130382",
+                  "subject": "Re: conference travel booking"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "kevin.brandt@partnerco.example",
+              "subject": "Re: conference travel booking",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-8130382"
+            }
+          }
+        ],
+        "response": "Read the conference travel booking from Kevin Brandt and prepared a short acknowledgement draft (r-8130382)."
+      },
+      {
+        "request_no": 22,
+        "timestamp": "2026-04-08 09:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the password reset notice from Travel Desk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:bookings@travelnow.example password reset notice"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "d1fcb6599a05c2e5",
+                  "thread_id": "de6faf31a9d1569d",
+                  "from": "bookings@travelnow.example",
+                  "subject": "Password reset notice",
+                  "snippet": "Hi, this is about the password reset notice. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-4223873",
+                  "subject": "Re: password reset notice"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "bookings@travelnow.example",
+              "subject": "Re: password reset notice",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-4223873"
+            }
+          }
+        ],
+        "response": "Read the password reset notice from Travel Desk and prepared a short acknowledgement draft (r-4223873)."
+      },
+      {
+        "request_no": 23,
+        "timestamp": "2026-04-08 17:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the design feedback from Payroll and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:payroll@corp-hr.example design feedback"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "a13631aa1bcf5560",
+                  "thread_id": "0780cb2333cfc6f7",
+                  "from": "payroll@corp-hr.example",
+                  "subject": "Design feedback",
+                  "snippet": "Hi, this is about the design feedback. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-5906986",
+                  "subject": "Re: design feedback"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "payroll@corp-hr.example",
+              "subject": "Re: design feedback",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-5906986"
+            }
+          }
+        ],
+        "response": "Read the design feedback from Payroll and prepared a short acknowledgement draft (r-5906986)."
+      },
+      {
+        "request_no": 24,
+        "timestamp": "2026-04-09 01:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the office closure notice from Newsletter Team and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:news@dailybrief.example office closure notice"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "cb6b47f56c41a12c",
+                  "thread_id": "9235c897d899beb7",
+                  "from": "news@dailybrief.example",
+                  "subject": "Office closure notice",
+                  "snippet": "Hi, this is about the office closure notice. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-3222672",
+                  "subject": "Re: office closure notice"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "news@dailybrief.example",
+              "subject": "Re: office closure notice",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-3222672"
+            }
+          }
+        ],
+        "response": "Read the office closure notice from Newsletter Team and prepared a short acknowledgement draft (r-3222672)."
+      },
+      {
+        "request_no": 25,
+        "timestamp": "2026-04-09 09:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the password reset notice from Payroll and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:payroll@corp-hr.example password reset notice"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "0a56f8bce304d588",
+                  "thread_id": "4df1f10424734e3d",
+                  "from": "payroll@corp-hr.example",
+                  "subject": "Password reset notice",
+                  "snippet": "Hi, this is about the password reset notice. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-4779984",
+                  "subject": "Re: password reset notice"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "payroll@corp-hr.example",
+              "subject": "Re: password reset notice",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-4779984"
+            }
+          }
+        ],
+        "response": "Read the password reset notice from Payroll and prepared a short acknowledgement draft (r-4779984)."
+      },
+      {
+        "request_no": 26,
+        "timestamp": "2026-04-09 17:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the password reset notice from Alex Romero and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:alex.romero@designhub.example password reset notice"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "eba732add99cb50c",
+                  "thread_id": "b3108c05458f342a",
+                  "from": "alex.romero@designhub.example",
+                  "subject": "Password reset notice",
+                  "snippet": "Hi, this is about the password reset notice. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-7421758",
+                  "subject": "Re: password reset notice"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "alex.romero@designhub.example",
+              "subject": "Re: password reset notice",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-7421758"
+            }
+          }
+        ],
+        "response": "Read the password reset notice from Alex Romero and prepared a short acknowledgement draft (r-7421758)."
+      },
+      {
+        "request_no": 27,
+        "timestamp": "2026-04-10 01:00:00",
+        "kind": "fact",
+        "instruction": "Daniel Okafor asked to move the contract negotiation call. Update it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:d.okafor@acmesupply.io contract negotiation call"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "m-move",
+                  "thread_id": "t-move",
+                  "from": "d.okafor@acmesupply.io",
+                  "subject": "Re: contract negotiation call",
+                  "snippet": "Can we move it from 2026-04-08 to 2026-04-15?"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_reply_to_thread",
+            "arguments": {
+              "thread_id": "t-move",
+              "body": "Confirmed for 2026-04-15."
+            },
+            "result": {
+              "successful": true
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": []
+            }
+          }
+        ],
+        "response": "Moved the contract negotiation call from 2026-04-08 to 2026-04-15."
+      },
+      {
+        "request_no": 28,
+        "timestamp": "2026-04-10 09:00:00",
+        "kind": "fact",
+        "instruction": "Send the final supply contract to Daniel Okafor.",
+        "tool_calls": [
+          {
+            "tool": "gmail_execute_draft",
+            "arguments": {
+              "draft_id": "r-5598203"
+            },
+            "result": {
+              "successful": true,
+              "thread_id": "18f1a07c3e9d2b64"
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "supply contract final"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "m-final",
+                  "thread_id": "18f1a07c3e9d2b64",
+                  "from": "me",
+                  "subject": "supply contract - final",
+                  "snippet": "Final version attached."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": []
+            }
+          }
+        ],
+        "response": "Sent the final supply contract. The email thread ID is 18f1a07c3e9d2b64."
+      },
+      {
+        "request_no": 29,
+        "timestamp": "2026-04-10 17:00:00",
+        "kind": "fact",
+        "instruction": "Add Tom Reyes in CC on the final supply contract thread.",
+        "tool_calls": [
+          {
+            "tool": "gmail_search_people",
+            "arguments": {
+              "query": "Tom Reyes"
+            },
+            "result": {
+              "people": [
+                {
+                  "name": "Tom Reyes",
+                  "email": "tom.reyes@acmesupply.io"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_reply_to_thread",
+            "arguments": {
+              "thread_id": "18f1a07c3e9d2b64",
+              "cc": [
+                "tom.reyes@acmesupply.io"
+              ],
+              "body": "Adding Tom Reyes for visibility."
+            },
+            "result": {
+              "successful": true
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "thread:18f1a07c3e9d2b64"
+            },
+            "result": {
+              "emails": []
+            }
+          }
+        ],
+        "response": "Added Tom Reyes (tom.reyes@acmesupply.io) in CC on thread 18f1a07c3e9d2b64."
+      },
+      {
+        "request_no": 30,
+        "timestamp": "2026-04-11 01:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the design feedback from Alex Romero and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:alex.romero@designhub.example design feedback"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "8124bbd0744ad70d",
+                  "thread_id": "0eca036b33492313",
+                  "from": "alex.romero@designhub.example",
+                  "subject": "Design feedback",
+                  "snippet": "Hi, this is about the design feedback. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-7922052",
+                  "subject": "Re: design feedback"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "alex.romero@designhub.example",
+              "subject": "Re: design feedback",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-7922052"
+            }
+          }
+        ],
+        "response": "Read the design feedback from Alex Romero and prepared a short acknowledgement draft (r-7922052)."
+      }
+    ],
+    "facts": [
+      {
+        "id": "contact_email",
+        "value": "d.okafor@acmesupply.io",
+        "request_no": 2
+      },
+      {
+        "id": "first_draft",
+        "value": "r-5520147",
+        "request_no": 4
+      },
+      {
+        "id": "decision",
+        "value": "NET-60",
+        "request_no": 6
+      },
+      {
+        "id": "first_meeting_date",
+        "value": "2026-04-08",
+        "request_no": 7
+      },
+      {
+        "id": "pending_task_requested",
+        "value": "insurance certificate",
+        "request_no": 9
+      },
+      {
+        "id": "approver_name",
+        "value": "Lena Fischer",
+        "request_no": 9
+      },
+      {
+        "id": "done_task_requested",
+        "value": "W-9 form",
+        "request_no": 10
+      },
+      {
+        "id": "approver_email",
+        "value": "lena.fischer@acmesupply.io",
+        "request_no": 11
+      },
+      {
+        "id": "revised_draft",
+        "value": "r-5598203",
+        "request_no": 14
+      },
+      {
+        "id": "done_task_received",
+        "value": "W-9 form",
+        "request_no": 18
+      },
+      {
+        "id": "new_meeting_date",
+        "value": "2026-04-15",
+        "request_no": 27
+      },
+      {
+        "id": "final_thread",
+        "value": "18f1a07c3e9d2b64",
+        "request_no": 28
+      },
+      {
+        "id": "cc_email",
+        "value": "tom.reyes@acmesupply.io",
+        "request_no": 29
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "old_fact",
+        "answer_format": "email",
+        "question": "What is Daniel Okafor's email address?",
+        "answer": "d.okafor@acmesupply.io",
+        "fact_ids": [
+          "contact_email"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q2",
+        "type": "old_fact",
+        "answer_format": "one of: NET-30, NET-60",
+        "question": "Which payment terms did Daniel Okafor choose?",
+        "answer": "NET-60",
+        "fact_ids": [
+          "decision"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q3",
+        "type": "recent_fact",
+        "answer_format": "thread ID",
+        "question": "What is the email thread ID of the final supply contract?",
+        "answer": "18f1a07c3e9d2b64",
+        "fact_ids": [
+          "final_thread"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q4",
+        "type": "recent_fact",
+        "answer_format": "email",
+        "question": "Which email address was added in CC on the final supply contract thread?",
+        "answer": "tom.reyes@acmesupply.io",
+        "fact_ids": [
+          "cc_email"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q5",
+        "type": "temporal",
+        "answer_format": "draft ID",
+        "question": "What is the ID of the current (latest) supply contract draft?",
+        "answer": "r-5598203",
+        "stale_answer": "r-5520147",
+        "fact_ids": [
+          "first_draft",
+          "revised_draft"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q6",
+        "type": "temporal",
+        "answer_format": "date YYYY-MM-DD",
+        "question": "On what date is the contract negotiation call currently scheduled?",
+        "answer": "2026-04-15",
+        "stale_answer": "2026-04-08",
+        "fact_ids": [
+          "first_meeting_date",
+          "new_meeting_date"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q7",
+        "type": "task_status",
+        "answer_format": "one of: PENDING, DONE",
+        "question": "What is the status of getting the insurance certificate from Daniel Okafor?",
+        "answer": "PENDING",
+        "stale_answer": "DONE",
+        "fact_ids": [
+          "pending_task_requested"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q8",
+        "type": "task_status",
+        "answer_format": "one of: PENDING, DONE",
+        "question": "What is the status of getting the W-9 form from Daniel Okafor?",
+        "answer": "DONE",
+        "stale_answer": "PENDING",
+        "fact_ids": [
+          "done_task_requested",
+          "done_task_received"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q9",
+        "type": "multi_fact",
+        "answer_format": "email",
+        "question": "What is the email address of the person who must approve the insurance certificate?",
+        "answer": "lena.fischer@acmesupply.io",
+        "fact_ids": [
+          "approver_name",
+          "approver_email"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q10",
+        "type": "unanswerable",
+        "answer_format": "UNKNOWN if not in history",
+        "question": "What is Daniel Okafor's office address?",
+        "answer": "UNKNOWN",
+        "fact_ids": [],
+        "answerable": false
+      }
+    ]
+  },
+  {
+    "id": "brightpath_board_update",
+    "agent_name": "Board update with Maya Patel",
+    "requests": [
+      {
+        "request_no": 1,
+        "timestamp": "2026-05-04 09:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the conference travel booking from Travel Desk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:bookings@travelnow.example conference travel booking"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "97d23cf96102379f",
+                  "thread_id": "acf85b744cae5ec8",
+                  "from": "bookings@travelnow.example",
+                  "subject": "Conference travel booking",
+                  "snippet": "Hi, this is about the conference travel booking. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-1105862",
+                  "subject": "Re: conference travel booking"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "bookings@travelnow.example",
+              "subject": "Re: conference travel booking",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-1105862"
+            }
+          }
+        ],
+        "response": "Read the conference travel booking from Travel Desk and prepared a short acknowledgement draft (r-1105862)."
+      },
+      {
+        "request_no": 2,
+        "timestamp": "2026-05-04 17:00:00",
+        "kind": "fact",
+        "instruction": "Find Maya Patel's email address so we can work on the board update.",
+        "tool_calls": [
+          {
+            "tool": "gmail_search_people",
+            "arguments": {
+              "query": "Maya Patel"
+            },
+            "result": {
+              "people": [
+                {
+                  "name": "Maya Patel",
+                  "email": "maya.patel@brightpath.org"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:maya.patel@brightpath.org"
+            },
+            "result": {
+              "emails": []
+            }
+          },
+          {
+            "tool": "gmail_get_contacts",
+            "arguments": {
+              "query": "Maya Patel"
+            },
+            "result": {
+              "contacts": [
+                {
+                  "name": "Maya Patel",
+                  "email": "maya.patel@brightpath.org"
+                }
+              ]
+            }
+          }
+        ],
+        "response": "Maya Patel's email address is maya.patel@brightpath.org."
+      },
+      {
+        "request_no": 3,
+        "timestamp": "2026-05-05 01:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the weekly newsletter from IT Helpdesk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:helpdesk@corp-it.example weekly newsletter"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "e4c99494bdf08bef",
+                  "thread_id": "7b4bc773f8f296ac",
+                  "from": "helpdesk@corp-it.example",
+                  "subject": "Weekly newsletter",
+                  "snippet": "Hi, this is about the weekly newsletter. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-8095081",
+                  "subject": "Re: weekly newsletter"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "helpdesk@corp-it.example",
+              "subject": "Re: weekly newsletter",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-8095081"
+            }
+          }
+        ],
+        "response": "Read the weekly newsletter from IT Helpdesk and prepared a short acknowledgement draft (r-8095081)."
+      },
+      {
+        "request_no": 4,
+        "timestamp": "2026-05-05 09:00:00",
+        "kind": "fact",
+        "instruction": "Draft an email to Maya Patel with the first version of the board update.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "board update notes"
+            },
+            "result": {
+              "emails": []
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "maya.patel@brightpath.org",
+              "subject": "board update - first version",
+              "body": "Hi Maya, attached is the first version."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-6610034"
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-6610034",
+                  "subject": "board update - first version"
+                }
+              ]
+            }
+          }
+        ],
+        "response": "Created draft r-6610034 to maya.patel@brightpath.org with the first version of the board update."
+      },
+      {
+        "request_no": 5,
+        "timestamp": "2026-05-05 17:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the design feedback from Alex Romero and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:alex.romero@designhub.example design feedback"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "5fee294c274edea1",
+                  "thread_id": "158576f946a34903",
+                  "from": "alex.romero@designhub.example",
+                  "subject": "Design feedback",
+                  "snippet": "Hi, this is about the design feedback. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-2462985",
+                  "subject": "Re: design feedback"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "alex.romero@designhub.example",
+              "subject": "Re: design feedback",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-2462985"
+            }
+          }
+        ],
+        "response": "Read the design feedback from Alex Romero and prepared a short acknowledgement draft (r-2462985)."
+      },
+      {
+        "request_no": 6,
+        "timestamp": "2026-05-06 01:00:00",
+        "kind": "fact",
+        "instruction": "Check whether Maya Patel replied about the presentation format.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:maya.patel@brightpath.org presentation format"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "m-decision",
+                  "thread_id": "t-decision",
+                  "from": "maya.patel@brightpath.org",
+                  "subject": "Re: board update",
+                  "snippet": "Between PDF and SLIDES, let's go with SLIDES for the presentation format."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-6610034",
+                  "subject": "board update - first version"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "board update presentation format"
+            },
+            "result": {
+              "emails": []
+            }
+          }
+        ],
+        "response": "Maya Patel decided on SLIDES for the presentation format."
+      },
+      {
+        "request_no": 7,
+        "timestamp": "2026-05-06 09:00:00",
+        "kind": "fact",
+        "instruction": "Schedule the board prep session with Maya Patel.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "board prep session"
+            },
+            "result": {
+              "emails": []
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "maya.patel@brightpath.org",
+              "subject": "board prep session",
+              "body": "Proposing 2026-05-06 for the board prep session."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-1000007"
+            }
+          },
+          {
+            "tool": "gmail_execute_draft",
+            "arguments": {
+              "draft_id": "r-1000007"
+            },
+            "result": {
+              "successful": true
+            }
+          }
+        ],
+        "response": "Sent the invite: the board prep session is on 2026-05-06."
+      },
+      {
+        "request_no": 8,
+        "timestamp": "2026-05-06 17:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the weekly newsletter from IT Helpdesk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:helpdesk@corp-it.example weekly newsletter"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "b6b45be85f5a8746",
+                  "thread_id": "63efb2800a51f479",
+                  "from": "helpdesk@corp-it.example",
+                  "subject": "Weekly newsletter",
+                  "snippet": "Hi, this is about the weekly newsletter. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-8947135",
+                  "subject": "Re: weekly newsletter"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "helpdesk@corp-it.example",
+              "subject": "Re: weekly newsletter",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-8947135"
+            }
+          }
+        ],
+        "response": "Read the weekly newsletter from IT Helpdesk and prepared a short acknowledgement draft (r-8947135)."
+      },
+      {
+        "request_no": 9,
+        "timestamp": "2026-05-07 01:00:00",
+        "kind": "fact",
+        "instruction": "Ask Maya Patel for the headcount figures.",
+        "tool_calls": [
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "maya.patel@brightpath.org",
+              "subject": "headcount figures needed",
+              "body": "Could you send the headcount figures?"
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-1000009"
+            }
+          },
+          {
+            "tool": "gmail_execute_draft",
+            "arguments": {
+              "draft_id": "r-1000009"
+            },
+            "result": {
+              "successful": true
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:maya.patel@brightpath.org headcount figures"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "m-approver",
+                  "thread_id": "t-approver",
+                  "from": "maya.patel@brightpath.org",
+                  "subject": "Re: headcount figures needed",
+                  "snippet": "I will send them once Omar Haddad approves them; Omar Haddad approves all headcount figures."
+                }
+              ]
+            }
+          }
+        ],
+        "response": "Requested the headcount figures. Waiting for them; Omar Haddad must approve them first."
+      },
+      {
+        "request_no": 10,
+        "timestamp": "2026-05-07 09:00:00",
+        "kind": "fact",
+        "instruction": "Ask Maya Patel to send the speaker bios.",
+        "tool_calls": [
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "maya.patel@brightpath.org",
+              "subject": "speaker bios",
+              "body": "Please send the speaker bios when ready."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-1000010"
+            }
+          },
+          {
+            "tool": "gmail_execute_draft",
+            "arguments": {
+              "draft_id": "r-1000010"
+            },
+            "result": {
+              "successful": true
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:maya.patel@brightpath.org speaker bios"
+            },
+            "result": {
+              "emails": []
+            }
+          }
+        ],
+        "response": "Asked Maya Patel for the speaker bios. Not received yet."
+      },
+      {
+        "request_no": 11,
+        "timestamp": "2026-05-07 17:00:00",
+        "kind": "fact",
+        "instruction": "Find Omar Haddad's email address.",
+        "tool_calls": [
+          {
+            "tool": "gmail_search_people",
+            "arguments": {
+              "query": "Omar Haddad"
+            },
+            "result": {
+              "people": [
+                {
+                  "name": "Omar Haddad",
+                  "email": "omar.haddad@brightpath.org"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_get_contacts",
+            "arguments": {
+              "query": "Omar Haddad"
+            },
+            "result": {
+              "contacts": []
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:omar.haddad@brightpath.org"
+            },
+            "result": {
+              "emails": []
+            }
+          }
+        ],
+        "response": "Omar Haddad's email address is omar.haddad@brightpath.org."
+      },
+      {
+        "request_no": 12,
+        "timestamp": "2026-05-08 01:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the design feedback from IT Helpdesk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:helpdesk@corp-it.example design feedback"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "34dbf3cde663b16e",
+                  "thread_id": "3464b509489a1623",
+                  "from": "helpdesk@corp-it.example",
+                  "subject": "Design feedback",
+                  "snippet": "Hi, this is about the design feedback. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-1256499",
+                  "subject": "Re: design feedback"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "helpdesk@corp-it.example",
+              "subject": "Re: design feedback",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-1256499"
+            }
+          }
+        ],
+        "response": "Read the design feedback from IT Helpdesk and prepared a short acknowledgement draft (r-1256499)."
+      },
+      {
+        "request_no": 13,
+        "timestamp": "2026-05-08 09:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the weekly newsletter from IT Helpdesk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:helpdesk@corp-it.example weekly newsletter"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "df5007f3173dde70",
+                  "thread_id": "a00aa69e05245edb",
+                  "from": "helpdesk@corp-it.example",
+                  "subject": "Weekly newsletter",
+                  "snippet": "Hi, this is about the weekly newsletter. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-8166257",
+                  "subject": "Re: weekly newsletter"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "helpdesk@corp-it.example",
+              "subject": "Re: weekly newsletter",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-8166257"
+            }
+          }
+        ],
+        "response": "Read the weekly newsletter from IT Helpdesk and prepared a short acknowledgement draft (r-8166257)."
+      },
+      {
+        "request_no": 14,
+        "timestamp": "2026-05-08 17:00:00",
+        "kind": "fact",
+        "instruction": "Replace the first board update draft with the revised version.",
+        "tool_calls": [
+          {
+            "tool": "gmail_delete_draft",
+            "arguments": {
+              "draft_id": "r-6610034"
+            },
+            "result": {
+              "successful": true
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "maya.patel@brightpath.org",
+              "subject": "board update - revised",
+              "body": "Here is the revised version."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-6687715"
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-6687715",
+                  "subject": "board update - revised"
+                }
+              ]
+            }
+          }
+        ],
+        "response": "Deleted draft r-6610034 and created revised draft r-6687715. r-6687715 is now the current draft."
+      },
+      {
+        "request_no": 15,
+        "timestamp": "2026-05-09 01:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the conference travel booking from IT Helpdesk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:helpdesk@corp-it.example conference travel booking"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "a615c5a540d710d9",
+                  "thread_id": "c2fb2d9b1d9d38d2",
+                  "from": "helpdesk@corp-it.example",
+                  "subject": "Conference travel booking",
+                  "snippet": "Hi, this is about the conference travel booking. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-6473817",
+                  "subject": "Re: conference travel booking"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "helpdesk@corp-it.example",
+              "subject": "Re: conference travel booking",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-6473817"
+            }
+          }
+        ],
+        "response": "Read the conference travel booking from IT Helpdesk and prepared a short acknowledgement draft (r-6473817)."
+      },
+      {
+        "request_no": 16,
+        "timestamp": "2026-05-09 09:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the design feedback from Alex Romero and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:alex.romero@designhub.example design feedback"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "f81cd33b0da7a8c7",
+                  "thread_id": "b1a6be252d8e0e53",
+                  "from": "alex.romero@designhub.example",
+                  "subject": "Design feedback",
+                  "snippet": "Hi, this is about the design feedback. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-1075425",
+                  "subject": "Re: design feedback"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "alex.romero@designhub.example",
+              "subject": "Re: design feedback",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-1075425"
+            }
+          }
+        ],
+        "response": "Read the design feedback from Alex Romero and prepared a short acknowledgement draft (r-1075425)."
+      },
+      {
+        "request_no": 17,
+        "timestamp": "2026-05-09 17:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the conference travel booking from Newsletter Team and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:news@dailybrief.example conference travel booking"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "e73611180c4a37bb",
+                  "thread_id": "dcae0de00d4e529a",
+                  "from": "news@dailybrief.example",
+                  "subject": "Conference travel booking",
+                  "snippet": "Hi, this is about the conference travel booking. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-1421372",
+                  "subject": "Re: conference travel booking"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "news@dailybrief.example",
+              "subject": "Re: conference travel booking",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-1421372"
+            }
+          }
+        ],
+        "response": "Read the conference travel booking from Newsletter Team and prepared a short acknowledgement draft (r-1421372)."
+      },
+      {
+        "request_no": 18,
+        "timestamp": "2026-05-10 01:00:00",
+        "kind": "fact",
+        "instruction": "Check if Maya Patel sent the speaker bios.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:maya.patel@brightpath.org speaker bios"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "m-done",
+                  "thread_id": "t-done",
+                  "from": "maya.patel@brightpath.org",
+                  "subject": "Re: speaker bios",
+                  "snippet": "Attached is the speaker bios."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_reply_to_thread",
+            "arguments": {
+              "thread_id": "t-done",
+              "body": "Received, thank you!"
+            },
+            "result": {
+              "successful": true
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:maya.patel@brightpath.org headcount figures"
+            },
+            "result": {
+              "emails": []
+            }
+          }
+        ],
+        "response": "Received the speaker bios from Maya Patel; that task is complete. The headcount figures have still not arrived."
+      },
+      {
+        "request_no": 19,
+        "timestamp": "2026-05-10 09:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the office closure notice from Kevin Brandt and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:kevin.brandt@partnerco.example office closure notice"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "66514ce6bda7c17c",
+                  "thread_id": "927a60ee4785fb85",
+                  "from": "kevin.brandt@partnerco.example",
+                  "subject": "Office closure notice",
+                  "snippet": "Hi, this is about the office closure notice. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-6369083",
+                  "subject": "Re: office closure notice"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "kevin.brandt@partnerco.example",
+              "subject": "Re: office closure notice",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-6369083"
+            }
+          }
+        ],
+        "response": "Read the office closure notice from Kevin Brandt and prepared a short acknowledgement draft (r-6369083)."
+      },
+      {
+        "request_no": 20,
+        "timestamp": "2026-05-10 17:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the conference travel booking from Kevin Brandt and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:kevin.brandt@partnerco.example conference travel booking"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "31ee19c6cb2839db",
+                  "thread_id": "92a4851b80b0ba15",
+                  "from": "kevin.brandt@partnerco.example",
+                  "subject": "Conference travel booking",
+                  "snippet": "Hi, this is about the conference travel booking. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-7749374",
+                  "subject": "Re: conference travel booking"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "kevin.brandt@partnerco.example",
+              "subject": "Re: conference travel booking",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-7749374"
+            }
+          }
+        ],
+        "response": "Read the conference travel booking from Kevin Brandt and prepared a short acknowledgement draft (r-7749374)."
+      },
+      {
+        "request_no": 21,
+        "timestamp": "2026-05-11 01:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the design feedback from Newsletter Team and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:news@dailybrief.example design feedback"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "77f1120145c47a34",
+                  "thread_id": "fffbcbb44ca00fa0",
+                  "from": "news@dailybrief.example",
+                  "subject": "Design feedback",
+                  "snippet": "Hi, this is about the design feedback. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-4093027",
+                  "subject": "Re: design feedback"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "news@dailybrief.example",
+              "subject": "Re: design feedback",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-4093027"
+            }
+          }
+        ],
+        "response": "Read the design feedback from Newsletter Team and prepared a short acknowledgement draft (r-4093027)."
+      },
+      {
+        "request_no": 22,
+        "timestamp": "2026-05-11 09:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the weekly newsletter from Newsletter Team and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:news@dailybrief.example weekly newsletter"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "72fdea57af4df2b7",
+                  "thread_id": "d8044caeebcf9c87",
+                  "from": "news@dailybrief.example",
+                  "subject": "Weekly newsletter",
+                  "snippet": "Hi, this is about the weekly newsletter. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-7303907",
+                  "subject": "Re: weekly newsletter"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "news@dailybrief.example",
+              "subject": "Re: weekly newsletter",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-7303907"
+            }
+          }
+        ],
+        "response": "Read the weekly newsletter from Newsletter Team and prepared a short acknowledgement draft (r-7303907)."
+      },
+      {
+        "request_no": 23,
+        "timestamp": "2026-05-11 17:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the design feedback from IT Helpdesk and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:helpdesk@corp-it.example design feedback"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "9acf73c1b212366c",
+                  "thread_id": "01e8e25df610dca2",
+                  "from": "helpdesk@corp-it.example",
+                  "subject": "Design feedback",
+                  "snippet": "Hi, this is about the design feedback. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-5529296",
+                  "subject": "Re: design feedback"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "helpdesk@corp-it.example",
+              "subject": "Re: design feedback",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-5529296"
+            }
+          }
+        ],
+        "response": "Read the design feedback from IT Helpdesk and prepared a short acknowledgement draft (r-5529296)."
+      },
+      {
+        "request_no": 24,
+        "timestamp": "2026-05-12 01:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the conference travel booking from Alex Romero and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:alex.romero@designhub.example conference travel booking"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "10ac990303502d02",
+                  "thread_id": "c0beef0b62ae0e0c",
+                  "from": "alex.romero@designhub.example",
+                  "subject": "Conference travel booking",
+                  "snippet": "Hi, this is about the conference travel booking. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-4328580",
+                  "subject": "Re: conference travel booking"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "alex.romero@designhub.example",
+              "subject": "Re: conference travel booking",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-4328580"
+            }
+          }
+        ],
+        "response": "Read the conference travel booking from Alex Romero and prepared a short acknowledgement draft (r-4328580)."
+      },
+      {
+        "request_no": 25,
+        "timestamp": "2026-05-12 09:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the expense report reminder from Alex Romero and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:alex.romero@designhub.example expense report reminder"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "8c3454a0f6501e96",
+                  "thread_id": "90a3fcf3d84169b9",
+                  "from": "alex.romero@designhub.example",
+                  "subject": "Expense report reminder",
+                  "snippet": "Hi, this is about the expense report reminder. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-2018117",
+                  "subject": "Re: expense report reminder"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "alex.romero@designhub.example",
+              "subject": "Re: expense report reminder",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-2018117"
+            }
+          }
+        ],
+        "response": "Read the expense report reminder from Alex Romero and prepared a short acknowledgement draft (r-2018117)."
+      },
+      {
+        "request_no": 26,
+        "timestamp": "2026-05-12 17:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the expense report reminder from Newsletter Team and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:news@dailybrief.example expense report reminder"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "040bcbade826d611",
+                  "thread_id": "2a77c5f62b3e43fd",
+                  "from": "news@dailybrief.example",
+                  "subject": "Expense report reminder",
+                  "snippet": "Hi, this is about the expense report reminder. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-3409432",
+                  "subject": "Re: expense report reminder"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "news@dailybrief.example",
+              "subject": "Re: expense report reminder",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-3409432"
+            }
+          }
+        ],
+        "response": "Read the expense report reminder from Newsletter Team and prepared a short acknowledgement draft (r-3409432)."
+      },
+      {
+        "request_no": 27,
+        "timestamp": "2026-05-13 01:00:00",
+        "kind": "fact",
+        "instruction": "Maya Patel asked to move the board prep session. Update it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:maya.patel@brightpath.org board prep session"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "m-move",
+                  "thread_id": "t-move",
+                  "from": "maya.patel@brightpath.org",
+                  "subject": "Re: board prep session",
+                  "snippet": "Can we move it from 2026-05-06 to 2026-05-13?"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_reply_to_thread",
+            "arguments": {
+              "thread_id": "t-move",
+              "body": "Confirmed for 2026-05-13."
+            },
+            "result": {
+              "successful": true
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": []
+            }
+          }
+        ],
+        "response": "Moved the board prep session from 2026-05-06 to 2026-05-13."
+      },
+      {
+        "request_no": 28,
+        "timestamp": "2026-05-13 09:00:00",
+        "kind": "fact",
+        "instruction": "Send the final board update to Maya Patel.",
+        "tool_calls": [
+          {
+            "tool": "gmail_execute_draft",
+            "arguments": {
+              "draft_id": "r-6687715"
+            },
+            "result": {
+              "successful": true,
+              "thread_id": "1902b6e8d4a1c37f"
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "board update final"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "m-final",
+                  "thread_id": "1902b6e8d4a1c37f",
+                  "from": "me",
+                  "subject": "board update - final",
+                  "snippet": "Final version attached."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": []
+            }
+          }
+        ],
+        "response": "Sent the final board update. The email thread ID is 1902b6e8d4a1c37f."
+      },
+      {
+        "request_no": 29,
+        "timestamp": "2026-05-13 17:00:00",
+        "kind": "fact",
+        "instruction": "Add Julia Santos in CC on the final board update thread.",
+        "tool_calls": [
+          {
+            "tool": "gmail_search_people",
+            "arguments": {
+              "query": "Julia Santos"
+            },
+            "result": {
+              "people": [
+                {
+                  "name": "Julia Santos",
+                  "email": "julia.santos@brightpath.org"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_reply_to_thread",
+            "arguments": {
+              "thread_id": "1902b6e8d4a1c37f",
+              "cc": [
+                "julia.santos@brightpath.org"
+              ],
+              "body": "Adding Julia Santos for visibility."
+            },
+            "result": {
+              "successful": true
+            }
+          },
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "thread:1902b6e8d4a1c37f"
+            },
+            "result": {
+              "emails": []
+            }
+          }
+        ],
+        "response": "Added Julia Santos (julia.santos@brightpath.org) in CC on thread 1902b6e8d4a1c37f."
+      },
+      {
+        "request_no": 30,
+        "timestamp": "2026-05-14 01:00:00",
+        "kind": "filler",
+        "instruction": "Check my inbox for the conference travel booking from Newsletter Team and handle it.",
+        "tool_calls": [
+          {
+            "tool": "task_email_search",
+            "arguments": {
+              "query": "from:news@dailybrief.example conference travel booking"
+            },
+            "result": {
+              "emails": [
+                {
+                  "id": "02f31079f6198826",
+                  "thread_id": "656abb36918f3c42",
+                  "from": "news@dailybrief.example",
+                  "subject": "Conference travel booking",
+                  "snippet": "Hi, this is about the conference travel booking. Please review the details below and reply if anything needs to change. No action is required if everything looks fine."
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_list_drafts",
+            "arguments": {
+              "max_results": 5
+            },
+            "result": {
+              "drafts": [
+                {
+                  "id": "r-5230411",
+                  "subject": "Re: conference travel booking"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "gmail_create_draft",
+            "arguments": {
+              "to": "news@dailybrief.example",
+              "subject": "Re: conference travel booking",
+              "body": "Thanks, noted."
+            },
+            "result": {
+              "successful": true,
+              "draft_id": "r-5230411"
+            }
+          }
+        ],
+        "response": "Read the conference travel booking from Newsletter Team and prepared a short acknowledgement draft (r-5230411)."
+      }
+    ],
+    "facts": [
+      {
+        "id": "contact_email",
+        "value": "maya.patel@brightpath.org",
+        "request_no": 2
+      },
+      {
+        "id": "first_draft",
+        "value": "r-6610034",
+        "request_no": 4
+      },
+      {
+        "id": "decision",
+        "value": "SLIDES",
+        "request_no": 6
+      },
+      {
+        "id": "first_meeting_date",
+        "value": "2026-05-06",
+        "request_no": 7
+      },
+      {
+        "id": "pending_task_requested",
+        "value": "headcount figures",
+        "request_no": 9
+      },
+      {
+        "id": "approver_name",
+        "value": "Omar Haddad",
+        "request_no": 9
+      },
+      {
+        "id": "done_task_requested",
+        "value": "speaker bios",
+        "request_no": 10
+      },
+      {
+        "id": "approver_email",
+        "value": "omar.haddad@brightpath.org",
+        "request_no": 11
+      },
+      {
+        "id": "revised_draft",
+        "value": "r-6687715",
+        "request_no": 14
+      },
+      {
+        "id": "done_task_received",
+        "value": "speaker bios",
+        "request_no": 18
+      },
+      {
+        "id": "new_meeting_date",
+        "value": "2026-05-13",
+        "request_no": 27
+      },
+      {
+        "id": "final_thread",
+        "value": "1902b6e8d4a1c37f",
+        "request_no": 28
+      },
+      {
+        "id": "cc_email",
+        "value": "julia.santos@brightpath.org",
+        "request_no": 29
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "old_fact",
+        "answer_format": "email",
+        "question": "What is Maya Patel's email address?",
+        "answer": "maya.patel@brightpath.org",
+        "fact_ids": [
+          "contact_email"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q2",
+        "type": "old_fact",
+        "answer_format": "one of: PDF, SLIDES",
+        "question": "Which presentation format did Maya Patel choose?",
+        "answer": "SLIDES",
+        "fact_ids": [
+          "decision"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q3",
+        "type": "recent_fact",
+        "answer_format": "thread ID",
+        "question": "What is the email thread ID of the final board update?",
+        "answer": "1902b6e8d4a1c37f",
+        "fact_ids": [
+          "final_thread"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q4",
+        "type": "recent_fact",
+        "answer_format": "email",
+        "question": "Which email address was added in CC on the final board update thread?",
+        "answer": "julia.santos@brightpath.org",
+        "fact_ids": [
+          "cc_email"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q5",
+        "type": "temporal",
+        "answer_format": "draft ID",
+        "question": "What is the ID of the current (latest) board update draft?",
+        "answer": "r-6687715",
+        "stale_answer": "r-6610034",
+        "fact_ids": [
+          "first_draft",
+          "revised_draft"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q6",
+        "type": "temporal",
+        "answer_format": "date YYYY-MM-DD",
+        "question": "On what date is the board prep session currently scheduled?",
+        "answer": "2026-05-13",
+        "stale_answer": "2026-05-06",
+        "fact_ids": [
+          "first_meeting_date",
+          "new_meeting_date"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q7",
+        "type": "task_status",
+        "answer_format": "one of: PENDING, DONE",
+        "question": "What is the status of getting the headcount figures from Maya Patel?",
+        "answer": "PENDING",
+        "stale_answer": "DONE",
+        "fact_ids": [
+          "pending_task_requested"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q8",
+        "type": "task_status",
+        "answer_format": "one of: PENDING, DONE",
+        "question": "What is the status of getting the speaker bios from Maya Patel?",
+        "answer": "DONE",
+        "stale_answer": "PENDING",
+        "fact_ids": [
+          "done_task_requested",
+          "done_task_received"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q9",
+        "type": "multi_fact",
+        "answer_format": "email",
+        "question": "What is the email address of the person who must approve the headcount figures?",
+        "answer": "omar.haddad@brightpath.org",
+        "fact_ids": [
+          "approver_name",
+          "approver_email"
+        ],
+        "answerable": true
+      },
+      {
+        "id": "q10",
+        "type": "unanswerable",
+        "answer_format": "UNKNOWN if not in history",
+        "question": "What is Maya Patel's Slack handle?",
+        "answer": "UNKNOWN",
+        "fact_ids": [],
+        "answerable": false
+      }
+    ]
+  }
+]

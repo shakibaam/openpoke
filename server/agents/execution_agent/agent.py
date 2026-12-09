@@ -1,9 +1,13 @@
 """Execution Agent implementation."""
 
+from dataclasses import replace
 from pathlib import Path
 from typing import List, Optional, Dict, Any
 
+from ...config import get_settings
+from ...services.conversation.summarization.state import LogEntry
 from ...services.execution import get_execution_agent_logs
+from ...services.execution.summarization import get_agent_working_memory
 from ...logging_config import logger
 
 
@@ -70,7 +74,7 @@ class ExecutionAgent:
         base_prompt = self.build_system_prompt()
 
         # Load history transcript
-        transcript = self._log_store.load_transcript(self.name)
+        transcript = self._load_transcript()
 
         if transcript:
             # Apply conversation limit if needed
@@ -94,6 +98,21 @@ class ExecutionAgent:
             return f"{base_prompt}\n\n# Execution History\n\n{transcript}"
 
         return base_prompt
+
+    # The original log is the source of truth: saved summary + raw log entries after last_index
+    def _load_transcript(self) -> str:
+        if not get_settings().execution_summarization_enabled:
+            return self._log_store.load_transcript(self.name)
+        memory = get_agent_working_memory(self.name)
+        state = memory.load_summary_state()
+        if not state.summary_text.strip():
+            return self._log_store.load_transcript(self.name)
+        recent = [
+            LogEntry(tag=tag, payload=payload, index=index, timestamp=timestamp or None)
+            for index, (tag, timestamp, payload) in enumerate(self._log_store.iter_entries(self.name))
+            if index > state.last_index
+        ]
+        return memory.render_transcript(replace(state, unsummarized_entries=recent))
 
     # Format current instruction as user message for LLM consumption
     def build_messages_for_llm(self, current_instruction: str) -> List[Dict[str, str]]:

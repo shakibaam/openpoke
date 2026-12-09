@@ -30,6 +30,7 @@ _load_env_file()
 
 DEFAULT_APP_NAME = "OpenPoke Server"
 DEFAULT_APP_VERSION = "0.3.0"
+DEFAULT_MODEL = "anthropic/claude-sonnet-5.5"  # anthropic/claude-sonnet-4 is no longer on OpenRouter
 
 
 def _env_int(name: str, fallback: int) -> int:
@@ -50,12 +51,12 @@ class Settings(BaseModel):
     server_host: str = Field(default=os.getenv("OPENPOKE_HOST", "0.0.0.0"))
     server_port: int = Field(default=_env_int("OPENPOKE_PORT", 8001))
 
-    # LLM model selection
-    interaction_agent_model: str = Field(default="anthropic/claude-sonnet-4")
-    execution_agent_model: str = Field(default="anthropic/claude-sonnet-4")
-    execution_agent_search_model: str = Field(default="anthropic/claude-sonnet-4")
-    summarizer_model: str = Field(default="anthropic/claude-sonnet-4")
-    email_classifier_model: str = Field(default="anthropic/claude-sonnet-4")
+    # LLM model selection (overridable via env / .env)
+    interaction_agent_model: str = Field(default=os.getenv("INTERACTION_AGENT_MODEL", DEFAULT_MODEL))
+    execution_agent_model: str = Field(default=os.getenv("EXECUTION_AGENT_MODEL", DEFAULT_MODEL))
+    execution_agent_search_model: str = Field(default=os.getenv("EXECUTION_AGENT_SEARCH_MODEL", DEFAULT_MODEL))
+    summarizer_model: str = Field(default=os.getenv("SUMMARIZER_MODEL", DEFAULT_MODEL))
+    email_classifier_model: str = Field(default=os.getenv("EMAIL_CLASSIFIER_MODEL", DEFAULT_MODEL))
 
     # Credentials / integrations
     openrouter_api_key: Optional[str] = Field(default=os.getenv("OPENROUTER_API_KEY"))
@@ -70,6 +71,8 @@ class Settings(BaseModel):
     # Summarisation controls
     conversation_summary_threshold: int = Field(default=100)
     conversation_summary_tail_size: int = Field(default=10)
+    execution_summary_threshold: int = Field(default=40)
+    execution_summary_tail_size: int = Field(default=8)
 
     @property
     def cors_allow_origins(self) -> List[str]:
@@ -87,6 +90,11 @@ class Settings(BaseModel):
     def summarization_enabled(self) -> bool:
         """Flag indicating conversation summarisation is active."""
         return self.conversation_summary_threshold > 0
+
+    @property
+    def execution_summarization_enabled(self) -> bool:
+        """Flag indicating execution-agent summarisation is active (independent of the above)."""
+        return self.execution_summary_threshold > 0
 
 
 @lru_cache(maxsize=1)

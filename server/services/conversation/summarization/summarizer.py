@@ -70,19 +70,32 @@ async def _call_openrouter(prompt: SummaryPrompt, model: str, api_key: Optional[
     raise OpenRouterError("Conversation summarization failed")
 
 
-async def summarize_conversation() -> bool:
+async def summarize_conversation(
+    conversation_log=None,
+    working_memory_log=None,
+    threshold: Optional[int] = None,
+    tail_size: Optional[int] = None,
+    system_prompt: Optional[str] = None,
+    enabled: Optional[bool] = None,
+) -> bool:
+    """Summarize the interaction agent's log by default; arguments let other logs reuse it."""
     settings = get_settings()
-    if not settings.summarization_enabled:
+    if enabled is None:
+        enabled = settings.summarization_enabled
+    if not enabled:
         return False
 
-    conversation_log = _resolve_conversation_log()
-    working_memory_log = get_working_memory_log()
+    conversation_log = conversation_log or _resolve_conversation_log()
+    working_memory_log = working_memory_log or get_working_memory_log()
 
     entries = _collect_entries(conversation_log)
     state = working_memory_log.load_summary_state()
 
-    threshold = settings.conversation_summary_threshold
-    tail_size = max(settings.conversation_summary_tail_size, 0)
+    if threshold is None:
+        threshold = settings.conversation_summary_threshold
+    if tail_size is None:
+        tail_size = settings.conversation_summary_tail_size
+    tail_size = max(tail_size, 0)
 
     if threshold <= 0:
         return False
@@ -94,7 +107,7 @@ async def summarize_conversation() -> bool:
     batch = unsummarized_entries[:threshold]
     cutoff_index = batch[-1].index
 
-    prompt = build_summarization_prompt(state.summary_text, batch)
+    prompt = build_summarization_prompt(state.summary_text, batch, system_prompt)
 
     logger.info(
         "conversation summarization started",

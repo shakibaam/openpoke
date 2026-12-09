@@ -1,0 +1,181 @@
+{
+  "baseline": [
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18587,
+      "output_tokens": 25,
+      "latency_s": 1.29
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18600,
+      "output_tokens": 13,
+      "latency_s": 0.907
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18594,
+      "output_tokens": 23,
+      "latency_s": 1.003
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18594,
+      "output_tokens": 25,
+      "latency_s": 1.154
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18597,
+      "output_tokens": 171,
+      "latency_s": 3.497
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18602,
+      "output_tokens": 16,
+      "latency_s": 0.722
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18606,
+      "output_tokens": 14,
+      "latency_s": 0.879
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18606,
+      "output_tokens": 13,
+      "latency_s": 0.652
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18593,
+      "output_tokens": 24,
+      "latency_s": 0.818
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 18598,
+      "output_tokens": 17,
+      "latency_s": 0.695
+    }
+  ],
+  "proposed": [
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 2140,
+      "output_tokens": 967,
+      "latency_s": 5.488
+    },
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 2921,
+      "output_tokens": 1990,
+      "latency_s": 10.408
+    },
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 4110,
+      "output_tokens": 3004,
+      "latency_s": 14.032
+    },
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 5333,
+      "output_tokens": 4446,
+      "latency_s": 20.756
+    },
+    {
+      "purpose": "summarization",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 6641,
+      "output_tokens": 5509,
+      "latency_s": 24.131
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9628,
+      "output_tokens": 25,
+      "latency_s": 0.671
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9641,
+      "output_tokens": 13,
+      "latency_s": 0.612
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9635,
+      "output_tokens": 23,
+      "latency_s": 0.72
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9635,
+      "output_tokens": 25,
+      "latency_s": 0.823
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9638,
+      "output_tokens": 145,
+      "latency_s": 1.875
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9643,
+      "output_tokens": 16,
+      "latency_s": 0.63
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9647,
+      "output_tokens": 14,
+      "latency_s": 0.587
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9647,
+      "output_tokens": 13,
+      "latency_s": 0.674
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9634,
+      "output_tokens": 24,
+      "latency_s": 0.665
+    },
+    {
+      "purpose": "question",
+      "model": "anthropic/claude-sonnet-5.5",
+      "input_tokens": 9639,
+      "output_tokens": 17,
+      "latency_s": 0.658
+    }
+  ]
+}

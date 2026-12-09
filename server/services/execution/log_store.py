@@ -8,6 +8,7 @@ from html import escape, unescape
 from pathlib import Path
 from typing import Dict, Iterator, List, Tuple
 
+from ...config import get_settings
 from ...logging_config import logger
 from ...utils.timezones import now_in_user_timezone
 
@@ -78,6 +79,20 @@ class ExecutionAgentLogStore:
                     handle.write(entry)
             except Exception as exc:
                 logger.error(f"Failed to append to log: {exc}")
+
+        self._update_working_memory(agent_name, tag, str(payload), timestamp)
+
+    def _update_working_memory(self, agent_name: str, tag: str, payload: str, timestamp: str) -> None:
+        """Mirror the entry into the agent's working memory, like ConversationLog does."""
+        if not get_settings().execution_summarization_enabled:
+            return
+        from .summarization import get_agent_working_memory, schedule_agent_summarization  # lazy: avoids circular import
+
+        try:
+            get_agent_working_memory(agent_name).append_entry(tag, payload, timestamp)
+            schedule_agent_summarization(agent_name)
+        except Exception as exc:
+            logger.warning(f"Failed to update working memory: {exc}")
 
     def _parse_line(self, line: str) -> Optional[Tuple[str, str, str]]:
         """Parse a single log line."""
@@ -167,10 +182,15 @@ class ExecutionAgentLogStore:
             return []
 
     def clear_all(self) -> None:
-        """Clear all execution agent logs."""
+        """Clear all execution agent logs and their working memories."""
+        from .summarization import forget_agent_working_memories  # lazy: avoids circular import
+
+        forget_agent_working_memories()
         try:
             for log_file in self._base_dir.glob("*.log"):
                 log_file.unlink()
+            for memory_file in self._base_dir.glob("*.memory"):
+                memory_file.unlink()
             logger.info("Cleared all execution agent logs")
         except Exception as exc:
             logger.error(f"Failed to clear execution logs: {exc}")
