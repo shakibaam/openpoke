@@ -8,7 +8,7 @@ The full metrics and details behind [RESULTS.md](RESULTS.md). All numbers come f
 - **Prompt:** saved summary, then the **raw log entries after the last summarized entry**.
 - **Source of truth:** the original log stays complete; the summary only changes what goes into the prompt.
 - **Runs in the background,** per agent, with its own on/off setting. Clearing logs clears the summaries.
-- **Why not truncation** (kept on a separate branch): it is cheaper, but it drops old facts by design. Summarization keeps them in compressed form and reuses code the project already has.
+- **Why not truncation** (preserved as the Git tag `baseline/history-truncation`): it is cheaper, but it drops old facts by design. Summarization keeps them in compressed form and reuses code the project already has.
 - **Tests:** 10 functional tests in `server/tests/test_history_summarization.py`.
 
 ## 2. Dataset (`dataset.py`)
