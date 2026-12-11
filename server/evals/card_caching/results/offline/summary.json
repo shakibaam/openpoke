@@ -1,0 +1,1701 @@
+{
+  "encoder": "hashing-384",
+  "runs": [
+    {
+      "agents": 50,
+      "entries": 40,
+      "disk_mb": 0.95235,
+      "memory": [
+        {
+          "config": "A",
+          "cold_peak_mb": 0.558515,
+          "warm_peak_mb": 0.269166,
+          "retained_mb": 0.241799,
+          "card_cache_entries": 0
+        },
+        {
+          "config": "B",
+          "cold_peak_mb": 0.603039,
+          "warm_peak_mb": 0.224668,
+          "retained_mb": 0.326541,
+          "card_cache_entries": 50
+        }
+      ],
+      "workloads": {
+        "cold": {
+          "A": {
+            "requests": 5,
+            "latency_median_ms": 18.1255829957081,
+            "latency_p95_ms": 20.053841391927563,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 50.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 5,
+            "latency_median_ms": 16.456707991892472,
+            "latency_p95_ms": 40.49703300697729,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 50.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "warm": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 13.372542001889087,
+            "latency_p95_ms": 22.368579344765745,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 1.1019584999303333,
+            "latency_p95_ms": 1.5381605968286747,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_1pct": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 14.081124500080477,
+            "latency_p95_ms": 18.664470947987866,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 1.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 1.4533329958794639,
+            "latency_p95_ms": 1.625374705326976,
+            "rebuilds_per_request": 1.0,
+            "cache_hit_rate": 0.98,
+            "log_reads_per_request": 1.0,
+            "memory_reads_per_request": 1.0,
+            "embeddings_per_request": 1.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_5pct": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 13.292562500282656,
+            "latency_p95_ms": 14.536791998398257,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 2.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 1.831687506637536,
+            "latency_p95_ms": 2.181493749958463,
+            "rebuilds_per_request": 2.0,
+            "cache_hit_rate": 0.96,
+            "log_reads_per_request": 2.0,
+            "memory_reads_per_request": 2.0,
+            "embeddings_per_request": 2.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_10pct": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 13.724229502258822,
+            "latency_p95_ms": 80.53623356172457,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 5.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 2.7137920042150654,
+            "latency_p95_ms": 4.014297542016719,
+            "rebuilds_per_request": 5.0,
+            "cache_hit_rate": 0.9,
+            "log_reads_per_request": 5.0,
+            "memory_reads_per_request": 5.0,
+            "embeddings_per_request": 5.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "archived_followup": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 13.832124997861683,
+            "latency_p95_ms": 16.233569047471974,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 1.1281869956292212,
+            "latency_p95_ms": 1.292418752564117,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "lifecycle_busy": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 14.106999500654638,
+            "latency_p95_ms": 14.69081844916218,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 1.2162710045231506,
+            "latency_p95_ms": 1.4853605949610937,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        }
+      }
+    },
+    {
+      "agents": 50,
+      "entries": 400,
+      "disk_mb": 4.88299,
+      "memory": [
+        {
+          "config": "A",
+          "cold_peak_mb": 0.659684,
+          "warm_peak_mb": 0.369275,
+          "retained_mb": 0.24317,
+          "card_cache_entries": 0
+        },
+        {
+          "config": "B",
+          "cold_peak_mb": 0.700718,
+          "warm_peak_mb": 0.274062,
+          "retained_mb": 0.376863,
+          "card_cache_entries": 50
+        }
+      ],
+      "workloads": {
+        "cold": {
+          "A": {
+            "requests": 5,
+            "latency_median_ms": 49.27249999309424,
+            "latency_p95_ms": 58.54460860427935,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 50.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 5,
+            "latency_median_ms": 53.76058399269823,
+            "latency_p95_ms": 59.31795839278493,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 50.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "warm": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 44.94918749696808,
+            "latency_p95_ms": 50.007083146920195,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 1.308333499764558,
+            "latency_p95_ms": 1.451933146745432,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_1pct": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 44.26520849665394,
+            "latency_p95_ms": 50.67730189912254,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 1.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 2.345583496207837,
+            "latency_p95_ms": 2.798277450347086,
+            "rebuilds_per_request": 1.0,
+            "cache_hit_rate": 0.98,
+            "log_reads_per_request": 1.0,
+            "memory_reads_per_request": 1.0,
+            "embeddings_per_request": 1.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_5pct": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 43.03514550701948,
+            "latency_p95_ms": 44.47451235537301,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 2.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 3.6193955020280555,
+            "latency_p95_ms": 7.68049375037662,
+            "rebuilds_per_request": 2.0,
+            "cache_hit_rate": 0.96,
+            "log_reads_per_request": 2.0,
+            "memory_reads_per_request": 2.0,
+            "embeddings_per_request": 2.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_10pct": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 44.905958500748966,
+            "latency_p95_ms": 82.94941890198966,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 5.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 6.413520502974279,
+            "latency_p95_ms": 7.148085900553269,
+            "rebuilds_per_request": 5.0,
+            "cache_hit_rate": 0.9,
+            "log_reads_per_request": 5.0,
+            "memory_reads_per_request": 5.0,
+            "embeddings_per_request": 5.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "archived_followup": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 43.72531200351659,
+            "latency_p95_ms": 49.277149699628346,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 1.3317080010892823,
+            "latency_p95_ms": 1.5122624994546638,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "lifecycle_busy": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 43.57125000387896,
+            "latency_p95_ms": 52.6042979392514,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 1.3647705054609105,
+            "latency_p95_ms": 1.457262640906265,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        }
+      }
+    },
+    {
+      "agents": 200,
+      "entries": 40,
+      "disk_mb": 3.819715,
+      "memory": [
+        {
+          "config": "A",
+          "cold_peak_mb": 1.989966,
+          "warm_peak_mb": 1.073127,
+          "retained_mb": 0.929279,
+          "card_cache_entries": 0
+        },
+        {
+          "config": "B",
+          "cold_peak_mb": 2.172598,
+          "warm_peak_mb": 0.900471,
+          "retained_mb": 1.280235,
+          "card_cache_entries": 200
+        }
+      ],
+      "workloads": {
+        "cold": {
+          "A": {
+            "requests": 5,
+            "latency_median_ms": 64.71154199971352,
+            "latency_p95_ms": 84.23889100085944,
+            "rebuilds_per_request": 200.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 200.0,
+            "memory_reads_per_request": 200.0,
+            "embeddings_per_request": 200.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 5,
+            "latency_median_ms": 63.145833992166445,
+            "latency_p95_ms": 70.68797479732893,
+            "rebuilds_per_request": 200.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 200.0,
+            "memory_reads_per_request": 200.0,
+            "embeddings_per_request": 200.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "warm": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 52.27281249972293,
+            "latency_p95_ms": 138.88321479607825,
+            "rebuilds_per_request": 200.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 200.0,
+            "memory_reads_per_request": 200.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 4.992812500859145,
+            "latency_p95_ms": 5.269991997920442,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_1pct": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 56.72797899751458,
+            "latency_p95_ms": 80.48315420237483,
+            "rebuilds_per_request": 200.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 200.0,
+            "memory_reads_per_request": 200.0,
+            "embeddings_per_request": 2.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 5.639541494019795,
+            "latency_p95_ms": 6.539566700666908,
+            "rebuilds_per_request": 2.0,
+            "cache_hit_rate": 0.99,
+            "log_reads_per_request": 2.0,
+            "memory_reads_per_request": 2.0,
+            "embeddings_per_request": 2.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_5pct": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 57.03129199537216,
+            "latency_p95_ms": 67.0524020504672,
+            "rebuilds_per_request": 200.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 200.0,
+            "memory_reads_per_request": 200.0,
+            "embeddings_per_request": 10.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 7.961458497447893,
+            "latency_p95_ms": 8.85713970346842,
+            "rebuilds_per_request": 10.0,
+            "cache_hit_rate": 0.95,
+            "log_reads_per_request": 10.0,
+            "memory_reads_per_request": 10.0,
+            "embeddings_per_request": 10.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_10pct": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 54.587790997175034,
+            "latency_p95_ms": 59.20743529641186,
+            "rebuilds_per_request": 200.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 200.0,
+            "memory_reads_per_request": 200.0,
+            "embeddings_per_request": 20.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 11.172083002747968,
+            "latency_p95_ms": 12.533291308500337,
+            "rebuilds_per_request": 20.0,
+            "cache_hit_rate": 0.9,
+            "log_reads_per_request": 20.0,
+            "memory_reads_per_request": 20.0,
+            "embeddings_per_request": 20.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "archived_followup": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 58.1736255044234,
+            "latency_p95_ms": 103.38961219531477,
+            "rebuilds_per_request": 200.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 200.0,
+            "memory_reads_per_request": 200.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 5.515082993952092,
+            "latency_p95_ms": 8.255760594329328,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "lifecycle_busy": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 54.20924999634735,
+            "latency_p95_ms": 63.828643898887094,
+            "rebuilds_per_request": 200.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 200.0,
+            "memory_reads_per_request": 200.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 5.921750496781897,
+            "latency_p95_ms": 6.990295497962506,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        }
+      }
+    },
+    {
+      "agents": 200,
+      "entries": 400,
+      "disk_mb": 19.585235,
+      "memory": [
+        {
+          "config": "A",
+          "cold_peak_mb": 2.39879,
+          "warm_peak_mb": 1.480204,
+          "retained_mb": 0.93593,
+          "card_cache_entries": 0
+        },
+        {
+          "config": "B",
+          "cold_peak_mb": 2.566556,
+          "warm_peak_mb": 1.097564,
+          "retained_mb": 1.476455,
+          "card_cache_entries": 200
+        }
+      ],
+      "workloads": {
+        "cold": {
+          "A": {
+            "requests": 5,
+            "latency_median_ms": 215.71629200479947,
+            "latency_p95_ms": 269.99954179045744,
+            "rebuilds_per_request": 200.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 200.0,
+            "memory_reads_per_request": 200.0,
+            "embeddings_per_request": 200.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 5,
+            "latency_median_ms": 203.4738340007607,
+            "latency_p95_ms": 273.1435996014625,
+            "rebuilds_per_request": 200.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 200.0,
+            "memory_reads_per_request": 200.0,
+            "embeddings_per_request": 200.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "warm": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 187.61735450243577,
+            "latency_p95_ms": 204.2061812549946,
+            "rebuilds_per_request": 200.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 200.0,
+            "memory_reads_per_request": 200.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 6.068062495614868,
+            "latency_p95_ms": 6.343397403543349,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_1pct": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 187.63829200906912,
+            "latency_p95_ms": 243.54146670593764,
+            "rebuilds_per_request": 200.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 200.0,
+            "memory_reads_per_request": 200.0,
+            "embeddings_per_request": 2.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 8.002666509128176,
+            "latency_p95_ms": 8.183260594523745,
+            "rebuilds_per_request": 2.0,
+            "cache_hit_rate": 0.99,
+            "log_reads_per_request": 2.0,
+            "memory_reads_per_request": 2.0,
+            "embeddings_per_request": 2.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_5pct": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 186.74681250558933,
+            "latency_p95_ms": 270.7787124993045,
+            "rebuilds_per_request": 200.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 200.0,
+            "memory_reads_per_request": 200.0,
+            "embeddings_per_request": 10.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 15.43041699915193,
+            "latency_p95_ms": 15.635360203305027,
+            "rebuilds_per_request": 10.0,
+            "cache_hit_rate": 0.95,
+            "log_reads_per_request": 10.0,
+            "memory_reads_per_request": 10.0,
+            "embeddings_per_request": 10.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_10pct": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 192.4694580011419,
+            "latency_p95_ms": 259.9846767501731,
+            "rebuilds_per_request": 200.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 200.0,
+            "memory_reads_per_request": 200.0,
+            "embeddings_per_request": 20.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 25.011521007400006,
+            "latency_p95_ms": 25.150768449384486,
+            "rebuilds_per_request": 20.0,
+            "cache_hit_rate": 0.9,
+            "log_reads_per_request": 20.0,
+            "memory_reads_per_request": 20.0,
+            "embeddings_per_request": 20.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "archived_followup": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 182.82822899345774,
+            "latency_p95_ms": 204.4793187538744,
+            "rebuilds_per_request": 200.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 200.0,
+            "memory_reads_per_request": 200.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 6.015792001562659,
+            "latency_p95_ms": 6.203137206466636,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "lifecycle_busy": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 178.52433300140547,
+            "latency_p95_ms": 279.1653649481303,
+            "rebuilds_per_request": 200.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 200.0,
+            "memory_reads_per_request": 200.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 6.13639599760063,
+            "latency_p95_ms": 6.281566155666951,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        }
+      }
+    },
+    {
+      "agents": 1000,
+      "entries": 40,
+      "disk_mb": 19.133935,
+      "memory": [
+        {
+          "config": "A",
+          "cold_peak_mb": 12.437225,
+          "warm_peak_mb": 5.376371,
+          "retained_mb": 7.116045,
+          "card_cache_entries": 0
+        },
+        {
+          "config": "B",
+          "cold_peak_mb": 10.684107,
+          "warm_peak_mb": 4.523304,
+          "retained_mb": 6.211906,
+          "card_cache_entries": 1000
+        }
+      ],
+      "workloads": {
+        "cold": {
+          "A": {
+            "requests": 5,
+            "latency_median_ms": 419.78433399344794,
+            "latency_p95_ms": 738.8229831994977,
+            "rebuilds_per_request": 1000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 1000.0,
+            "memory_reads_per_request": 1000.0,
+            "embeddings_per_request": 1000.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 5,
+            "latency_median_ms": 449.62841700180434,
+            "latency_p95_ms": 472.6385665970156,
+            "rebuilds_per_request": 1000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 1000.0,
+            "memory_reads_per_request": 1000.0,
+            "embeddings_per_request": 1000.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "warm": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 344.02468749613035,
+            "latency_p95_ms": 483.64476699643984,
+            "rebuilds_per_request": 1000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 1000.0,
+            "memory_reads_per_request": 1000.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 49.70968750421889,
+            "latency_p95_ms": 57.551478945970295,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_1pct": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 328.62712450150866,
+            "latency_p95_ms": 401.78116715396754,
+            "rebuilds_per_request": 1000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 1000.0,
+            "memory_reads_per_request": 1000.0,
+            "embeddings_per_request": 10.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 53.36481249833014,
+            "latency_p95_ms": 57.46940174649353,
+            "rebuilds_per_request": 10.0,
+            "cache_hit_rate": 0.99,
+            "log_reads_per_request": 10.0,
+            "memory_reads_per_request": 10.0,
+            "embeddings_per_request": 10.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_5pct": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 299.1014370054472,
+            "latency_p95_ms": 473.1683087025883,
+            "rebuilds_per_request": 1000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 1000.0,
+            "memory_reads_per_request": 1000.0,
+            "embeddings_per_request": 50.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 64.93714600219391,
+            "latency_p95_ms": 65.97153765469557,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.95,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 50.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_10pct": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 308.176562502922,
+            "latency_p95_ms": 365.95344115339674,
+            "rebuilds_per_request": 1000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 1000.0,
+            "memory_reads_per_request": 1000.0,
+            "embeddings_per_request": 100.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 81.1396249991958,
+            "latency_p95_ms": 88.33954840374643,
+            "rebuilds_per_request": 100.0,
+            "cache_hit_rate": 0.9,
+            "log_reads_per_request": 100.0,
+            "memory_reads_per_request": 100.0,
+            "embeddings_per_request": 100.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "archived_followup": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 304.0552289967309,
+            "latency_p95_ms": 329.8746231033874,
+            "rebuilds_per_request": 1000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 1000.0,
+            "memory_reads_per_request": 1000.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 49.53635449783178,
+            "latency_p95_ms": 58.11794809269486,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "lifecycle_busy": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 302.1042915061116,
+            "latency_p95_ms": 342.51256685383845,
+            "rebuilds_per_request": 1000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 1000.0,
+            "memory_reads_per_request": 1000.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 50.7413545055897,
+            "latency_p95_ms": 54.78370624623494,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        }
+      }
+    },
+    {
+      "agents": 1000,
+      "entries": 400,
+      "disk_mb": 98.109735,
+      "memory": [
+        {
+          "config": "A",
+          "cold_peak_mb": 11.869899,
+          "warm_peak_mb": 7.417009,
+          "retained_mb": 4.512218,
+          "card_cache_entries": 0
+        },
+        {
+          "config": "B",
+          "cold_peak_mb": 12.709522,
+          "warm_peak_mb": 5.519624,
+          "retained_mb": 7.243373,
+          "card_cache_entries": 1000
+        }
+      ],
+      "workloads": {
+        "cold": {
+          "A": {
+            "requests": 5,
+            "latency_median_ms": 973.9798329974292,
+            "latency_p95_ms": 995.0736498023616,
+            "rebuilds_per_request": 1000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 1000.0,
+            "memory_reads_per_request": 1000.0,
+            "embeddings_per_request": 1000.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 5,
+            "latency_median_ms": 984.1315410012612,
+            "latency_p95_ms": 1037.4175753910094,
+            "rebuilds_per_request": 1000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 1000.0,
+            "memory_reads_per_request": 1000.0,
+            "embeddings_per_request": 1000.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "warm": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 901.0016875035944,
+            "latency_p95_ms": 936.4101293554995,
+            "rebuilds_per_request": 1000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 1000.0,
+            "memory_reads_per_request": 1000.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 54.443208493466955,
+            "latency_p95_ms": 62.09496684678014,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_1pct": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 887.6441249958589,
+            "latency_p95_ms": 952.3960853504832,
+            "rebuilds_per_request": 1000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 1000.0,
+            "memory_reads_per_request": 1000.0,
+            "embeddings_per_request": 10.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 64.54147899785312,
+            "latency_p95_ms": 68.83361670916202,
+            "rebuilds_per_request": 10.0,
+            "cache_hit_rate": 0.99,
+            "log_reads_per_request": 10.0,
+            "memory_reads_per_request": 10.0,
+            "embeddings_per_request": 10.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_5pct": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 901.5047704961034,
+            "latency_p95_ms": 920.592718898115,
+            "rebuilds_per_request": 1000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 1000.0,
+            "memory_reads_per_request": 1000.0,
+            "embeddings_per_request": 50.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 102.66637500899378,
+            "latency_p95_ms": 104.19237660535146,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.95,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 50.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_10pct": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 918.0869585034088,
+            "latency_p95_ms": 962.0259124996664,
+            "rebuilds_per_request": 1000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 1000.0,
+            "memory_reads_per_request": 1000.0,
+            "embeddings_per_request": 100.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 150.1036874979036,
+            "latency_p95_ms": 158.99517049838323,
+            "rebuilds_per_request": 100.0,
+            "cache_hit_rate": 0.9,
+            "log_reads_per_request": 100.0,
+            "memory_reads_per_request": 100.0,
+            "embeddings_per_request": 100.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "archived_followup": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 914.2406874889275,
+            "latency_p95_ms": 973.3595482539386,
+            "rebuilds_per_request": 1000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 1000.0,
+            "memory_reads_per_request": 1000.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 54.64595849480247,
+            "latency_p95_ms": 55.191116700007115,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "lifecycle_busy": {
+          "A": {
+            "requests": 10,
+            "latency_median_ms": 914.285667007789,
+            "latency_p95_ms": 948.5541411486338,
+            "rebuilds_per_request": 1000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 1000.0,
+            "memory_reads_per_request": 1000.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 10,
+            "latency_median_ms": 55.44756300514564,
+            "latency_p95_ms": 56.7787623469485,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        }
+      }
+    },
+    {
+      "agents": 5000,
+      "entries": 40,
+      "disk_mb": 96.025035,
+      "memory": [
+        {
+          "config": "A",
+          "cold_peak_mb": 51.571804,
+          "warm_peak_mb": 26.971625,
+          "retained_mb": 24.865566,
+          "card_cache_entries": 0
+        },
+        {
+          "config": "B",
+          "cold_peak_mb": 53.225363,
+          "warm_peak_mb": 22.67062,
+          "retained_mb": 30.811494,
+          "card_cache_entries": 5000
+        }
+      ],
+      "workloads": {
+        "cold": {
+          "A": {
+            "requests": 3,
+            "latency_median_ms": 2382.1328330086544,
+            "latency_p95_ms": 2520.9151208007825,
+            "rebuilds_per_request": 5000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 5000.0,
+            "memory_reads_per_request": 5000.0,
+            "embeddings_per_request": 5000.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 3,
+            "latency_median_ms": 2996.9886250037234,
+            "latency_p95_ms": 3018.158274695452,
+            "rebuilds_per_request": 5000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 5000.0,
+            "memory_reads_per_request": 5000.0,
+            "embeddings_per_request": 5000.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "warm": {
+          "A": {
+            "requests": 5,
+            "latency_median_ms": 2279.404417000478,
+            "latency_p95_ms": 2423.8599827949656,
+            "rebuilds_per_request": 5000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 5000.0,
+            "memory_reads_per_request": 5000.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 5,
+            "latency_median_ms": 911.1934999964433,
+            "latency_p95_ms": 956.0598250012845,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_1pct": {
+          "A": {
+            "requests": 5,
+            "latency_median_ms": 2087.6394999941112,
+            "latency_p95_ms": 2547.47935020132,
+            "rebuilds_per_request": 5000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 5000.0,
+            "memory_reads_per_request": 5000.0,
+            "embeddings_per_request": 50.0,
+            "target_found_rate": 0.6
+          },
+          "B": {
+            "requests": 5,
+            "latency_median_ms": 938.6226659989916,
+            "latency_p95_ms": 1030.8023333956953,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.99,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 50.0,
+            "target_found_rate": 0.6
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_5pct": {
+          "A": {
+            "requests": 5,
+            "latency_median_ms": 2080.180624994682,
+            "latency_p95_ms": 2154.159283210174,
+            "rebuilds_per_request": 5000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 5000.0,
+            "memory_reads_per_request": 5000.0,
+            "embeddings_per_request": 250.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 5,
+            "latency_median_ms": 1043.229541988694,
+            "latency_p95_ms": 1054.5188329968369,
+            "rebuilds_per_request": 250.0,
+            "cache_hit_rate": 0.95,
+            "log_reads_per_request": 250.0,
+            "memory_reads_per_request": 250.0,
+            "embeddings_per_request": 250.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_10pct": {
+          "A": {
+            "requests": 5,
+            "latency_median_ms": 2226.4377499959664,
+            "latency_p95_ms": 3146.617191392579,
+            "rebuilds_per_request": 5000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 5000.0,
+            "memory_reads_per_request": 5000.0,
+            "embeddings_per_request": 500.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 5,
+            "latency_median_ms": 1166.8754999991506,
+            "latency_p95_ms": 1195.2037915994879,
+            "rebuilds_per_request": 500.0,
+            "cache_hit_rate": 0.9,
+            "log_reads_per_request": 500.0,
+            "memory_reads_per_request": 500.0,
+            "embeddings_per_request": 500.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "archived_followup": {
+          "A": {
+            "requests": 5,
+            "latency_median_ms": 2329.187750001438,
+            "latency_p95_ms": 2777.6912836066913,
+            "rebuilds_per_request": 5000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 5000.0,
+            "memory_reads_per_request": 5000.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 0.8
+          },
+          "B": {
+            "requests": 5,
+            "latency_median_ms": 946.7330420011422,
+            "latency_p95_ms": 980.0344422023045,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 0.8
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "lifecycle_busy": {
+          "A": {
+            "requests": 5,
+            "latency_median_ms": 2317.284083997947,
+            "latency_p95_ms": 2467.1444336039713,
+            "rebuilds_per_request": 5000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 5000.0,
+            "memory_reads_per_request": 5000.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 0.8
+          },
+          "B": {
+            "requests": 5,
+            "latency_median_ms": 946.9889580068411,
+            "latency_p95_ms": 955.8675331936684,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 0.8
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        }
+      }
+    },
+    {
+      "agents": 5000,
+      "entries": 400,
+      "disk_mb": 492.383235,
+      "memory": [
+        {
+          "config": "A",
+          "cold_peak_mb": 59.200003,
+          "warm_peak_mb": 37.220583,
+          "retained_mb": 22.244831,
+          "card_cache_entries": 0
+        },
+        {
+          "config": "B",
+          "cold_peak_mb": 63.459131,
+          "warm_peak_mb": 27.676312,
+          "retained_mb": 36.042062,
+          "card_cache_entries": 5000
+        }
+      ],
+      "workloads": {
+        "cold": {
+          "A": {
+            "requests": 3,
+            "latency_median_ms": 6818.895291988156,
+            "latency_p95_ms": 8132.971904501028,
+            "rebuilds_per_request": 5000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 5000.0,
+            "memory_reads_per_request": 5000.0,
+            "embeddings_per_request": 5000.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 3,
+            "latency_median_ms": 7947.829958997318,
+            "latency_p95_ms": 9263.207257799513,
+            "rebuilds_per_request": 5000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 5000.0,
+            "memory_reads_per_request": 5000.0,
+            "embeddings_per_request": 5000.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "warm": {
+          "A": {
+            "requests": 5,
+            "latency_median_ms": 6834.296084009111,
+            "latency_p95_ms": 9558.153783192392,
+            "rebuilds_per_request": 5000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 5000.0,
+            "memory_reads_per_request": 5000.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 0.8
+          },
+          "B": {
+            "requests": 5,
+            "latency_median_ms": 1028.1649579992518,
+            "latency_p95_ms": 1090.290516600362,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 0.8
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_1pct": {
+          "A": {
+            "requests": 5,
+            "latency_median_ms": 6022.838582997792,
+            "latency_p95_ms": 6862.422224797774,
+            "rebuilds_per_request": 5000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 5000.0,
+            "memory_reads_per_request": 5000.0,
+            "embeddings_per_request": 50.0,
+            "target_found_rate": 0.8
+          },
+          "B": {
+            "requests": 5,
+            "latency_median_ms": 1079.450208999333,
+            "latency_p95_ms": 1167.240908005624,
+            "rebuilds_per_request": 50.0,
+            "cache_hit_rate": 0.99,
+            "log_reads_per_request": 50.0,
+            "memory_reads_per_request": 50.0,
+            "embeddings_per_request": 50.0,
+            "target_found_rate": 0.8
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_5pct": {
+          "A": {
+            "requests": 5,
+            "latency_median_ms": 6135.645292000845,
+            "latency_p95_ms": 8932.216758007417,
+            "rebuilds_per_request": 5000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 5000.0,
+            "memory_reads_per_request": 5000.0,
+            "embeddings_per_request": 250.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 5,
+            "latency_median_ms": 1349.0091249987017,
+            "latency_p95_ms": 1373.3849749958608,
+            "rebuilds_per_request": 250.0,
+            "cache_hit_rate": 0.95,
+            "log_reads_per_request": 250.0,
+            "memory_reads_per_request": 250.0,
+            "embeddings_per_request": 250.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "update_10pct": {
+          "A": {
+            "requests": 5,
+            "latency_median_ms": 5703.842500006431,
+            "latency_p95_ms": 5752.3848747921875,
+            "rebuilds_per_request": 5000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 5000.0,
+            "memory_reads_per_request": 5000.0,
+            "embeddings_per_request": 500.0,
+            "target_found_rate": 1.0
+          },
+          "B": {
+            "requests": 5,
+            "latency_median_ms": 1612.4522919999436,
+            "latency_p95_ms": 1655.3385504055768,
+            "rebuilds_per_request": 500.0,
+            "cache_hit_rate": 0.9,
+            "log_reads_per_request": 500.0,
+            "memory_reads_per_request": 500.0,
+            "embeddings_per_request": 500.0,
+            "target_found_rate": 1.0
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "archived_followup": {
+          "A": {
+            "requests": 5,
+            "latency_median_ms": 5718.661874998361,
+            "latency_p95_ms": 9859.983066396671,
+            "rebuilds_per_request": 5000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 5000.0,
+            "memory_reads_per_request": 5000.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 0.8
+          },
+          "B": {
+            "requests": 5,
+            "latency_median_ms": 1059.8193750047358,
+            "latency_p95_ms": 1685.985533404164,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 0.8
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        },
+        "lifecycle_busy": {
+          "A": {
+            "requests": 5,
+            "latency_median_ms": 6744.0314580017,
+            "latency_p95_ms": 7783.613274793606,
+            "rebuilds_per_request": 5000.0,
+            "cache_hit_rate": 0.0,
+            "log_reads_per_request": 5000.0,
+            "memory_reads_per_request": 5000.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 0.8
+          },
+          "B": {
+            "requests": 5,
+            "latency_median_ms": 1222.0391659939196,
+            "latency_p95_ms": 1353.8036667974666,
+            "rebuilds_per_request": 0.0,
+            "cache_hit_rate": 1.0,
+            "log_reads_per_request": 0.0,
+            "memory_reads_per_request": 0.0,
+            "embeddings_per_request": 0.0,
+            "target_found_rate": 0.8
+          },
+          "identical_selection": true,
+          "identical_cards": true,
+          "max_score_diff": 0.0
+        }
+      }
+    }
+  ]
+}
