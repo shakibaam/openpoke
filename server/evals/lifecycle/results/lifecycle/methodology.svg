@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 1400 1400" width="1400" height="1400" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-label="Lifecycle simulation experimental design: from the routing dataset to a 240-operation workload, run under two configurations and evaluated on active population, reactivation and history preservation">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker>
+  </defs>
+  <style>
+    .panel { fill: #fafafa; stroke: #dddddd; stroke-width: 1.5; }
+    .card { fill: #ffffff; stroke: #cccccc; stroke-width: 1.5; }
+    .blue { fill: #ffffff; stroke: #257de0; stroke-width: 2; }
+    .orange { fill: #ffffff; stroke: #f47230; stroke-width: 2; }
+    .hl { fill: #e9f2fd; }
+    .edge { stroke: #555; stroke-width: 1.6; fill: none; }
+    .h { fill: #191919; font-size: 21px; font-weight: 700; }
+    .sub { fill: #666; font-size: 14px; }
+    .t { fill: #191919; font-size: 14px; }
+    .tb { fill: #191919; font-size: 14px; font-weight: 700; }
+    .s { fill: #555; font-size: 13px; }
+    .lbl { fill: #666; font-size: 11.5px; letter-spacing: 0.6px; }
+    .mono { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #191919; white-space: pre; }
+    .mono-dim { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #a8a8a8; white-space: pre; }
+    .num { fill: #fff; font-size: 14px; font-weight: 700; }
+  </style>
+  <rect width="1400" height="1400" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="40" y="46" fill="#191919" font-size="27" font-weight="700">Lifecycle simulation: experimental design</text>
+  <text x="40" y="74" class="sub">How the routing dataset becomes the workload · server/evals/lifecycle/simulate.py · no LLM calls</text>
+
+  <!-- ================= 1. Dataset ================= -->
+  <rect x="40" y="96" width="1320" height="430" rx="12" class="panel"/>
+  <circle cx="72" cy="128" r="14" fill="#191919"/><text x="72" y="133" class="num" text-anchor="middle">1</text>
+  <text x="96" y="135" class="h">Synthetic agent dataset</text>
+  <text x="372" y="135" class="sub">server/evals/routing/scenarios.json · 200 agents</text>
+
+  <!-- JSON entry -->
+  <rect x="64" y="156" width="716" height="346" rx="8" class="card"/>
+  <text x="84" y="180" class="lbl">ONE REAL ENTRY (AGENT #1 OF 200)</text>
+  <rect x="78" y="200" width="690" height="22" rx="3" class="hl"/>
+  <rect x="78" y="224" width="690" height="22" rx="3" class="hl"/>
+  <rect x="78" y="296" width="690" height="22" rx="3" class="hl"/>
+  <text x="84" y="214" class="mono">{ <tspan fill="#257de0" font-weight="700">"name"</tspan>: "Elena Rossi Performance Review",</text>
+  <text x="84" y="238" class="mono">  <tspan fill="#257de0" font-weight="700">"description"</tspan>: "Emails with Elena Rossi about the performance review",</text>
+  <text x="84" y="262" class="mono">  "requests": [</text>
+  <text x="84" y="286" class="mono-dim">    { "timestamp": "2026-03-02 04:06:00",</text>
+  <text x="84" y="310" class="mono">      <tspan fill="#257de0" font-weight="700">"instructions"</tspan>: "Find Elena Rossi's latest email about the performance review",</text>
+  <text x="84" y="334" class="mono-dim">      "tool": "gmail_search", "args": "…", "result": "…", "response": "…" },</text>
+  <text x="84" y="358" class="mono-dim">    { …a second, later request… }</text>
+  <text x="84" y="382" class="mono">  ],</text>
+  <text x="84" y="406" class="mono-dim">  "summary": "", "tier": 200</text>
+  <text x="84" y="430" class="mono">}</text>
+  <rect x="84" y="462" width="26" height="14" rx="3" class="hl" stroke="#257de0" stroke-width="1"/>
+  <text x="118" y="474" class="s">used by the simulation</text>
+  <text x="300" y="474" class="mono-dim">grey</text>
+  <text x="338" y="474" class="s">not used</text>
+
+  <!-- extract arrow -->
+  <path d="M784,300 H842" stroke="#257de0" stroke-width="2" fill="none" marker-end="url(#ab)"/>
+  <text x="813" y="290" class="s" text-anchor="middle" fill="#257de0">extract</text>
+
+  <!-- extracted agent card, stacked to suggest x200 -->
+  <rect x="874" y="188" width="460" height="214" rx="10" class="card"/>
+  <rect x="864" y="178" width="460" height="214" rx="10" class="card"/>
+  <rect x="854" y="168" width="460" height="214" rx="10" class="blue"/>
+  <text x="874" y="196" class="tb">Agent #1</text>
+  <text x="874" y="226" class="lbl">NAME</text>
+  <text x="874" y="246" class="t">Elena Rossi Performance Review</text>
+  <text x="874" y="276" class="lbl">DESCRIPTION</text>
+  <text x="874" y="296" class="t">Emails with Elena Rossi about the performance review</text>
+  <text x="874" y="326" class="lbl">FIRST TASK  (requests[0].instructions)</text>
+  <text x="874" y="346" class="t" font-size="13.5">Find Elena Rossi's latest email about the performance review</text>
+  <text x="874" y="370" class="s">no working memory yet (added at creation, step 3)</text>
+
+  <text x="854" y="436" class="tb">× 200: every agent in the file, in file order</text>
+  <text x="854" y="458" class="s">(the file is sorted by each agent's first-request time)</text>
+  <text x="854" y="482" class="s">description can be empty, e.g. "Priya Shah Board Deck Feedback"</text>
+
+  <!-- ================= 2. Workload ================= -->
+  <rect x="40" y="546" width="1320" height="530" rx="12" class="panel"/>
+  <circle cx="72" cy="578" r="14" fill="#191919"/><text x="72" y="583" class="num" text-anchor="middle">2</text>
+  <text x="96" y="585" class="h">Workload generation</text>
+  <text x="318" y="585" class="sub">built once · fixed seed 7 · identical for both configurations</text>
+
+  <!-- three rules -->
+  <rect x="64" y="604" width="408" height="58" rx="8" class="blue"/>
+  <text x="82" y="628" class="tb">Create</text>
+  <text x="82" y="648" class="s">each agent once, in file order, with its first task</text>
+  <rect x="496" y="604" width="408" height="58" rx="8" class="orange"/>
+  <text x="514" y="628" class="tb">After every 5th creation</text>
+  <text x="514" y="648" class="s">seed 7 picks one agent created before the 5th</text>
+  <rect x="928" y="604" width="408" height="58" rx="8" class="orange"/>
+  <text x="946" y="628" class="tb">Follow-up task</text>
+  <text x="946" y="648" class="s">"Follow up: " + that agent's first task</text>
+
+  <!-- arc from follow-up back to agent #3 -->
+  <path d="M975,736 C975,690 477,690 477,732" stroke="#f47230" stroke-width="2" fill="none" marker-end="url(#ao)"/>
+  <rect x="606" y="690" width="244" height="20" fill="#fafafa"/>
+  <text x="728" y="705" class="s" text-anchor="middle" fill="#c2541c">follow-up goes back to agent #3</text>
+
+  <!-- operation chips -->
+  <g>
+    <rect x="70" y="736" width="150" height="78" rx="8" class="blue"/>
+    <text x="84" y="758" class="tb" fill="#257de0">Create #1</text>
+    <text x="84" y="780" class="s">Elena Rossi</text><text x="84" y="798" class="s">Performance Review</text>
+
+    <rect x="236" y="736" width="150" height="78" rx="8" class="blue"/>
+    <text x="250" y="758" class="tb" fill="#257de0">Create #2</text>
+    <text x="250" y="780" class="s">Zoe Martin</text><text x="250" y="798" class="s">Board Deck Feedback</text>
+
+    <rect x="402" y="736" width="150" height="78" rx="8" class="blue"/>
+    <text x="416" y="758" class="tb" fill="#257de0">Create #3</text>
+    <text x="416" y="780" class="s">Priya Shah</text><text x="416" y="798" class="s">Board Deck Feedback</text>
+
+    <rect x="568" y="736" width="150" height="78" rx="8" class="blue"/>
+    <text x="582" y="758" class="tb" fill="#257de0">Create #4</text>
+    <text x="582" y="780" class="s">Coffee</text><text x="582" y="798" class="s">Subscription</text>
+
+    <rect x="734" y="736" width="150" height="78" rx="8" class="blue"/>
+    <text x="748" y="758" class="tb" fill="#257de0">Create #5</text>
+    <text x="748" y="780" class="s">Julia Novak</text><text x="748" y="798" class="s">Performance Review</text>
+
+    <rect x="900" y="736" width="150" height="78" rx="8" class="orange" fill="#fff6f1"/>
+    <text x="914" y="758" class="tb" fill="#c2541c">Follow-up</text>
+    <text x="914" y="780" class="s">Priya Shah</text><text x="914" y="798" class="s">Board Deck Feedback</text>
+
+    <rect x="1066" y="736" width="150" height="78" rx="8" class="blue"/>
+    <text x="1080" y="758" class="tb" fill="#257de0">Create #6</text>
+    <text x="1080" y="780" class="s">Passport Renewal</text><text x="1080" y="798" class="s">Reminder</text>
+
+    <rect x="1232" y="736" width="104" height="78" rx="8" class="card" stroke-dasharray="5 4"/>
+    <text x="1284" y="770" class="tb" text-anchor="middle">…</text>
+    <text x="1284" y="792" class="s" text-anchor="middle">continue</text>
+
+    <path d="M220,775 H234" class="edge" marker-end="url(#a)"/>
+    <path d="M386,775 H400" class="edge" marker-end="url(#a)"/>
+    <path d="M552,775 H566" class="edge" marker-end="url(#a)"/>
+    <path d="M718,775 H732" class="edge" marker-end="url(#a)"/>
+    <path d="M884,775 H898" class="edge" marker-end="url(#a)"/>
+    <path d="M1050,775 H1064" class="edge" marker-end="url(#a)"/>
+    <path d="M1216,775 H1230" class="edge" marker-end="url(#a)"/>
+  </g>
+
+  <!-- concrete examples -->
+  <path d="M145,814 V846" class="edge" stroke="#257de0" marker-end="url(#ab)"/>
+  <rect x="64" y="850" width="600" height="104" rx="8" class="card"/>
+  <text x="82" y="874" class="tb">Operation 1: create</text>
+  <text x="82" y="898" class="mono">agent: Elena Rossi Performance Review</text>
+  <text x="82" y="918" class="mono">task:  Find Elena Rossi's latest email about the</text>
+  <text x="82" y="936" class="mono">       performance review</text>
+
+  <path d="M975,814 V846" class="edge" stroke="#f47230" marker-end="url(#ao)"/>
+  <rect x="688" y="850" width="648" height="104" rx="8" class="orange"/>
+  <text x="706" y="874" class="tb">Operation 6: follow-up (seed 7 picked #3 of agents #1–#4)</text>
+  <text x="706" y="898" class="mono">agent: Priya Shah Board Deck Feedback</text>
+  <text x="706" y="918" class="mono">task:  <tspan fill="#c2541c" font-weight="700">Follow up:</tspan> Find Priya Shah's latest email about</text>
+  <text x="706" y="936" class="mono">       the board deck feedback</text>
+
+  <!-- totals -->
+  <rect x="300" y="982" width="210" height="56" rx="8" class="blue"/>
+  <text x="405" y="1016" class="tb" text-anchor="middle" font-size="17">200 creations</text>
+  <text x="535" y="1018" class="tb" text-anchor="middle" font-size="22">+</text>
+  <rect x="560" y="982" width="210" height="56" rx="8" class="orange"/>
+  <text x="665" y="1016" class="tb" text-anchor="middle" font-size="17">40 follow-ups</text>
+  <text x="795" y="1018" class="tb" text-anchor="middle" font-size="22">=</text>
+  <rect x="820" y="982" width="250" height="56" rx="8" fill="#191919"/>
+  <text x="945" y="1016" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">240 operations</text>
+  <text x="700" y="1062" class="s" text-anchor="middle">5 creations, then 1 follow-up, repeated 40 times · one operation per simulated minute</text>
+
+  <!-- ================= 3. Configurations (compact) ================= -->
+  <rect x="40" y="1096" width="1320" height="160" rx="12" class="panel"/>
+  <circle cx="72" cy="1128" r="14" fill="#191919"/><text x="72" y="1133" class="num" text-anchor="middle">3</text>
+  <text x="96" y="1135" class="h">Run the same 240 operations twice, independently</text>
+
+  <rect x="64" y="1156" width="300" height="80" rx="8" class="card"/>
+  <text x="82" y="1182" class="tb">Baseline</text>
+  <text x="82" y="1204" class="t">unlimited active agents</text>
+  <text x="82" y="1224" class="mono">MAX_ACTIVE_AGENTS = 0</text>
+  <rect x="384" y="1156" width="300" height="80" rx="8" class="blue"/>
+  <text x="402" y="1182" class="tb">Proposed</text>
+  <text x="402" y="1204" class="t">at most 20 active agents</text>
+  <text x="402" y="1224" class="mono">MAX_ACTIVE_AGENTS = 20</text>
+
+  <text x="716" y="1176" class="t">• both start with an empty roster</text>
+  <text x="716" y="1198" class="t">• real delegation and lifecycle code: create, reuse, LRU archiving, reactivation</text>
+  <text x="716" y="1220" class="t">• mocked execution: only writes a response to the agent's log</text>
+  <text x="716" y="1242" class="t">• each new agent gets a working-memory summary: "Summary: &lt;first task&gt;"</text>
+
+  <!-- ================= 4. Evaluation (compact) ================= -->
+  <rect x="40" y="1276" width="1320" height="100" rx="12" class="panel"/>
+  <circle cx="72" cy="1308" r="14" fill="#191919"/><text x="72" y="1313" class="num" text-anchor="middle">4</text>
+  <text x="96" y="1315" class="h">Evaluation</text>
+
+  <rect x="64" y="1328" width="420" height="36" rx="18" class="card"/>
+  <text x="274" y="1351" class="t" text-anchor="middle"><tspan font-weight="700">Active agent population</tspan> after each operation</text>
+  <rect x="500" y="1328" width="420" height="36" rx="18" class="card"/>
+  <text x="710" y="1351" class="t" text-anchor="middle"><tspan font-weight="700">Successful reactivation</tspan> (not re-created)</text>
+  <rect x="936" y="1328" width="400" height="36" rx="18" class="card"/>
+  <text x="1136" y="1351" class="t" text-anchor="middle"><tspan font-weight="700">History preservation</tspan> (log, memory, description)</text>
+</svg>

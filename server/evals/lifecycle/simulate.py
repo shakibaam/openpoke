@@ -1,25 +1,23 @@
-"""Evaluation 1 (offline, no LLM): agent lifecycle while 200 agents are created one after another.
+"""Evaluation 1 (offline, no LLM): does the active agent population stay bounded as agents are created?
 
-Every operation goes through the real send_message_to_agent, so the real roster, capacity check,
-least-recently-used archiving and reactivation run unchanged. Only the execution itself is replaced:
-the fake writes an agent_response to the log, like a finished execution, and sends nothing anywhere.
+Workload (identical for both configurations, seeded, from an empty folder):
+  - The routing dataset's 200 agents are created one per simulated minute, in their creation order,
+    with their real names, descriptions and first task. Each gets a working-memory summary.
+  - After every 5th creation, one earlier agent (picked at random, seed 7) gets a follow-up task:
+    40 reuses, 240 operations in total. Under a capacity limit most of them hit archived agents.
 
-Stream (same for every capacity, seeded):
-  - 200 agents are created in order (names and descriptions from the routing dataset), one per minute.
-  - After every 5th creation, one earlier agent gets a new task (40 reuses). If it was archived, it is reactivated.
-  - Protected agents: #1 and #4 stay busy for the whole run, #2 has an active trigger, #6 a paused trigger,
-    #8 a completed trigger (which must NOT protect it).
-  - Burst (parallel long-running work) from creation #120 to #135: the 30 most recently used agents are
-    busy, and so is every agent created during the burst. A capacity below 30 runs out of agents it may
-    archive (soft cap); capacity 50 still has idle agents to archive.
-  - Every 3rd agent gets a working-memory summary, to check it survives archiving.
+Every operation goes through the real send_message_to_agent (roster, capacity check, LRU archiving,
+reactivation). Only the execution is faked: it writes a response to the log, like a finished task.
 
-Checks after every operation: active and archived counts; unsafe archiving (a busy agent, an agent with an
-active or paused trigger, or the target itself was archived); capacity violations and their reasons;
-history (log, working memory, description) of every agent unchanged while archived and continued on reuse.
+Configurations: unlimited (MAX_ACTIVE_AGENTS=0, original behaviour) and MAX_ACTIVE_AGENTS=20 (as in the
+end-to-end evaluation). Busy agents, triggers and the soft cap are covered by the functional tests.
+
+Metrics: active agents as agents are created; final active / archived counts; reactivation success
+(tool reported a reactivation, agent active afterwards, not re-created); history preservation (log,
+working memory and description unchanged while archived, new task appended to the same log).
 
 Run:
-  python -m server.evals.lifecycle.simulate              # capacities 0 (unlimited), 10, 20, 50
+  python -m server.evals.lifecycle.simulate
 """
 
 from __future__ import annotations
@@ -39,242 +37,194 @@ from ...agents.execution_agent import batch_manager
 from ...agents.execution_agent.runtime import ExecutionResult
 from ...agents.interaction_agent import tools
 from ...config import get_settings
-from ...services import triggers as triggers_module
 from ...services.conversation.summarization import SummaryState
-from ...services.execution import get_agent_roster, get_execution_agent_logs, lifecycle, log_store
+from ...services.execution import get_agent_roster, get_execution_agent_logs, log_store
 from ...services.execution.summarization import forget_agent_working_memories, get_agent_working_memory
 from ..routing.evaluate import _clock, _use_folder
 
-CAPACITIES = [0, 10, 20, 50]
+CAPACITIES = {"unlimited": 0, "capacity_20": 20}
 N_AGENTS = 200
 REUSE_EVERY = 5
 SEED = 7
-BUSY = [1, 4]
-TRIGGERS = {2: "active", 6: "paused", 8: "completed"}
-BURST_START, BURST_END, BURST_SIZE = 120, 135, 30
-SUMMARY_EVERY = 3
+CHECKPOINTS = [25, 50, 100, 150, 200]  # agents created
 START = datetime(2026, 12, 1, 9, 0)
 DATASET = Path(__file__).resolve().parent.parent / "routing" / "scenarios.json"
 RESULTS_DIR = Path(__file__).with_name("results")
-CHECKPOINTS = [25, 50, 100, 150, 200, 240]
 
 
-def _agents() -> List[dict]:
-    """200 agents (name, description, first task) in creation order, from the routing dataset."""
-    data = json.loads(DATASET.read_text(encoding="utf-8"))
-    return [{"name": a["name"], "description": a["description"], "task": a["requests"][0]["instructions"]}
-            for a in data["agents"]][:N_AGENTS]
-
-
-def _operations(agents: List[dict]) -> List[dict]:
-    """Creations in order, plus a reuse of a random earlier agent after every 5th creation."""
+def build_workload() -> List[dict]:
+    """200 creations in order, plus a follow-up to a random earlier agent after every 5th creation."""
+    agents = json.loads(DATASET.read_text(encoding="utf-8"))["agents"][:N_AGENTS]
     rng, ops = random.Random(SEED), []
     for i, agent in enumerate(agents):
-        ops.append({"kind": "create", "index": i, "name": agent["name"], "task": agent["task"]})
-        if (i + 1) % REUSE_EVERY == 0 and i > 0:
-            j = rng.randrange(0, i)  # an earlier agent, possibly archived by now
-            ops.append({"kind": "reuse", "index": j, "name": agents[j]["name"], "task": f"Follow up: {agents[j]['task']}"})
+        ops.append({"kind": "create", "name": agent["name"], "description": agent["description"],
+                    "task": agent["requests"][0]["instructions"]})
+        if (i + 1) % REUSE_EVERY == 0:
+            earlier = agents[rng.randrange(0, i)]
+            ops.append({"kind": "reuse", "name": earlier["name"], "description": "",
+                        "task": f"Follow up: {earlier['requests'][0]['instructions']}"})
     return ops
 
 
-def _snapshot(name: str) -> dict:
-    """Everything that must survive archiving: log bytes, working-memory bytes, description."""
+def history(name: str) -> dict:
+    """What archiving must not change: log bytes, working-memory bytes, description."""
     log_path = get_execution_agent_logs()._log_path(name)
     memory_path = log_path.with_suffix(".memory")
     return {"log": log_path.read_bytes() if log_path.exists() else b"",
-            "memory": memory_path.read_bytes() if memory_path.exists() else None,
+            "memory": memory_path.read_bytes() if memory_path.exists() else b"",
             "description": get_agent_roster().get_description(name)}
 
 
-async def _fake_execute(agent_name, instructions, request_id=None):
+async def fake_execute(agent_name, instructions, request_id=None):
     get_execution_agent_logs().record_agent_response(agent_name, f"Done: {instructions[:80]}")
     return ExecutionResult(agent_name=agent_name, success=True, response="done")
 
 
-async def _run(capacity: int, agents: List[dict], ops: List[dict], folder: Path) -> dict:
-    settings = get_settings()
-    settings.max_active_agents = capacity
+async def simulate(capacity: int, ops: List[dict], folder: Path) -> dict:
+    get_settings().max_active_agents = capacity
     _use_folder(folder)
-    triggers_module._trigger_service = triggers_module.TriggerService(triggers_module.TriggerStore(folder / "triggers.db"))
     batch_manager._busy_agents = Counter()
     forget_agent_working_memories()
     roster = get_agent_roster()
-    names = [a["name"] for a in agents]
 
-    series, violations, reactivations = [], [], []
-    unsafe, mismatched_payloads = [], 0
-    expected: Dict[str, dict] = {}  # last known history of each agent
-    protected_triggers: set = set()
-    burst: List[str] = []
+    series, reactivations = [], []
+    last_seen: Dict[str, dict] = {}  # each agent's history right after its last operation
     created = 0
-
     with _clock(log_store) as clock:
         for step, op in enumerate(ops):
             clock["now"] = (START + timedelta(minutes=step)).strftime("%Y-%m-%d %H:%M:%S")
             name = op["name"]
-
-            # Burst of busy agents (released later): the most recently created ones.
-            if op["kind"] == "create" and op["index"] == BURST_START:
-                burst = sorted(roster.get_agents(), key=lifecycle.last_used)[-BURST_SIZE:]
-                for b in burst:
-                    batch_manager.mark_agent_busy(b)
-            if op["kind"] == "create" and op["index"] == BURST_END:
-                for b in burst:
-                    batch_manager.mark_agent_idle(b)
-                burst = []
-
-            archived_before = set(n for n in roster.get_agents(include_archived=True) if roster.is_archived(n))
-            protected = set(batch_manager.busy_agent_names()) | protected_triggers
             was_archived = roster.is_archived(name)
-            if was_archived:
-                before = _snapshot(name)
-                unchanged_while_archived = before == expected[name]
+            before = history(name)
 
-            result = tools.send_message_to_agent(name, op["task"], agents[op["index"]]["description"])
+            result = tools.send_message_to_agent(name, op["task"], op["description"])
             await asyncio.sleep(0)  # let the fake execution write its response
             await asyncio.sleep(0)
 
             if op["kind"] == "create":
                 created += 1
-                i = op["index"]
-                if i in BUSY:
-                    batch_manager.mark_agent_busy(name)  # long-running for the whole run
-                if burst and name not in burst:
-                    batch_manager.mark_agent_busy(name)  # created during the burst: busy until it ends
-                    burst.append(name)
-                if i in TRIGGERS:
-                    triggers_module.get_trigger_service().create_trigger(
-                        agent_name=name, payload="reminder", start_time="2030-01-01T09:00:00", status=TRIGGERS[i])
-                    if TRIGGERS[i] in lifecycle.BLOCKING_TRIGGER_STATUSES:
-                        protected_triggers.add(name)
-                if i % SUMMARY_EVERY == 0:
-                    get_agent_working_memory(name).write_summary_state(
-                        SummaryState(summary_text=f"Summary of {name}: {op['task']}", last_index=1))
-
-            archived_after = set(n for n in roster.get_agents(include_archived=True) if roster.is_archived(n))
-            newly_archived = archived_after - archived_before
-            for victim in sorted(newly_archived):
-                if victim in protected or victim == name:
-                    unsafe.append({"step": step, "agent": victim, "target": name})
-            if sorted(newly_archived) != sorted(result.payload.get("archived_agents", [])):
-                mismatched_payloads += 1
-
-            after = _snapshot(name)
+                get_agent_working_memory(name).write_summary_state(
+                    SummaryState(summary_text=f"Summary: {op['task']}", last_index=1))
+            after = history(name)
             if was_archived:
                 reactivations.append({
                     "step": step, "agent": name,
-                    "reactivated_flag": result.payload.get("reactivated") is True,
-                    "active_after": not roster.is_archived(name),
-                    "history_unchanged_while_archived": unchanged_while_archived,
-                    "log_continued": after["log"].startswith(before["log"]) and len(after["log"]) > len(before["log"]),
-                    "memory_kept": after["memory"] == before["memory"],
-                    "description_kept": after["description"] == agents[op["index"]]["description"].strip(),
+                    "reactivated": result.payload.get("reactivated") is True
+                    and not result.payload["new_agent_created"] and not roster.is_archived(name),
+                    "history_preserved": before == last_seen[name]           # untouched while archived
+                    and after["log"].startswith(before["log"])                # new task appended to the same log
+                    and after["memory"] == before["memory"] and after["description"] == before["description"],
                 })
-            expected[name] = after
+            last_seen[name] = after
+            series.append({"step": step, "created": created, "active": len(roster.get_agents()),
+                           "archived": len(roster.get_agents(include_archived=True)) - len(roster.get_agents())})
 
-            active = roster.get_agents()
-            if capacity and len(active) > capacity:
-                blockers = Counter()
-                eligible_left = 0
-                for other in active:
-                    if other == name:
-                        continue
-                    reasons = lifecycle.archive_blockers(other)
-                    eligible_left += not reasons
-                    blockers.update(reasons)
-                violations.append({"step": step, "active": len(active), "over_by": len(active) - capacity,
-                                   "eligible_left": eligible_left, "blockers": dict(blockers)})
-            series.append({"step": step, "created": created, "active": len(active), "archived": len(archived_after)})
-
-    # Final check: every agent's history is exactly what it was after its last operation.
-    preserved = sum(_snapshot(n) == expected[n] for n in names)
-    final_triggered = {n for n in names if lifecycle.blocking_triggers(n)}
-    always_protected = [names[i] for i in BUSY] + sorted(protected_triggers)
+    names = roster.get_agents(include_archived=True)
+    at_created = {}
+    for point in series:  # active count right after the N-th creation (and its follow-up, if any)
+        at_created[point["created"]] = point["active"]
     return {
         "capacity": capacity or "unlimited",
-        "operations": len(ops),
+        "agents_created": created,
+        "reuses": sum(op["kind"] == "reuse" for op in ops),
+        "active_by_agents_created": {str(n): at_created[n] for n in CHECKPOINTS},
+        "max_active": max(p["active"] for p in series),
         "final_active": series[-1]["active"],
         "final_archived": series[-1]["archived"],
-        "max_active": max(p["active"] for p in series),
-        "mean_active": round(sum(p["active"] for p in series) / len(series), 1),
-        "active_at_step": {str(s): series[min(s, len(series)) - 1]["active"] for s in CHECKPOINTS},
         "reactivations": len(reactivations),
-        "reactivations_successful": sum(all(v for k, v in r.items() if k not in {"step", "agent"}) for r in reactivations),
-        "unsafe_archivings": len(unsafe),
-        "unsafe_details": unsafe,
-        "payload_mismatches": mismatched_payloads,
-        "history_preserved": f"{preserved}/{len(names)}",
-        "capacity_violations": len(violations),
-        "violations_with_eligible_agents_left": sum(v["eligible_left"] > 0 for v in violations),
-        "max_over_by": max((v["over_by"] for v in violations), default=0),
-        "violation_reasons": dict(sum((Counter(v["blockers"]) for v in violations), Counter())),
-        "violation_steps": [v["step"] for v in violations],
-        "protected_by_trigger_at_end": sorted(final_triggered),
-        "protected_agents_still_active": all(not roster.is_archived(n) for n in always_protected),
-        "series": series,
+        "reactivations_successful": sum(r["reactivated"] for r in reactivations),
+        "reactivated_history_preserved": sum(r["history_preserved"] for r in reactivations),
+        "history_preserved_all_agents": f"{sum(history(n) == last_seen[n] for n in names)}/{len(names)}",
+        "series": [{"created": p["created"], "active": p["active"], "archived": p["archived"]} for p in series],
         "reactivation_details": reactivations,
     }
 
 
-def _print(results: List[dict]) -> None:
-    print()
-    header = ["capacity", "max active", "final active", "archived", "reactivations ok", "unsafe",
-              "history kept", "violations", "reasons (agent-steps)"]
-    rows = [[str(r["capacity"]), str(r["max_active"]), str(r["final_active"]), str(r["final_archived"]),
-             f"{r['reactivations_successful']}/{r['reactivations']}", str(r["unsafe_archivings"]),
-             r["history_preserved"], f"{r['capacity_violations']} (max +{r['max_over_by']})",
-             ", ".join(f"{k}: {v}" for k, v in r["violation_reasons"].items()) or "-"] for r in results]
-    widths = [max(len(h), *(len(row[i]) for row in rows)) for i, h in enumerate(header)]
-    print(" | ".join(h.ljust(w) for h, w in zip(header, widths)))
-    print("-+-".join("-" * w for w in widths))
-    for row in rows:
-        print(" | ".join(c.ljust(w) for c, w in zip(row, widths)))
-    print("\nActive agents after operation:", ", ".join(map(str, CHECKPOINTS)))
-    for r in results:
-        print(f"  {str(r['capacity']):>9}: " + ", ".join(str(r["active_at_step"][str(s)]) for s in CHECKPOINTS))
+def plot_svg(results: Dict[str, dict], path: Path) -> None:
+    """Line plot: active agents vs agents created. Static SVG (renders on GitHub), light and dark."""
+    width, height, left, right, top, bottom = 640, 360, 56, 190, 44, 48
+    plot_w, plot_h = width - left - right, height - top - bottom
+    x = lambda v: left + v / N_AGENTS * plot_w
+    y = lambda v: top + plot_h - v / N_AGENTS * plot_h
+    lines = {"unlimited": ("series-1", "Unlimited (original)"), "capacity_20": ("series-2", "MAX_ACTIVE_AGENTS = 20")}
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
+             'font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" '
+             'aria-label="Active agents as agents are created: unlimited grows to 200, capacity 20 stays at 20">',
+             "<style>.bg{fill:#fff}.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}.t1{fill:#191919}.t2{fill:#666}"
+             ".series-1{stroke:#257de0}.dot-1{fill:#257de0}.series-2{stroke:#f47230}.dot-2{fill:#f47230}.ring{stroke:#fff}"
+             "@media (prefers-color-scheme: dark){.bg{fill:#191919}.grid{stroke:#303030}.axis{stroke:#474747}"
+             ".t1{fill:#efefef}.t2{fill:#9c9c9c}.series-1{stroke:#338ced}.dot-1{fill:#338ced}"
+             ".series-2{stroke:#e76624}.dot-2{fill:#e76624}.ring{stroke:#191919}}</style>",
+             f'<rect class="bg" width="{width}" height="{height}"/>',
+             f'<text class="t1" x="{left}" y="22" font-size="15" font-weight="600">Active agents as more agents are created</text>']
+    for v in range(0, N_AGENTS + 1, 50):  # gridlines and ticks (same scale on both axes)
+        parts.append(f'<line class="grid" x1="{left}" x2="{left + plot_w}" y1="{y(v)}" y2="{y(v)}" stroke-width="1"/>')
+        parts.append(f'<text class="t2" x="{left - 8}" y="{y(v) + 4}" font-size="12" text-anchor="end">{v}</text>')
+        parts.append(f'<text class="t2" x="{x(v)}" y="{top + plot_h + 18}" font-size="12" text-anchor="middle">{v}</text>')
+    parts.append(f'<line class="axis" x1="{left}" x2="{left + plot_w}" y1="{y(0)}" y2="{y(0)}" stroke-width="1"/>')
+    parts.append(f'<text class="t2" x="{left + plot_w / 2}" y="{height - 10}" font-size="12" text-anchor="middle">Agents created</text>')
+    parts.append(f'<text class="t2" x="14" y="{top + plot_h / 2}" font-size="12" text-anchor="middle" '
+                 f'transform="rotate(-90 14 {top + plot_h / 2})">Active agents</text>')
+    for key, (css, label) in lines.items():
+        points = [(0, 0)] + [(p["created"], p["active"]) for p in results[key]["series"]]
+        path_d = " ".join(f"{'M' if i == 0 else 'L'}{x(c):.1f},{y(a):.1f}" for i, (c, a) in enumerate(points))
+        parts.append(f'<path class="{css}" d="{path_d}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>')
+        end_c, end_a = points[-1]
+        dot = css.replace("series", "dot")
+        parts.append(f'<circle class="{dot} ring" cx="{x(end_c):.1f}" cy="{y(end_a):.1f}" r="4" stroke-width="2"/>')
+        parts.append(f'<text class="t1" x="{x(end_c) + 10:.1f}" y="{y(end_a) - 2:.1f}" font-size="12">{label}</text>')
+        parts.append(f'<text class="t2" x="{x(end_c) + 10:.1f}" y="{y(end_a) + 13:.1f}" font-size="12">{end_a} active</text>')
+    parts.append("</svg>")
+    path.write_text("\n".join(parts) + "\n", encoding="utf-8")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", type=Path, default=RESULTS_DIR / "lifecycle")
     args = parser.parse_args()
-    logging.disable(logging.WARNING)  # soft-cap warnings are expected here; they are counted instead
+    logging.disable(logging.WARNING)
 
     settings = get_settings()
     saved = {"max_active_agents": settings.max_active_agents,
              "execution_summary_threshold": settings.execution_summary_threshold,
              "agent_name_matching": settings.agent_name_matching}
     saved_execute = tools._EXECUTION_BATCH_MANAGER.execute_agent
-    saved_triggers = triggers_module._trigger_service
     settings.execution_summary_threshold = 0  # no background summarization (it would call an LLM)
     settings.agent_name_matching = "exact"
-    tools._EXECUTION_BATCH_MANAGER.execute_agent = _fake_execute
+    tools._EXECUTION_BATCH_MANAGER.execute_agent = fake_execute
 
-    agents = _agents()
-    ops = _operations(agents)
-    results = []
+    ops = build_workload()
+    results = {}
     try:
-        for capacity in CAPACITIES:
+        for key, capacity in CAPACITIES.items():
             with tempfile.TemporaryDirectory() as tmp:
-                results.append(asyncio.run(_run(capacity, agents, ops, Path(tmp))))
+                results[key] = asyncio.run(simulate(capacity, ops, Path(tmp)))
     finally:
         for key, value in saved.items():
             setattr(settings, key, value)
         tools._EXECUTION_BATCH_MANAGER.execute_agent = saved_execute
-        triggers_module._trigger_service = saved_triggers
         batch_manager._busy_agents = Counter()
 
     args.out.mkdir(parents=True, exist_ok=True)
-    summary = [{k: v for k, v in r.items() if k not in {"series", "reactivation_details", "unsafe_details"}}
-               for r in results]
+    summary = {k: {m: v for m, v in r.items() if m not in {"series", "reactivation_details"}} for k, r in results.items()}
     (args.out / "lifecycle_metrics.json").write_text(json.dumps(
-        {"setup": {"agents": N_AGENTS, "operations": len(ops), "reuse_every": REUSE_EVERY, "seed": SEED,
-                   "busy_agents": BUSY, "triggers": TRIGGERS, "burst": [BURST_START, BURST_END, BURST_SIZE]},
+        {"workload": {"agents": N_AGENTS, "reuse_every": REUSE_EVERY, "seed": SEED, "operations": len(ops)},
          "results": summary}, indent=2), encoding="utf-8")
     (args.out / "lifecycle_series.json").write_text(json.dumps(
-        {str(r["capacity"]): {"series": r["series"], "reactivations": r["reactivation_details"],
-                              "unsafe": r["unsafe_details"]} for r in results}, indent=2), encoding="utf-8")
-    _print(results)
+        {k: {"series": r["series"], "reactivations": r["reactivation_details"]} for k, r in results.items()},
+        indent=2), encoding="utf-8")
+    plot_svg(results, args.out / "active_agents.svg")
+
+    print(f"\nWorkload: {N_AGENTS} agents created, {summary['unlimited']['reuses']} follow-ups ({len(ops)} operations)\n")
+    print("agents created     | " + " | ".join(f"{n:>4}" for n in CHECKPOINTS))
+    for key, r in summary.items():
+        print(f"{key:<18} | " + " | ".join(f"{r['active_by_agents_created'][str(n)]:>4}" for n in CHECKPOINTS))
+    print()
+    for key, r in summary.items():
+        print(f"{key}: final active {r['final_active']}, archived {r['final_archived']}, "
+              f"reactivations {r['reactivations_successful']}/{r['reactivations']}, "
+              f"history kept on reactivation {r['reactivated_history_preserved']}/{r['reactivations']}, "
+              f"history kept (all agents) {r['history_preserved_all_agents']}")
     print(f"\nSaved results to {args.out}")
 
 

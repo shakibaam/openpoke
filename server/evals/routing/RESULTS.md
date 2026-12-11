@@ -1,5 +1,7 @@
 # Problems 2 & 3: Agent creation, reuse and roster overload
 
+> **Note:** this directory contains the preliminary experiments (agent cards, BM25 vs dense retrieval, configurations A–D) and the shared evaluation infrastructure (dataset and harness); the final proposed solution and its evaluation are in [lifecycle/RESULTS.md](../lifecycle/RESULTS.md).
+
 ## 1. Problem
 
 Every interaction-agent prompt lists **all execution agents ever created, by name only**:

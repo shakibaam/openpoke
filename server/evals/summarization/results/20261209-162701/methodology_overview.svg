@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 1400 1576" width="1400" height="1576" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-label="Execution history summarization evaluation: three synthetic agents, full history versus incremental summarization, evaluated on history size, fact preservation, question answering and cost">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+</defs>
+<style>
+.panel { fill: #fafafa; stroke: #dddddd; stroke-width: 1.5; }
+.card { fill: #ffffff; stroke: #cccccc; stroke-width: 1.5; }
+.blue { fill: #ffffff; stroke: #257de0; stroke-width: 2.5; }
+.edge { stroke: #555; stroke-width: 2; fill: none; }
+.h { fill: #191919; font-size: 25px; font-weight: 700; }
+.sub { fill: #666; font-size: 18px; }
+.t { fill: #191919; font-size: 18px; }
+.ti { fill: #191919; font-size: 18px; font-style: italic; }
+.tb { fill: #191919; font-size: 18px; font-weight: 700; }
+.big { fill: #191919; font-size: 21px; font-weight: 700; }
+.s { fill: #555; font-size: 16px; }
+.lbl { fill: #666; font-size: 14px; letter-spacing: 0.8px; }
+.num { fill: #fff; font-size: 17px; font-weight: 700; }
+</style>
+<rect width="1400" height="1576" fill="#ffffff"/>
+<text x="40" y="52" class="t" style="font-size:31px;font-weight:700">Execution history summarization: how it was evaluated</text>
+<text x="40" y="84" class="sub">3 synthetic agents × 2 configurations · the same questions and scoring for both</text>
+<rect x="40" y="116" width="1320" height="400" rx="14" class="panel"/>
+<circle cx="76" cy="154" r="17" fill="#191919"/>
+<text x="76" y="160" class="num" text-anchor="middle">1</text>
+<text x="104" y="163" class="h">Synthetic dataset</text>
+<rect x="1220" y="142" width="105" height="26" rx="13" fill="#e8e8e8" stroke="#e8e8e8" stroke-width="1.5"/>
+<text x="1272.5" y="160" text-anchor="middle" style="font-size:13.5px;font-weight:700;letter-spacing:0.5px;fill:#444">SYNTHETIC</text>
+<rect x="64" y="192" width="408" height="92" rx="10" class="card"/>
+<text x="86" y="226" class="big">Email to Sarah Chen</text>
+<text x="86" y="262" class="t">30 requests · 240 log entries</text>
+<rect x="496" y="192" width="408" height="92" rx="10" class="card"/>
+<text x="518" y="226" class="big">Acme supply contract</text>
+<text x="518" y="262" class="t">30 requests · 240 log entries</text>
+<rect x="928" y="192" width="408" height="92" rx="10" class="card"/>
+<text x="950" y="226" class="big">Board update with Maya Patel</text>
+<text x="950" y="262" class="t">30 requests · 240 log entries</text>
+<text x="64" y="316" class="tb">In total: 39 planted facts and 30 evaluation questions (13 facts and 10 questions per agent)</text>
+<rect x="64" y="342" width="1056.0" height="52" rx="8" fill="#cfe3f9" stroke="#257de0" stroke-width="2"/>
+<rect x="1124.0" y="342" width="212.0" height="52" rx="8" fill="#fde0d0" stroke="#f47230" stroke-width="2"/>
+<text x="594.0" y="375" class="tb" text-anchor="middle">Older history: requests 1–25 · 10 facts</text>
+<text x="1230.0" y="374" class="tb" text-anchor="middle" style="font-size:16px">Recent 26–30 · 3 facts</text>
+<rect x="64" y="416" width="1272" height="76" rx="10" class="card"/>
+<text x="86" y="447" class="s">Example · request 6:</text>
+<text x="260" y="447" class="ti">“Check whether Sarah Chen replied about the report format.”</text>
+<text x="86" y="475" class="s">Agent logs:</text>
+<text x="260" y="475" class="t">“Sarah Chen decided on PDF for the report format.”</text>
+<line x1="900" y1="454" x2="980" y2="454" class="edge" marker-end="url(#a)"/>
+<rect x="996" y="432" width="316" height="44" rx="22" class="blue"/>
+<text x="1154" y="461" class="tb" text-anchor="middle">Planted fact: format = PDF</text>
+<rect x="40" y="552" width="1320" height="472" rx="14" class="panel"/>
+<circle cx="76" cy="590" r="17" fill="#191919"/>
+<text x="76" y="596" class="num" text-anchor="middle">2</text>
+<text x="104" y="599" class="h">Two configurations, same history</text>
+<rect x="64" y="628" width="380" height="372" rx="10" class="card"/>
+<text x="88" y="666" class="big">Baseline: full history</text>
+<rect x="88" y="700" width="332" height="36" rx="6" fill="#cfe3f9"/>
+<text x="254" y="724" class="tb" text-anchor="middle">all 240 raw entries</text>
+<text x="88" y="784" class="t">Every call sees the</text>
+<text x="88" y="812" class="t">whole history.</text>
+<text x="88" y="856" class="t">Grows with every request.</text>
+<text x="88" y="884" class="t">No summarization calls.</text>
+<rect x="468" y="628" width="868" height="372" rx="10" class="blue"/>
+<text x="492" y="666" class="big">Proposed: incremental summarization</text>
+<text x="492" y="698" class="s">Runs when ≥ 48 entries are unsummarized: the oldest 40 are summarized, the newest 8 stay raw.</text>
+<text x="492" y="751" class="tb">Round 1</text>
+<rect x="694" y="724" width="170" height="42" rx="8" fill="#cfe3f9" stroke="#cfe3f9" stroke-width="2"/>
+<text x="779.0" y="751" class="tb" text-anchor="middle">Entries 1–40</text>
+<line x1="868" y1="745" x2="904" y2="745" class="edge" marker-end="url(#a)"/>
+<rect x="908" y="724" width="160" height="42" rx="8" fill="#257de0" stroke="#257de0" stroke-width="2"/>
+<text x="988.0" y="751" class="tb" text-anchor="middle" style="fill:#ffffff">LLM summarizer</text>
+<line x1="1072" y1="745" x2="1108" y2="745" class="edge" marker-end="url(#a)"/>
+<rect x="1112" y="724" width="200" height="42" rx="8" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<text x="1212.0" y="751" class="tb" text-anchor="middle">Summary S1</text>
+<text x="492" y="813" class="tb">Round 2</text>
+<rect x="588" y="786" width="76" height="42" rx="8" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<text x="626.0" y="813" class="tb" text-anchor="middle">S1</text>
+<text x="679.0" y="814" class="big" text-anchor="middle">+</text>
+<rect x="694" y="786" width="170" height="42" rx="8" fill="#cfe3f9" stroke="#cfe3f9" stroke-width="2"/>
+<text x="779.0" y="813" class="tb" text-anchor="middle">Entries 41–80</text>
+<line x1="868" y1="807" x2="904" y2="807" class="edge" marker-end="url(#a)"/>
+<rect x="908" y="786" width="160" height="42" rx="8" fill="#257de0" stroke="#257de0" stroke-width="2"/>
+<text x="988.0" y="813" class="tb" text-anchor="middle" style="fill:#ffffff">LLM summarizer</text>
+<line x1="1072" y1="807" x2="1108" y2="807" class="edge" marker-end="url(#a)"/>
+<rect x="1112" y="786" width="200" height="42" rx="8" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<text x="1212.0" y="813" class="tb" text-anchor="middle">New summary S2</text>
+<text x="988.0" y="854" class="s" text-anchor="middle">⋯ rounds 3–5 ⋯</text>
+<text x="492" y="876" class="tb">After</text>
+<text x="492" y="898" class="tb">5 rounds</text>
+<rect x="588" y="860" width="230" height="42" rx="8" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<text x="703.0" y="887" class="tb" text-anchor="middle">Final summary S5</text>
+<text x="703" y="922" class="s" text-anchor="middle">(entries 1–200)</text>
+<text x="841" y="888" class="big" text-anchor="middle">+</text>
+<rect x="864" y="860" width="200" height="42" rx="8" fill="#cfe3f9" stroke="#cfe3f9" stroke-width="2"/>
+<text x="964.0" y="887" class="tb" text-anchor="middle">Raw entries 201–240</text>
+<line x1="1068" y1="881" x2="1094" y2="881" class="edge" marker-end="url(#a)"/>
+<rect x="1098" y="860" width="224" height="42" rx="8" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+<text x="1210.0" y="886" class="tb" text-anchor="middle" style="font-size:16px">Execution agent context</text>
+<text x="492" y="966" class="s">Each round rewrites the previous summary together with the next 40 entries into a new summary;</text>
+<text x="492" y="986" class="s">summaries are not simply appended to each other.</text>
+<rect x="40" y="1060" width="1320" height="488" rx="14" class="panel"/>
+<circle cx="76" cy="1098" r="17" fill="#191919"/>
+<text x="76" y="1104" class="num" text-anchor="middle">3</text>
+<text x="104" y="1107" class="h">Evaluation</text>
+<rect x="64" y="1136" width="294" height="70" rx="10" class="card"/>
+<text x="211" y="1167" class="tb" text-anchor="middle">Execution-agent prompt</text>
+<text x="211" y="1191" class="s" text-anchor="middle">real prompt + history</text>
+<line x1="362" y1="1171" x2="386" y2="1171" class="edge" marker-end="url(#a)"/>
+<rect x="390" y="1136" width="294" height="70" rx="10" class="card"/>
+<text x="537" y="1167" class="tb" text-anchor="middle">+ one question</text>
+<text x="537" y="1191" class="s" text-anchor="middle">tools disabled</text>
+<line x1="688" y1="1171" x2="712" y2="1171" class="edge" marker-end="url(#a)"/>
+<rect x="716" y="1136" width="294" height="70" rx="10" class="blue"/>
+<text x="863" y="1167" class="tb" text-anchor="middle">claude-sonnet-5.5</text>
+<text x="863" y="1191" class="s" text-anchor="middle">same model for both</text>
+<line x1="1014" y1="1171" x2="1038" y2="1171" class="edge" marker-end="url(#a)"/>
+<rect x="1042" y="1136" width="294" height="70" rx="10" class="card"/>
+<text x="1189" y="1167" class="tb" text-anchor="middle">Exact match</text>
+<text x="1189" y="1191" class="s" text-anchor="middle">vs ground truth</text>
+<rect x="64" y="1232" width="540" height="270" rx="10" class="card"/>
+<text x="88" y="1264" class="lbl">EXAMPLE QUESTIONS</text>
+<text x="88" y="1298" class="s">Older fact</text>
+<text x="88" y="1326" class="t">Which report format did Sarah Chen choose?</text>
+<text x="88" y="1356" class="tb" style="fill:#257de0">→ PDF</text>
+<text x="88" y="1390" class="s">Fact that changed</text>
+<text x="88" y="1418" class="t">On what date is the Q3 report review</text>
+<text x="88" y="1444" class="t">currently scheduled?</text>
+<text x="88" y="1474" class="tb" style="fill:#257de0">→ 2026-03-19</text>
+<rect x="628" y="1232" width="346" height="127" rx="10" class="card"/>
+<text x="648" y="1266" class="tb">Fact preservation</text>
+<text x="648" y="1298" class="ti">Is the fact still in the prompt?</text>
+<text x="648" y="1328" class="s">39 facts · string check</text>
+<rect x="880" y="1312" width="78" height="26" rx="13" fill="#fff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="919.0" y="1330" text-anchor="middle" style="font-size:13.5px;font-weight:700;letter-spacing:0.5px;fill:#444">NO LLM</text>
+<rect x="990" y="1232" width="346" height="127" rx="10" class="blue"/>
+<text x="1010" y="1266" class="tb">Question-answering accuracy</text>
+<text x="1010" y="1298" class="ti">Can the agent find and use it?</text>
+<text x="1010" y="1328" class="s">30 questions</text>
+<rect x="1224" y="1312" width="96" height="26" rx="13" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<text x="1272.0" y="1330" text-anchor="middle" style="font-size:13.5px;font-weight:700;letter-spacing:0.5px;fill:#fff">REAL LLM</text>
+<rect x="628" y="1375" width="346" height="127" rx="10" class="card"/>
+<text x="648" y="1409" class="tb">History size</text>
+<text x="648" y="1441" class="t">Characters of history</text>
+<text x="648" y="1471" class="s">in the prompt</text>
+<rect x="880" y="1455" width="78" height="26" rx="13" fill="#fff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="919.0" y="1473" text-anchor="middle" style="font-size:13.5px;font-weight:700;letter-spacing:0.5px;fill:#444">NO LLM</text>
+<rect x="990" y="1375" width="346" height="127" rx="10" class="blue"/>
+<text x="1010" y="1409" class="tb">Input tokens and cost</text>
+<text x="1010" y="1441" class="t">Including the</text>
+<text x="1010" y="1471" class="s">summarization calls</text>
+<rect x="1224" y="1455" width="96" height="26" rx="13" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<text x="1272.0" y="1473" text-anchor="middle" style="font-size:13.5px;font-weight:700;letter-spacing:0.5px;fill:#fff">REAL LLM</text>
+</svg>

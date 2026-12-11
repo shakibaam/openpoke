@@ -1,0 +1,380 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1504" width="1400" height="1504" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-label="End-to-end evaluation experimental design: 15 new requests over a 50-agent roster, run under the baseline (A) and the proposed configuration (E) with a real interaction agent and mocked execution, scored against gold routing decisions">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+</defs>
+<style>
+.panel { fill: #fafafa; stroke: #dddddd; stroke-width: 1.5; }
+.card { fill: #ffffff; stroke: #cccccc; stroke-width: 1.5; }
+.blue { fill: #ffffff; stroke: #257de0; stroke-width: 2; }
+.orange { fill: #ffffff; stroke: #f47230; stroke-width: 2; }
+.mock { fill: #ffffff; stroke: #9a9a9a; stroke-width: 1.6; stroke-dasharray: 6 4; }
+.dark { fill: #191919; }
+.edge { stroke: #555; stroke-width: 1.6; fill: none; }
+.h { fill: #191919; font-size: 21px; font-weight: 700; }
+.sub { fill: #666; font-size: 14px; }
+.t { fill: #191919; font-size: 14px; }
+.ti { fill: #191919; font-size: 14px; font-style: italic; }
+.tb { fill: #191919; font-size: 14px; font-weight: 700; }
+.big { fill: #191919; font-size: 17px; font-weight: 700; }
+.s { fill: #555; font-size: 13px; }
+.sb { fill: #555; font-size: 13px; font-weight: 700; }
+.lbl { fill: #666; font-size: 11.5px; letter-spacing: 0.6px; }
+.num { fill: #fff; font-size: 14px; font-weight: 700; }
+.ok { fill: #1a7f37; font-size: 15px; font-weight: 700; }
+.bad { fill: #c62828; font-size: 15px; font-weight: 700; }
+.w { fill: #ffffff; font-size: 14px; font-weight: 700; }
+</style>
+<rect width="1400" height="1504" fill="#ffffff"/>
+<text x="40" y="46" class="t" style="font-size:27px;font-weight:700">End-to-end evaluation: experimental design</text>
+<text x="40" y="74" class="sub">15 new requests × 2 configurations = 30 runs · real interaction agent (LLM) · mocked task execution · server/evals/lifecycle/evaluate.py</text>
+<rect x="40" y="96" width="1320" height="452" rx="12" class="panel"/>
+<circle cx="72" cy="128" r="14" fill="#191919"/>
+<text x="72" y="133" class="num" text-anchor="middle">1</text>
+<text x="96" y="135" class="h">Dataset and scenario design</text>
+<text x="0" y="135" class="sub"></text>
+<rect x="64" y="156" width="500" height="368" rx="8" class="card"/>
+<text x="84" y="180" class="lbl">PRE-POPULATED ROSTER: 50 AGENTS FROM THE ROUTING DATASET</text>
+<rect x="84" y="198" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="101" y="198" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="118" y="198" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="135" y="198" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="152" y="198" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="169" y="198" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="186" y="198" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="203" y="198" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="220" y="198" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="237" y="198" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="84" y="215" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="101" y="215" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="118" y="215" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="135" y="215" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="152" y="215" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="169" y="215" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="186" y="215" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="203" y="215" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="220" y="215" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="237" y="215" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="84" y="232" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="101" y="232" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="118" y="232" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="135" y="232" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="152" y="232" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="169" y="232" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="186" y="232" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="203" y="232" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="220" y="232" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="237" y="232" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="84" y="249" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="101" y="249" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="118" y="249" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="135" y="249" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="152" y="249" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="169" y="249" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="186" y="249" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="203" y="249" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="220" y="249" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="237" y="249" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="84" y="266" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="101" y="266" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="118" y="266" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="135" y="266" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="152" y="266" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="169" y="266" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="186" y="266" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="203" y="266" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="220" y="266" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="237" y="266" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<text x="270" y="212" class="big">50 agents</text>
+<text x="270" y="234" class="s">each with a description and</text>
+<text x="270" y="252" class="s">an execution history</text>
+<text x="270" y="270" class="s">(requests, tool calls, results,</text>
+<text x="270" y="288" class="s">responses; some with summaries)</text>
+<rect x="84" y="312" width="460" height="196" rx="8" class="blue"/>
+<text x="104" y="336" class="lbl">EXAMPLE AGENT</text>
+<text x="104" y="360" class="big">Berlin Trip Flights</text>
+<text x="104" y="384" class="lbl">DESCRIPTION</text>
+<text x="104" y="403" class="t">Flights for the Berlin conference trip</text>
+<text x="104" y="428" class="lbl">HISTORY (2 REQUESTS)</text>
+<text x="104" y="448" class="t">1. Find the Lufthansa booking for the Berlin conference</text>
+<text x="104" y="468" class="t">2. Ask Lufthansa for a refund of the cancelled seat upgrade</text>
+<text x="104" y="492" class="s">each request: tool call → result → agent response</text>
+<text x="590" y="180" class="lbl">15 NEW REQUESTS · WRITTEN FOR THIS EVALUATION · NOT USED IN THRESHOLD CALIBRATION</text>
+<rect x="590" y="196" width="170" height="70" rx="8" class="card"/>
+<text x="606" y="224" class="tb">Reuse an</text>
+<text x="606" y="244" class="tb">active agent</text>
+<circle cx="736" cy="231" r="13" fill="#191919"/>
+<text x="736" y="236" class="num" text-anchor="middle">4</text>
+<text x="776" y="227" class="ti">"Is invoice INV-2304 from Acme still</text>
+<text x="776" y="245" class="ti">open, and when is it due?"</text>
+<line x1="1092" y1="231" x2="1112" y2="231" class="edge" marker-end="url(#a)"/>
+<rect x="1116" y="196" width="220" height="70" rx="8" class="blue"/>
+<text x="1132" y="218" class="lbl">REUSE</text>
+<text x="1132" y="238" class="tb">Acme Invoices</text>
+<text x="1132" y="256" class="s">active</text>
+<rect x="590" y="278" width="170" height="70" rx="8" class="card"/>
+<text x="606" y="306" class="tb">Reactivate an</text>
+<text x="606" y="326" class="tb">archived agent</text>
+<circle cx="736" cy="313" r="13" fill="#191919"/>
+<text x="736" y="318" class="num" text-anchor="middle">4</text>
+<text x="776" y="300" class="ti">"Did Lufthansa ever refund the seat upgrade</text>
+<text x="776" y="318" class="ti">they cancelled? The case number</text>
+<text x="776" y="336" class="ti">was LH-99812."</text>
+<line x1="1092" y1="313" x2="1112" y2="313" class="edge" marker-end="url(#a)"/>
+<rect x="1116" y="278" width="220" height="70" rx="8" class="orange"/>
+<text x="1132" y="300" class="lbl">REACTIVATE</text>
+<text x="1132" y="320" class="tb">Berlin Trip Flights</text>
+<text x="1132" y="338" class="s">archived in E</text>
+<rect x="590" y="360" width="170" height="70" rx="8" class="card"/>
+<text x="606" y="388" class="tb">Create a</text>
+<text x="606" y="408" class="tb">new agent</text>
+<circle cx="736" cy="395" r="13" fill="#191919"/>
+<text x="736" y="400" class="num" text-anchor="middle">4</text>
+<text x="776" y="400" class="ti">"Cancel my FitLife gym membership"</text>
+<line x1="1092" y1="395" x2="1112" y2="395" class="edge" marker-end="url(#a)"/>
+<rect x="1116" y="360" width="220" height="70" rx="8" class="card"/>
+<text x="1132" y="382" class="lbl">CREATE</text>
+<text x="1132" y="402" class="tb">a new agent</text>
+<text x="1132" y="420" class="s">no existing agent fits</text>
+<rect x="590" y="442" width="170" height="70" rx="8" class="card"/>
+<text x="606" y="470" class="tb">Distinguish</text>
+<text x="606" y="490" class="tb">similar agents</text>
+<circle cx="736" cy="477" r="13" fill="#191919"/>
+<text x="736" y="482" class="num" text-anchor="middle">3</text>
+<text x="776" y="473" class="ti">"Ask Sarah Chen whether the Tahoe offsite</text>
+<text x="776" y="491" class="ti">dates are final"</text>
+<line x1="1092" y1="477" x2="1112" y2="477" class="edge" marker-end="url(#a)"/>
+<rect x="1116" y="442" width="220" height="70" rx="8" class="blue"/>
+<text x="1132" y="464" class="lbl">REUSE</text>
+<text x="1132" y="484" class="tb">Sarah Chen Offsite Planning</text>
+<text x="1132" y="502" class="s">not "Sarah Chen Q3 Report"</text>
+<text x="590" y="538" class="s">Request → expected (ground-truth) routing decision, one real example per category</text>
+<rect x="40" y="572" width="1320" height="352" rx="12" class="panel"/>
+<circle cx="72" cy="604" r="14" fill="#191919"/>
+<text x="72" y="609" class="num" text-anchor="middle">2</text>
+<text x="96" y="611" class="h">Two configurations, side by side</text>
+<text x="440" y="611" class="sub">same 15 requests · same 50 agents</text>
+<rect x="860" y="595" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<text x="879" y="606" class="s">active</text>
+<rect x="943" y="595" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<text x="962" y="606" class="s">archived</text>
+<rect x="1040" y="595" width="13" height="13" rx="3" fill="#257de0"/>
+<text x="1059" y="606" class="s">shown to LLM</text>
+<rect x="1165" y="595" width="13" height="13" rx="3" fill="#f47230"/>
+<text x="1184" y="606" class="s">archived, shown</text>
+<rect x="64" y="632" width="624" height="254" rx="8" class="card"/>
+<rect x="84" y="652" width="30" height="30" rx="6" class="dark"/>
+<text x="99" y="673" class="w" text-anchor="middle">A</text>
+<text x="126" y="674" class="big">Baseline: original system</text>
+<rect x="84" y="698" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="101" y="698" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="118" y="698" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="135" y="698" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="152" y="698" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="169" y="698" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="186" y="698" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="203" y="698" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="220" y="698" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="237" y="698" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="84" y="715" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="101" y="715" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="118" y="715" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="135" y="715" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="152" y="715" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="169" y="715" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="186" y="715" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="203" y="715" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="220" y="715" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="237" y="715" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="84" y="732" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="101" y="732" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="118" y="732" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="135" y="732" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="152" y="732" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="169" y="732" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="186" y="732" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="203" y="732" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="220" y="732" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="237" y="732" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="84" y="749" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="101" y="749" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="118" y="749" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="135" y="749" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="152" y="749" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="169" y="749" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="186" y="749" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="203" y="749" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="220" y="749" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="237" y="749" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="84" y="766" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="101" y="766" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="118" y="766" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="135" y="766" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="152" y="766" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="169" y="766" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="186" y="766" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="203" y="766" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="220" y="766" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="237" y="766" width="13" height="13" rx="3" fill="#257de0"/>
+<text x="84" y="806" class="lbl">ROSTER</text>
+<text x="168" y="806" class="t">50 active</text>
+<text x="84" y="828" class="lbl">SHOWN</text>
+<text x="168" y="828" class="t">all 50, names only</text>
+<text x="84" y="850" class="lbl">PROMPT</text>
+<text x="168" y="850" class="t">original delegation prompt</text>
+<text x="84" y="872" class="lbl">CAPACITY</text>
+<text x="168" y="872" class="t">no limit</text>
+<rect x="712" y="632" width="624" height="254" rx="8" class="blue"/>
+<rect x="732" y="652" width="30" height="30" rx="6" class="dark"/>
+<text x="747" y="673" class="w" text-anchor="middle">E</text>
+<text x="774" y="674" class="big">Proposed: dense retrieval + threshold + lifecycle</text>
+<rect x="732" y="698" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="749" y="698" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="766" y="698" width="13" height="13" rx="3" fill="#257de0"/>
+<rect x="783" y="698" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="800" y="698" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="817" y="698" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="834" y="698" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="851" y="698" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="868" y="698" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="885" y="698" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="732" y="715" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="749" y="715" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="766" y="715" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="783" y="715" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="800" y="715" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="817" y="715" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="834" y="715" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="851" y="715" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="868" y="715" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="885" y="715" width="13" height="13" rx="3" fill="#cfe3f9"/>
+<rect x="732" y="732" width="13" height="13" rx="3" fill="#f47230"/>
+<rect x="749" y="732" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="766" y="732" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="783" y="732" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="800" y="732" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="817" y="732" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="834" y="732" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="851" y="732" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="868" y="732" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="885" y="732" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="732" y="749" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="749" y="749" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="766" y="749" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="783" y="749" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="800" y="749" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="817" y="749" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="834" y="749" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="851" y="749" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="868" y="749" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="885" y="749" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="732" y="766" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="749" y="766" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="766" y="766" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="783" y="766" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="800" y="766" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="817" y="766" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="834" y="766" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="851" y="766" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="868" y="766" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<rect x="885" y="766" width="13" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+<text x="732" y="806" class="lbl">ROSTER</text>
+<text x="816" y="806" class="tb">20 active + 30 archived (LRU)</text>
+<text x="732" y="828" class="lbl">SHOWN</text>
+<text x="816" y="828" class="tb">AgentCards, MiniLM cosine ≥ 0.25, top 5, over all 50 agents</text>
+<text x="732" y="850" class="lbl">PROMPT</text>
+<text x="816" y="850" class="tb">improved, lifecycle-aware delegation prompt</text>
+<text x="732" y="872" class="lbl">CAPACITY</text>
+<text x="816" y="872" class="tb">20 active (least recently used agent archived)</text>
+<text x="64" y="908" class="s">An intermediate configuration (D: dense top-5 cards, no lifecycle) was also evaluated; see DETAILED_RESULTS.md.</text>
+<rect x="40" y="948" width="1320" height="280" rx="12" class="panel"/>
+<circle cx="72" cy="980" r="14" fill="#191919"/>
+<text x="72" y="985" class="num" text-anchor="middle">3</text>
+<text x="96" y="987" class="h">Execution flow for each scenario run</text>
+<text x="470" y="987" class="sub">15 scenarios × 2 configurations = 30 runs</text>
+<text x="64" y="1018" class="s">Each run starts from an independent copy of its configuration's initial roster (nothing carries over) · same LLM in all configurations: anthropic/claude-sonnet-5.5</text>
+<rect x="64" y="1036" width="166" height="92" rx="8" class="blue"/>
+<text x="147.0" y="1066" class="tb" text-anchor="middle">User request</text>
+<text x="147.0" y="1085" class="tb" text-anchor="middle">+ context</text>
+<text x="147.0" y="1110" class="s" text-anchor="middle">the scenario request</text>
+<line x1="231" y1="1082.0" x2="246" y2="1082.0" class="edge" marker-end="url(#a)"/>
+<rect x="248" y="1036" width="166" height="92" rx="8" class="blue"/>
+<text x="331.0" y="1066" class="tb" text-anchor="middle">Agent candidate</text>
+<text x="331.0" y="1085" class="tb" text-anchor="middle">selection</text>
+<text x="331.0" y="1110" class="s" text-anchor="middle">A: all 50 · E: ≥ 0.25, top 5</text>
+<line x1="415" y1="1082.0" x2="430" y2="1082.0" class="edge" marker-end="url(#a)"/>
+<rect x="432" y="1036" width="166" height="92" rx="8" class="blue"/>
+<text x="515.0" y="1066" class="tb" text-anchor="middle">Prompt</text>
+<text x="515.0" y="1085" class="tb" text-anchor="middle">construction</text>
+<text x="515.0" y="1110" class="s" text-anchor="middle">&lt;active_agents&gt; section</text>
+<line x1="599" y1="1082.0" x2="614" y2="1082.0" class="edge" marker-end="url(#a)"/>
+<rect x="616" y="1036" width="166" height="92" rx="8" class="blue"/>
+<text x="699.0" y="1066" class="tb" text-anchor="middle">Interaction</text>
+<text x="699.0" y="1085" class="tb" text-anchor="middle">agent (LLM)</text>
+<text x="699.0" y="1110" class="s" text-anchor="middle">real model call</text>
+<line x1="783" y1="1082.0" x2="798" y2="1082.0" class="edge" marker-end="url(#a)"/>
+<rect x="800" y="1036" width="166" height="92" rx="8" class="blue"/>
+<text x="883.0" y="1066" class="tb" text-anchor="middle">Delegation</text>
+<text x="883.0" y="1085" class="tb" text-anchor="middle">decision</text>
+<text x="883.0" y="1110" class="s" text-anchor="middle">reuse · reactivate · create</text>
+<line x1="967" y1="1082.0" x2="982" y2="1082.0" class="edge" marker-end="url(#a)"/>
+<rect x="984" y="1036" width="166" height="92" rx="8" class="blue"/>
+<text x="1067.0" y="1066" class="tb" text-anchor="middle">Lifecycle</text>
+<text x="1067.0" y="1085" class="tb" text-anchor="middle">logic</text>
+<text x="1067.0" y="1110" class="s" text-anchor="middle">real roster + capacity</text>
+<line x1="1151" y1="1082.0" x2="1166" y2="1082.0" class="edge" marker-end="url(#a)"/>
+<rect x="1168" y="1036" width="166" height="92" rx="8" class="mock"/>
+<text x="1251.0" y="1066" class="tb" text-anchor="middle">Task</text>
+<text x="1251.0" y="1085" class="tb" text-anchor="middle">execution</text>
+<text x="1251.0" y="1110" class="s" text-anchor="middle">MOCKED: no email sent</text>
+<text x="64" y="1154" class="lbl">EXAMPLE: CONFIGURATION E, THE LUFTHANSA REFUND REQUEST</text>
+<text x="68" y="1176" class="s">"Did Lufthansa ever</text>
+<text x="68" y="1194" class="s">refund the seat</text>
+<text x="68" y="1212" class="s">upgrade …?"</text>
+<text x="252" y="1176" class="s">5 candidates, incl.</text>
+<text x="252" y="1194" class="s">archived Berlin Trip</text>
+<text x="252" y="1212" class="s">Flights (ranked 1st)</text>
+<text x="436" y="1176" class="s">5 cards; Berlin Trip</text>
+<text x="436" y="1194" class="s">Flights shown with</text>
+<text x="436" y="1212" class="s">lifecycle="archived"</text>
+<text x="620" y="1176" class="s">claude-sonnet-5.5</text>
+<text x="620" y="1194" class="s">reads the cards</text>
+<text x="804" y="1176" class="s">send to</text>
+<text x="804" y="1194" class="s">Berlin Trip Flights</text>
+<text x="988" y="1176" class="s">reactivated; LRU agent</text>
+<text x="988" y="1194" class="s">Munich Trip Flights</text>
+<text x="988" y="1212" class="s">archived → still 20</text>
+<text x="1172" y="1176" class="s">0 external action</text>
+<text x="1172" y="1194" class="s">attempts in any run</text>
+<rect x="40" y="1252" width="1320" height="232" rx="12" class="panel"/>
+<circle cx="72" cy="1284" r="14" fill="#191919"/>
+<text x="72" y="1289" class="num" text-anchor="middle">4</text>
+<text x="96" y="1291" class="h">Evaluation</text>
+<text x="222" y="1291" class="sub">predicted routing decision vs ground truth, then five main metrics</text>
+<rect x="64" y="1312" width="600" height="150" rx="8" class="card"/>
+<text x="84" y="1336" class="lbl">SCORING: PREDICTED DELEGATION TARGET(S) VS GROUND TRUTH</text>
+<text x="84" y="1362" class="s">Ground truth</text>
+<text x="220" y="1362" class="tb">Berlin Trip Flights</text>
+<text x="84" y="1388" class="s">A predicted</text>
+<text x="220" y="1388" class="t">Lufthansa Miles and More</text>
+<text x="470" y="1388" class="bad">✗ incorrect</text>
+<text x="84" y="1412" class="s">E predicted</text>
+<text x="220" y="1412" class="t">Berlin Trip Flights (reactivated)</text>
+<text x="470" y="1412" class="ok">✓ correct</text>
+<text x="84" y="1444" class="s">The restaurant request also accepts a clarifying question.</text>
+<line x1="672" y1="1387" x2="700" y2="1387" class="edge" marker-end="url(#a)"/>
+<rect x="706" y="1312" width="630" height="26" rx="13" class="card"/>
+<text x="724" y="1330" class="tb">Routing accuracy</text>
+<text x="1320" y="1330" class="s" text-anchor="end">correct out of 15 per configuration</text>
+<rect x="706" y="1343" width="630" height="26" rx="13" class="card"/>
+<text x="724" y="1361" class="tb">Correct reuse of older agents (4 scenarios)</text>
+<text x="1320" y="1361" class="s" text-anchor="end">accuracy on the 4 reactivate requests</text>
+<rect x="706" y="1374" width="630" height="26" rx="13" class="card"/>
+<text x="724" y="1392" class="tb">Agents shown</text>
+<text x="1320" y="1392" class="s" text-anchor="end">agents in &lt;active_agents&gt; per request</text>
+<rect x="706" y="1405" width="630" height="26" rx="13" class="card"/>
+<text x="724" y="1423" class="tb">Size of agent information shown to the Interaction Agent</text>
+<text x="1320" y="1423" class="s" text-anchor="end">in characters</text>
+<rect x="706" y="1436" width="630" height="26" rx="13" class="card"/>
+<text x="724" y="1454" class="tb">Active agent population</text>
+<text x="1320" y="1454" class="s" text-anchor="end">after each run, mean / max</text>
+</svg>
