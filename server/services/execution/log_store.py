@@ -83,8 +83,17 @@ class ExecutionAgentLogStore:
         self._update_working_memory(agent_name, tag, str(payload), timestamp)
 
     def _update_working_memory(self, agent_name: str, tag: str, payload: str, timestamp: str) -> None:
-        """Mirror the entry into the agent's working memory, like ConversationLog does."""
+        """Mirror the entry into the agent's working memory, like ConversationLog does.
+
+        Only for execution agents in the roster, active or archived. Tools also write audit logs here
+        under their own names (task_email_search, gmail-execution-agent); those are not agents, so they
+        keep their .log file but get no working memory and are never summarized."""
         if not get_settings().execution_summarization_enabled:
+            return
+        from .roster import get_agent_roster  # lazy: roster imports this module
+
+        roster = get_agent_roster()
+        if roster.get_status(roster.resolve_name(agent_name)) is None:
             return
         from .summarization import get_agent_working_memory, schedule_agent_summarization  # lazy: avoids circular import
 

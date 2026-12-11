@@ -13,7 +13,7 @@ from server.config import get_settings
 from server.openrouter_client import OpenRouterError
 from server.services.conversation import log as conversation_log_module
 from server.services.conversation.summarization import prompt_builder, summarizer, working_memory_log
-from server.services.execution import get_execution_agent_logs
+from server.services.execution import get_agent_roster, get_execution_agent_logs
 from server.services.execution.summarization import (
     EXECUTION_SUMMARY_PROMPT,
     get_agent_working_memory,
@@ -28,7 +28,9 @@ def write_entries(count, start=0, agent=AGENT):
 
     Every 8 entries form one request: 1 request, 3 x (action + tool response), 1 response.
     The ENTRY number equals the entry's index in the log.
+    The agent is registered first, as send_message_to_agent does: only roster agents are summarized.
     """
+    get_agent_roster().add_agent(agent)
     logs = get_execution_agent_logs()
     for i in range(start, start + count):
         position = i % 8
