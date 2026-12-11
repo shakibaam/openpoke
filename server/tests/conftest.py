@@ -5,7 +5,7 @@ import pytest
 
 from server.config import get_settings
 from server.services import triggers
-from server.services.execution import log_store, roster
+from server.services.execution import agent_cards, log_store, roster
 from server.services.gmail import client as gmail_client
 
 
@@ -30,3 +30,6 @@ def sandbox(tmp_path, monkeypatch):
     settings = get_settings()
     monkeypatch.setattr(settings, "openrouter_api_key", "test-key")
     monkeypatch.setattr(settings, "composio_api_key", "test-key")
+
+    # 4. Cached card history is per process: start every test empty.
+    agent_cards.clear_card_cache()

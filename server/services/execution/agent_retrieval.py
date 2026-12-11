@@ -18,7 +18,7 @@ from rank_bm25 import BM25Okapi
 from ...config import get_settings
 from ...logging_config import logger
 from ..conversation import get_conversation_log
-from .agent_cards import AgentCard, agent_document, build_cards
+from .agent_cards import AgentCard, agent_document, build_cards, clear_card_cache
 from .roster import get_agent_roster
 
 CONTEXT_MESSAGES = 5
@@ -102,7 +102,9 @@ _dense_ranker = DenseRanker()
 
 
 def clear_retrieval_cache() -> None:
+    """Drop cached embeddings and cached card history (used by Clear)."""
     _dense_ranker.clear()
+    clear_card_cache()
 
 
 def _log_selection(mode: str, ranked: List[Tuple[AgentCard, Optional[float]]], total: int) -> None:

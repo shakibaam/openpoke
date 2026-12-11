@@ -2,13 +2,18 @@
 
 Nothing here is stored separately: requests and last-used time come from the execution log,
 the summary from the agent's working memory (Problem 1), the description from the roster.
+
+The history part of a card (requests, last-used time, summary) is cached per agent and rebuilt only
+when the agent's .log or .memory file changes. Description, archived and busy are read fresh each time.
 """
 
 from __future__ import annotations
 
+import os
+import threading
 from dataclasses import dataclass, field
 from html import escape
-from typing import Iterable, List, Set
+from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 from .log_store import get_execution_agent_logs
 from .roster import get_agent_roster
@@ -38,27 +43,85 @@ def _short(text: str, limit: int) -> str:
     return text if len(text) <= limit else text[: limit - 3] + "..."
 
 
-def build_card(name: str, busy_names: Set[str] = frozenset()) -> AgentCard:
+@dataclass(frozen=True)
+class _History:
+    """The part of a card that comes from the agent's files."""
+    first_request: str
+    recent_tasks: Tuple[str, ...]
+    last_used: str
+    summary: str
+
+
+_FileSignature = Optional[Tuple[int, int, int]]  # (mtime_ns, size, inode); None if the file is missing
+_history_cache: Dict[str, Tuple[Tuple[_FileSignature, _FileSignature], _History]] = {}
+_cache_lock = threading.Lock()
+
+
+def _signature(path) -> _FileSignature:
+    try:
+        st = os.stat(path)
+    except FileNotFoundError:
+        return None
+    return st.st_mtime_ns, st.st_size, st.st_ino
+
+
+def _read_history(name: str) -> _History:
+    """Read the agent's whole log and working memory (the expensive part)."""
     requests, last_used = [], ""
     for tag, timestamp, payload in get_execution_agent_logs().iter_entries(name):
         last_used = timestamp or last_used
         if tag == "agent_request":
             requests.append(payload)
+    return _History(
+        first_request=requests[0] if requests else "",
+        recent_tasks=tuple(requests[-RECENT_TASKS:]),
+        last_used=last_used,
+        summary=get_agent_working_memory(name).load_summary_state().summary_text.strip(),
+    )
+
+
+def _history(name: str, cached: bool = True) -> _History:
+    """Cached history, rebuilt when the .log or .memory file signature changes.
+
+    Signatures are taken before reading: a write during the read leaves a stale signature in the
+    cache, so the next call rebuilds the card instead of keeping half-old content."""
+    memory = get_agent_working_memory(name)  # creates an empty .memory file if missing, as before
+    if not cached:
+        return _read_history(name)
+    log_path = get_execution_agent_logs()._log_path(name)
+    signatures = (_signature(log_path), _signature(memory._path))
+    with _cache_lock:
+        hit = _history_cache.get(name)
+    if hit is not None and hit[0] == signatures:
+        return hit[1]
+    history = _read_history(name)
+    with _cache_lock:
+        _history_cache[name] = (signatures, history)
+    return history
+
+
+def clear_card_cache() -> None:
+    with _cache_lock:
+        _history_cache.clear()
+
+
+def build_card(name: str, busy_names: Set[str] = frozenset(), cached: bool = True) -> AgentCard:
+    history = _history(name, cached)
     roster = get_agent_roster()
-    description = roster.get_description(name) or (requests[0] if requests else "")
+    description = roster.get_description(name) or history.first_request
     return AgentCard(
         name=name,
         description=_short(description, TASK_CHARS),
-        recent_tasks=requests[-RECENT_TASKS:],
-        summary=get_agent_working_memory(name).load_summary_state().summary_text.strip(),
-        last_used=last_used,
+        recent_tasks=list(history.recent_tasks),
+        summary=history.summary,
+        last_used=history.last_used,
         busy=name in busy_names,
         archived=roster.is_archived(name),
     )
 
 
-def build_cards(names: Iterable[str], busy_names: Set[str] = frozenset()) -> List[AgentCard]:
-    return [build_card(name, busy_names) for name in names]
+def build_cards(names: Iterable[str], busy_names: Set[str] = frozenset(), cached: bool = True) -> List[AgentCard]:
+    return [build_card(name, busy_names, cached) for name in names]
 
 
 def agent_document(card: AgentCard) -> str:
