@@ -53,7 +53,7 @@ def forget_agent_working_memories() -> None:
 
 async def summarize_agent(agent_name: str) -> bool:
     settings = get_settings()
-    return await summarize_conversation(
+    summarized = await summarize_conversation(
         conversation_log=_AgentLog(agent_name),
         working_memory_log=get_agent_working_memory(agent_name),
         threshold=settings.execution_summary_threshold,
@@ -61,6 +61,13 @@ async def summarize_agent(agent_name: str) -> bool:
         system_prompt=EXECUTION_SUMMARY_PROMPT,
         enabled=settings.execution_summarization_enabled,
     )
+    if summarized:
+        state = get_agent_working_memory(agent_name).load_summary_state()
+        logger.info(
+            f"[{agent_name}] Execution history summarized: entries 0-{state.last_index} are now in the "
+            f"working memory ({len(state.summary_text)} chars)"
+        )
+    return summarized
 
 
 # Same pattern as conversation/summarization/scheduler.py, with one flag per agent.

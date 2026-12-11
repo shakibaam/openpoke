@@ -465,6 +465,17 @@ def _normalize_tool_response(result: Any) -> Dict[str, Any]:
     return payload_dict
 
 
+# Gmail actions that only read. With GMAIL_READ_ONLY=1 every other action is refused here.
+READ_ONLY_GMAIL_ACTIONS = {
+    "GMAIL_FETCH_EMAILS",
+    "GMAIL_GET_PROFILE",
+    "GMAIL_GET_CONTACTS",
+    "GMAIL_GET_PEOPLE",
+    "GMAIL_LIST_DRAFTS",
+    "GMAIL_SEARCH_PEOPLE",
+}
+
+
 # Execute Gmail operations through Composio SDK with error handling
 def execute_gmail_tool(
     tool_name: str,
@@ -472,6 +483,10 @@ def execute_gmail_tool(
     *,
     arguments: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
+    if get_settings().gmail_read_only and tool_name not in READ_ONLY_GMAIL_ACTIONS:
+        logger.warning(f"Blocked Gmail action {tool_name}: GMAIL_READ_ONLY=1")
+        raise RuntimeError(f"{tool_name} is blocked: Gmail is in read-only mode (GMAIL_READ_ONLY=1)")
+
     prepared_arguments: Dict[str, Any] = {}
     if isinstance(arguments, dict):
         for key, value in arguments.items():

@@ -78,8 +78,9 @@ class Settings(BaseModel):
     # Summarisation controls
     conversation_summary_threshold: int = Field(default=100)
     conversation_summary_tail_size: int = Field(default=10)
-    execution_summary_threshold: int = Field(default=40)
-    execution_summary_tail_size: int = Field(default=8)
+    # Execution history: summarize the oldest THRESHOLD entries once THRESHOLD + TAIL_SIZE are unsummarized
+    execution_summary_threshold: int = Field(default=_env_int("EXECUTION_SUMMARY_THRESHOLD", 40))
+    execution_summary_tail_size: int = Field(default=_env_int("EXECUTION_SUMMARY_TAIL_SIZE", 8))
 
     # Agent roster shown to the interaction agent
     # off = original names-only roster | all = every agent with details | bm25 / dense = top-k with details
@@ -94,6 +95,9 @@ class Settings(BaseModel):
     agent_name_matching: str = Field(default=os.getenv("AGENT_NAME_MATCHING", "exact"))
     # Most agents kept active (shown to routing); the least recently used are archived. 0 = unlimited
     max_active_agents: int = Field(default=_env_int("MAX_ACTIVE_AGENTS", 0))
+
+    # 1 = Gmail is read-only: write tools are hidden from execution agents and blocked in the Gmail client
+    gmail_read_only: bool = Field(default=os.getenv("GMAIL_READ_ONLY", "0") == "1")
 
     @property
     def cors_allow_origins(self) -> List[str]:

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any, Callable, Dict, List, Optional
 
+from server.config import get_settings
 from server.services.execution import get_execution_agent_logs
 from server.services.gmail import execute_gmail_tool, get_active_gmail_user_id
 
@@ -313,11 +314,22 @@ _SCHEMAS: List[Dict[str, Any]] = [
 
 _LOG_STORE = get_execution_agent_logs()
 
+# Tools that change the mailbox or send email; removed when GMAIL_READ_ONLY=1
+_WRITE_TOOLS = {
+    "gmail_create_draft",
+    "gmail_execute_draft",
+    "gmail_delete_draft",
+    "gmail_forward_email",
+    "gmail_reply_to_thread",
+}
+
 
 # Return Gmail tool schemas
 def get_schemas() -> List[Dict[str, Any]]:
-    """Return Gmail tool schemas."""
-    
+    """Return Gmail tool schemas (read-only tools only when GMAIL_READ_ONLY=1)."""
+
+    if get_settings().gmail_read_only:
+        return [schema for schema in _SCHEMAS if schema["function"]["name"] not in _WRITE_TOOLS]
     return _SCHEMAS
 
 
@@ -518,9 +530,9 @@ def gmail_search_people(
 
 # Return Gmail tool callables
 def build_registry(agent_name: str) -> Dict[str, Callable[..., Any]]:  # noqa: ARG001
-    """Return Gmail tool callables."""
-    
-    return {
+    """Return Gmail tool callables (read-only tools only when GMAIL_READ_ONLY=1)."""
+
+    registry = {
         "gmail_create_draft": gmail_create_draft,
         "gmail_execute_draft": gmail_execute_draft,
         "gmail_delete_draft": gmail_delete_draft,
@@ -531,6 +543,9 @@ def build_registry(agent_name: str) -> Dict[str, Callable[..., Any]]:  # noqa: A
         "gmail_list_drafts": gmail_list_drafts,
         "gmail_search_people": gmail_search_people,
     }
+    if get_settings().gmail_read_only:
+        return {name: tool for name, tool in registry.items() if name not in _WRITE_TOOLS}
+    return registry
 
 
 __all__ = [

@@ -81,13 +81,18 @@ class DenseRanker:
 
     def rank(self, query: str, cards: List[AgentCard], k: int, threshold: Optional[float] = None) -> List[AgentCard]:
         """Top-k cards by cosine similarity; with a threshold, only cards scoring at least that."""
+        return [card for card, _ in self.rank_with_scores(query, cards, k, threshold)]
+
+    def rank_with_scores(self, query: str, cards: List[AgentCard], k: int,
+                         threshold: Optional[float] = None) -> List[Tuple[AgentCard, float]]:
+        """Same as rank, with each card's cosine similarity."""
         if not cards:
             return []
         scores = self.scores(query, cards)
         order = sorted(range(len(cards)), key=lambda i: -scores[i])  # stable: ties keep roster order
         if threshold is not None:
             order = [i for i in order if scores[i] >= threshold]
-        return [cards[i] for i in order[:k]]
+        return [(cards[i], float(scores[i])) for i in order[:k]]
 
     def clear(self) -> None:
         self._cache.clear()
@@ -100,6 +105,17 @@ def clear_retrieval_cache() -> None:
     _dense_ranker.clear()
 
 
+def _log_selection(mode: str, ranked: List[Tuple[AgentCard, Optional[float]]], total: int) -> None:
+    """One log line: the agents shown to the interaction agent, with lifecycle status and score.
+    Only agent names are logged, never the message, requests or summaries."""
+    shown = "; ".join(
+        f"{card.name} [{'archived' if card.archived else 'active'}"
+        f"{'' if score is None else f', score {score:.2f}'}]"
+        for card, score in ranked
+    )
+    logger.info(f"Agents shown to interaction agent ({mode}): {len(ranked)} of {total}: {shown or 'none'}")
+
+
 def select_agents(latest_text: str, busy_names: Set[str] = frozenset()) -> Tuple[List[AgentCard], int]:
     """Return (cards to show, total number of agents) according to settings.agent_retrieval."""
     settings = get_settings()
@@ -109,15 +125,20 @@ def select_agents(latest_text: str, busy_names: Set[str] = frozenset()) -> Tuple
 
     cards = build_cards(get_agent_roster().get_agents(), busy_names)
     if settings.agent_retrieval == "all" or len(cards) <= k:
+        _log_selection(settings.agent_retrieval, [(card, None) for card in cards], len(cards))
         return cards, len(cards)
 
     query = build_query(latest_text)
     if settings.agent_retrieval == "dense":
         try:
-            return _dense_ranker.rank(query, cards, k), len(cards)
+            ranked = _dense_ranker.rank_with_scores(query, cards, k)
+            _log_selection("dense", ranked, len(cards))
+            return [card for card, _ in ranked], len(cards)
         except ImportError:
             logger.warning("sentence-transformers is not installed; falling back to BM25 agent retrieval")
-    return rank_bm25(query, cards, k), len(cards)
+    selected = rank_bm25(query, cards, k)
+    _log_selection("bm25", [(card, None) for card in selected], len(cards))
+    return selected, len(cards)
 
 
 def _select_above_threshold(latest_text: str, busy_names: Set[str], k: int, threshold: float) -> Tuple[List[AgentCard], int]:
@@ -126,7 +147,11 @@ def _select_above_threshold(latest_text: str, busy_names: Set[str], k: int, thre
     cards = build_cards(get_agent_roster().get_agents(include_archived=True), busy_names)
     query = build_query(latest_text)
     try:
-        return _dense_ranker.rank(query, cards, k, threshold), len(cards)
+        ranked = _dense_ranker.rank_with_scores(query, cards, k, threshold)
+        _log_selection(f"dense_threshold {threshold:.2f}", ranked, len(cards))
+        return [card for card, _ in ranked], len(cards)
     except ImportError:
         logger.warning("sentence-transformers is not installed; falling back to BM25 top-k without a threshold")
-        return rank_bm25(query, cards, k) if cards else [], len(cards)
+        selected = rank_bm25(query, cards, k) if cards else []
+        _log_selection("bm25 fallback", [(card, None) for card in selected], len(cards))
+        return selected, len(cards)
