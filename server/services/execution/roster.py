@@ -17,12 +17,22 @@ class AgentRoster:
     """Stores [{"name": ..., "description": ..., "status": "active" | "archived"}] in a JSON file.
 
     Older roster files still load: a plain list of names gets an empty description, and an entry
-    without "status" is active. Archiving only flips the status; logs and working memory stay."""
+    without "status" is active. Archiving only flips the status; logs and working memory stay.
+
+    _index maps each name to its entry (the same dict object as in _agents), so lookups do not scan the
+    roster. _agents keeps the order and is what gets saved. If a hand-edited file repeats a name, the
+    first entry wins, as with the earlier linear scan."""
 
     def __init__(self, roster_path: Path):
         self._roster_path = roster_path
         self._agents: list[dict] = []
+        self._index: dict[str, dict] = {}
         self.load()
+
+    def _reindex(self) -> None:
+        self._index = {}
+        for agent in self._agents:
+            self._index.setdefault(agent["name"], agent)
 
     def load(self) -> None:
         """Load agent names from roster.json."""
@@ -43,6 +53,7 @@ class AgentRoster:
         else:
             self._agents = []
             self.save()
+        self._reindex()
 
     def save(self) -> None:
         """Save agent names to roster.json with file locking."""
@@ -75,8 +86,10 @@ class AgentRoster:
 
     def add_agent(self, agent_name: str, description: str = "") -> None:
         """Add an agent to the roster if not already present (archived agents count as present)."""
-        if agent_name not in self.get_agents(include_archived=True):
-            self._agents.append({"name": agent_name, "description": description.strip(), "status": ACTIVE})
+        if agent_name not in self._index:
+            entry = {"name": agent_name, "description": description.strip(), "status": ACTIVE}
+            self._agents.append(entry)
+            self._index[agent_name] = entry
             self.save()
 
     def get_agents(self, include_archived: bool = False) -> list[str]:
@@ -85,10 +98,8 @@ class AgentRoster:
 
     def get_status(self, agent_name: str) -> Optional[str]:
         """"active", "archived", or None if the agent is not in the roster."""
-        for agent in self._agents:
-            if agent["name"] == agent_name:
-                return agent["status"]
-        return None
+        agent = self._index.get(agent_name)
+        return agent["status"] if agent else None
 
     def is_archived(self, agent_name: str) -> bool:
         return self.get_status(agent_name) == ARCHIVED
@@ -102,19 +113,17 @@ class AgentRoster:
 
     def _set_status(self, agent_name: str, status: str) -> bool:
         """True if the status changed."""
-        for agent in self._agents:
-            if agent["name"] == agent_name and agent["status"] != status:
-                agent["status"] = status
-                self.save()
-                return True
-        return False
+        agent = self._index.get(agent_name)
+        if agent is None or agent["status"] == status:
+            return False
+        agent["status"] = status
+        self.save()
+        return True
 
     def get_description(self, agent_name: str) -> str:
         """Description given when the agent was created ("" if none)."""
-        for agent in self._agents:
-            if agent["name"] == agent_name:
-                return agent.get("description", "")
-        return ""
+        agent = self._index.get(agent_name)
+        return agent.get("description", "") if agent else ""
 
     def resolve_name(self, agent_name: str) -> str:
         """Return the existing agent whose log file this name maps to, else the name itself.
@@ -129,6 +138,7 @@ class AgentRoster:
     def clear(self) -> None:
         """Clear the agent roster."""
         self._agents = []
+        self._index = {}
         try:
             if self._roster_path.exists():
                 self._roster_path.unlink()
