@@ -40,7 +40,7 @@ from ...config import get_settings
 from ...services.conversation.summarization import SummaryState
 from ...services.execution import get_agent_roster, get_execution_agent_logs, log_store
 from ...services.execution.summarization import forget_agent_working_memories, get_agent_working_memory
-from ..routing.evaluate import _clock, _use_folder
+from .harness import _clock, _use_folder
 
 CAPACITIES = {"unlimited": 0, "capacity_20": 20}
 N_AGENTS = 200
@@ -48,7 +48,7 @@ REUSE_EVERY = 5
 SEED = 7
 CHECKPOINTS = [25, 50, 100, 150, 200]  # agents created
 START = datetime(2026, 12, 1, 9, 0)
-DATASET = Path(__file__).resolve().parent.parent / "routing" / "scenarios.json"
+DATASET = Path(__file__).with_name("scenarios.json")
 RESULTS_DIR = Path(__file__).with_name("results")
 
 

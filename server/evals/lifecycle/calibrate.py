@@ -1,6 +1,6 @@
 """Threshold calibration for agent_retrieval="dense_threshold" (offline, no LLM, real MiniLM).
 
-CALIBRATION, not evaluation: it reuses the routing dataset (server/evals/routing/scenarios.json: 36 cases,
+CALIBRATION, not evaluation: it reuses the routing dataset (server/evals/lifecycle/scenarios.json: 36 cases,
 50- and 200-agent rosters). The end-to-end evaluation (evaluate.py) uses separate, newly written requests.
 
 For every case: build the real query (current message + conversation), the real agent cards of every
@@ -35,8 +35,8 @@ from ...services.execution import agent_retrieval, get_agent_roster
 from ...services.execution.agent_cards import build_cards
 from ...services.execution.agent_retrieval import build_query
 from ...services.execution.summarization import forget_agent_working_memories
-from ..routing.dataset import CLARIFY, NEW
-from ..routing.evaluate import DATASET_PATH, _load_dense_model, _use_folder, _write_context, build_template, recall
+from .dataset import CLARIFY, NEW
+from .harness import DATASET_PATH, _load_dense_model, _use_folder, _write_context, build_template, recall
 
 THRESHOLDS = [round(t, 2) for t in np.arange(0.0, 0.71, 0.05)]
 TOP_K = 5

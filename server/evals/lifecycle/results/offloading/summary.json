@@ -1,0 +1,914 @@
+[
+  {
+    "agents": 200,
+    "entries": 40,
+    "before": {
+      "memory_mb": {
+        "all_active_warm": 1.32892,
+        "after_archiving": 1.331651,
+        "after_retrieval": 1.392154,
+        "after_reactivation": 1.419822
+      },
+      "memory_mb_passes": [
+        {
+          "all_active_warm": 1.32892,
+          "after_archiving": 1.331651,
+          "after_retrieval": 1.392154,
+          "after_reactivation": 1.419822
+        },
+        {
+          "all_active_warm": 1.334756,
+          "after_archiving": 1.337476,
+          "after_retrieval": 1.397979,
+          "after_reactivation": 1.425714
+        },
+        {
+          "all_active_warm": 1.328565,
+          "after_archiving": 1.331174,
+          "after_retrieval": 1.391732,
+          "after_reactivation": 1.41944
+        }
+      ],
+      "objects": {
+        "all_active_warm": {
+          "history_cache": 200,
+          "working_memories": 200,
+          "embeddings": 200,
+          "archived_records": 0
+        },
+        "after_archiving": {
+          "history_cache": 200,
+          "working_memories": 200,
+          "embeddings": 200,
+          "archived_records": 0
+        },
+        "after_retrieval": {
+          "history_cache": 200,
+          "working_memories": 200,
+          "embeddings": 200,
+          "archived_records": 0
+        },
+        "after_reactivation": {
+          "history_cache": 200,
+          "working_memories": 200,
+          "embeddings": 200,
+          "archived_records": 0
+        }
+      },
+      "first_after_archive": {
+        "median_ms": 4.784040997037664,
+        "p95_ms": 4.784040997037664,
+        "reads_per_request": 0.0
+      },
+      "steady": {
+        "median_ms": 5.189771007280797,
+        "p95_ms": 5.71830160333775,
+        "reads_per_request": 0.0
+      },
+      "reactivated": {
+        "median_ms": 4.913084005238488,
+        "p95_ms": 5.517466395394877,
+        "reads_per_request": 0.0
+      },
+      "history_preserved": true
+    },
+    "after": {
+      "memory_mb": {
+        "all_active_warm": 1.333352,
+        "after_archiving": 0.98156,
+        "after_retrieval": 1.043745,
+        "after_reactivation": 1.082107
+      },
+      "memory_mb_passes": [
+        {
+          "all_active_warm": 1.332429,
+          "after_archiving": 0.980814,
+          "after_retrieval": 1.043745,
+          "after_reactivation": 1.082107
+        },
+        {
+          "all_active_warm": 1.333376,
+          "after_archiving": 0.981773,
+          "after_retrieval": 1.045161,
+          "after_reactivation": 1.084035
+        },
+        {
+          "all_active_warm": 1.333352,
+          "after_archiving": 0.98156,
+          "after_retrieval": 1.043498,
+          "after_reactivation": 1.081817
+        }
+      ],
+      "objects": {
+        "all_active_warm": {
+          "history_cache": 200,
+          "working_memories": 200,
+          "embeddings": 200,
+          "archived_records": 0
+        },
+        "after_archiving": {
+          "history_cache": 20,
+          "working_memories": 20,
+          "embeddings": 200,
+          "archived_records": 180
+        },
+        "after_retrieval": {
+          "history_cache": 20,
+          "working_memories": 20,
+          "embeddings": 200,
+          "archived_records": 180
+        },
+        "after_reactivation": {
+          "history_cache": 25,
+          "working_memories": 25,
+          "embeddings": 200,
+          "archived_records": 175
+        }
+      },
+      "first_after_archive": {
+        "median_ms": 4.061499988893047,
+        "p95_ms": 4.061499988893047,
+        "reads_per_request": 5.0
+      },
+      "steady": {
+        "median_ms": 3.9457079983549193,
+        "p95_ms": 4.259873261617031,
+        "reads_per_request": 4.9
+      },
+      "reactivated": {
+        "median_ms": 3.7058749876450747,
+        "p95_ms": 4.839283390901983,
+        "reads_per_request": 4.8
+      },
+      "history_preserved": true
+    },
+    "identical_selection": true,
+    "identical_cards": true,
+    "max_score_diff": 0.0,
+    "targets_found": [
+      15,
+      15,
+      15
+    ]
+  },
+  {
+    "agents": 200,
+    "entries": 400,
+    "before": {
+      "memory_mb": {
+        "all_active_warm": 1.529169,
+        "after_archiving": 1.5319,
+        "after_retrieval": 1.560456,
+        "after_reactivation": 1.573797
+      },
+      "memory_mb_passes": [
+        {
+          "all_active_warm": 1.536085,
+          "after_archiving": 1.538627,
+          "after_retrieval": 1.567116,
+          "after_reactivation": 1.580524
+        },
+        {
+          "all_active_warm": 1.529169,
+          "after_archiving": 1.5319,
+          "after_retrieval": 1.560456,
+          "after_reactivation": 1.573797
+        },
+        {
+          "all_active_warm": 1.523865,
+          "after_archiving": 1.526608,
+          "after_retrieval": 1.555274,
+          "after_reactivation": 1.56856
+        }
+      ],
+      "objects": {
+        "all_active_warm": {
+          "history_cache": 200,
+          "working_memories": 200,
+          "embeddings": 200,
+          "archived_records": 0
+        },
+        "after_archiving": {
+          "history_cache": 200,
+          "working_memories": 200,
+          "embeddings": 200,
+          "archived_records": 0
+        },
+        "after_retrieval": {
+          "history_cache": 200,
+          "working_memories": 200,
+          "embeddings": 200,
+          "archived_records": 0
+        },
+        "after_reactivation": {
+          "history_cache": 200,
+          "working_memories": 200,
+          "embeddings": 200,
+          "archived_records": 0
+        }
+      },
+      "first_after_archive": {
+        "median_ms": 5.191125004785135,
+        "p95_ms": 5.191125004785135,
+        "reads_per_request": 0.0
+      },
+      "steady": {
+        "median_ms": 5.086291508632712,
+        "p95_ms": 5.221553647425026,
+        "reads_per_request": 0.0
+      },
+      "reactivated": {
+        "median_ms": 5.0829999963752925,
+        "p95_ms": 5.503624392440543,
+        "reads_per_request": 0.0
+      },
+      "history_preserved": true
+    },
+    "after": {
+      "memory_mb": {
+        "all_active_warm": 1.53343,
+        "after_archiving": 0.999737,
+        "after_retrieval": 1.0293,
+        "after_reactivation": 1.058499
+      },
+      "memory_mb_passes": [
+        {
+          "all_active_warm": 1.534062,
+          "after_archiving": 1.001106,
+          "after_retrieval": 1.03104,
+          "after_reactivation": 1.060177
+        },
+        {
+          "all_active_warm": 1.524222,
+          "after_archiving": 0.99073,
+          "after_retrieval": 1.020786,
+          "after_reactivation": 1.050917
+        },
+        {
+          "all_active_warm": 1.53343,
+          "after_archiving": 0.999737,
+          "after_retrieval": 1.0293,
+          "after_reactivation": 1.058499
+        }
+      ],
+      "objects": {
+        "all_active_warm": {
+          "history_cache": 200,
+          "working_memories": 200,
+          "embeddings": 200,
+          "archived_records": 0
+        },
+        "after_archiving": {
+          "history_cache": 20,
+          "working_memories": 20,
+          "embeddings": 200,
+          "archived_records": 180
+        },
+        "after_retrieval": {
+          "history_cache": 20,
+          "working_memories": 20,
+          "embeddings": 200,
+          "archived_records": 180
+        },
+        "after_reactivation": {
+          "history_cache": 25,
+          "working_memories": 25,
+          "embeddings": 200,
+          "archived_records": 175
+        }
+      },
+      "first_after_archive": {
+        "median_ms": 3.324249992147088,
+        "p95_ms": 3.324249992147088,
+        "reads_per_request": 1.0
+      },
+      "steady": {
+        "median_ms": 3.263521008193493,
+        "p95_ms": 3.3086856026784517,
+        "reads_per_request": 1.0
+      },
+      "reactivated": {
+        "median_ms": 2.482249983586371,
+        "p95_ms": 5.964708409737795,
+        "reads_per_request": 1.0
+      },
+      "history_preserved": true
+    },
+    "identical_selection": true,
+    "identical_cards": true,
+    "max_score_diff": 0.0,
+    "targets_found": [
+      15,
+      15,
+      15
+    ]
+  },
+  {
+    "agents": 1000,
+    "entries": 40,
+    "before": {
+      "memory_mb": {
+        "all_active_warm": 6.411095,
+        "after_archiving": 6.414074,
+        "after_retrieval": 6.48591,
+        "after_reactivation": 9.123801
+      },
+      "memory_mb_passes": [
+        {
+          "all_active_warm": 6.410492,
+          "after_archiving": 6.413337,
+          "after_retrieval": 9.095389,
+          "after_reactivation": 9.123801
+        },
+        {
+          "all_active_warm": 6.411095,
+          "after_archiving": 6.414074,
+          "after_retrieval": 6.474654,
+          "after_reactivation": 9.124471
+        },
+        {
+          "all_active_warm": 6.422497,
+          "after_archiving": 6.425275,
+          "after_retrieval": 6.48591,
+          "after_reactivation": 6.514066
+        }
+      ],
+      "objects": {
+        "all_active_warm": {
+          "history_cache": 1000,
+          "working_memories": 1000,
+          "embeddings": 1000,
+          "archived_records": 0
+        },
+        "after_archiving": {
+          "history_cache": 1000,
+          "working_memories": 1000,
+          "embeddings": 1000,
+          "archived_records": 0
+        },
+        "after_retrieval": {
+          "history_cache": 1000,
+          "working_memories": 1000,
+          "embeddings": 1000,
+          "archived_records": 0
+        },
+        "after_reactivation": {
+          "history_cache": 1000,
+          "working_memories": 1000,
+          "embeddings": 1000,
+          "archived_records": 0
+        }
+      },
+      "first_after_archive": {
+        "median_ms": 23.396208009216934,
+        "p95_ms": 23.396208009216934,
+        "reads_per_request": 0.0
+      },
+      "steady": {
+        "median_ms": 22.224187501706183,
+        "p95_ms": 23.224195645889267,
+        "reads_per_request": 0.0
+      },
+      "reactivated": {
+        "median_ms": 20.94170800410211,
+        "p95_ms": 21.1360921850428,
+        "reads_per_request": 0.0
+      },
+      "history_preserved": true
+    },
+    "after": {
+      "memory_mb": {
+        "all_active_warm": 6.420644,
+        "after_archiving": 4.456971,
+        "after_retrieval": 4.519181,
+        "after_reactivation": 4.558513
+      },
+      "memory_mb_passes": [
+        {
+          "all_active_warm": 6.420644,
+          "after_archiving": 4.456971,
+          "after_retrieval": 4.519181,
+          "after_reactivation": 4.558513
+        },
+        {
+          "all_active_warm": 6.427545,
+          "after_archiving": 4.463805,
+          "after_retrieval": 7.146927,
+          "after_reactivation": 7.185534
+        },
+        {
+          "all_active_warm": 6.413475,
+          "after_archiving": 4.449735,
+          "after_retrieval": 4.513486,
+          "after_reactivation": 4.553055
+        }
+      ],
+      "objects": {
+        "all_active_warm": {
+          "history_cache": 1000,
+          "working_memories": 1000,
+          "embeddings": 1000,
+          "archived_records": 0
+        },
+        "after_archiving": {
+          "history_cache": 20,
+          "working_memories": 20,
+          "embeddings": 1000,
+          "archived_records": 980
+        },
+        "after_retrieval": {
+          "history_cache": 20,
+          "working_memories": 20,
+          "embeddings": 1000,
+          "archived_records": 980
+        },
+        "after_reactivation": {
+          "history_cache": 25,
+          "working_memories": 25,
+          "embeddings": 1000,
+          "archived_records": 975
+        }
+      },
+      "first_after_archive": {
+        "median_ms": 12.344041024334729,
+        "p95_ms": 12.344041024334729,
+        "reads_per_request": 5.0
+      },
+      "steady": {
+        "median_ms": 11.825062509160489,
+        "p95_ms": 12.558187346439809,
+        "reads_per_request": 4.9
+      },
+      "reactivated": {
+        "median_ms": 11.715417000232264,
+        "p95_ms": 12.929507985245436,
+        "reads_per_request": 4.8
+      },
+      "history_preserved": true
+    },
+    "identical_selection": true,
+    "identical_cards": true,
+    "max_score_diff": 0.0,
+    "targets_found": [
+      15,
+      15,
+      15
+    ]
+  },
+  {
+    "agents": 1000,
+    "entries": 400,
+    "before": {
+      "memory_mb": {
+        "all_active_warm": 7.46995,
+        "after_archiving": 7.47246,
+        "after_retrieval": 7.503051,
+        "after_reactivation": 10.135575
+      },
+      "memory_mb_passes": [
+        {
+          "all_active_warm": 7.451123,
+          "after_archiving": 7.453901,
+          "after_retrieval": 7.484626,
+          "after_reactivation": 10.135575
+        },
+        {
+          "all_active_warm": 7.46995,
+          "after_archiving": 7.47246,
+          "after_retrieval": 7.503051,
+          "after_reactivation": 7.532327
+        },
+        {
+          "all_active_warm": 10.073545,
+          "after_archiving": 10.076524,
+          "after_retrieval": 10.107304,
+          "after_reactivation": 10.136793
+        }
+      ],
+      "objects": {
+        "all_active_warm": {
+          "history_cache": 1000,
+          "working_memories": 1000,
+          "embeddings": 1000,
+          "archived_records": 0
+        },
+        "after_archiving": {
+          "history_cache": 1000,
+          "working_memories": 1000,
+          "embeddings": 1000,
+          "archived_records": 0
+        },
+        "after_retrieval": {
+          "history_cache": 1000,
+          "working_memories": 1000,
+          "embeddings": 1000,
+          "archived_records": 0
+        },
+        "after_reactivation": {
+          "history_cache": 1000,
+          "working_memories": 1000,
+          "embeddings": 1000,
+          "archived_records": 0
+        }
+      },
+      "first_after_archive": {
+        "median_ms": 26.061957993078977,
+        "p95_ms": 26.061957993078977,
+        "reads_per_request": 0.0
+      },
+      "steady": {
+        "median_ms": 25.5517079931451,
+        "p95_ms": 25.796841538976878,
+        "reads_per_request": 0.0
+      },
+      "reactivated": {
+        "median_ms": 25.60037499642931,
+        "p95_ms": 25.95665020053275,
+        "reads_per_request": 0.0
+      },
+      "history_preserved": true
+    },
+    "after": {
+      "memory_mb": {
+        "all_active_warm": 7.461476,
+        "after_archiving": 4.47974,
+        "after_retrieval": 4.510669,
+        "after_reactivation": 4.562395
+      },
+      "memory_mb_passes": [
+        {
+          "all_active_warm": 7.468444,
+          "after_archiving": 4.48644,
+          "after_retrieval": 4.51718,
+          "after_reactivation": 4.562395
+        },
+        {
+          "all_active_warm": 7.461476,
+          "after_archiving": 4.47974,
+          "after_retrieval": 4.510669,
+          "after_reactivation": 7.177392
+        },
+        {
+          "all_active_warm": 7.449952,
+          "after_archiving": 4.468216,
+          "after_retrieval": 4.500339,
+          "after_reactivation": 4.546839
+        }
+      ],
+      "objects": {
+        "all_active_warm": {
+          "history_cache": 1000,
+          "working_memories": 1000,
+          "embeddings": 1000,
+          "archived_records": 0
+        },
+        "after_archiving": {
+          "history_cache": 20,
+          "working_memories": 20,
+          "embeddings": 1000,
+          "archived_records": 980
+        },
+        "after_retrieval": {
+          "history_cache": 20,
+          "working_memories": 20,
+          "embeddings": 1000,
+          "archived_records": 980
+        },
+        "after_reactivation": {
+          "history_cache": 25,
+          "working_memories": 25,
+          "embeddings": 1000,
+          "archived_records": 975
+        }
+      },
+      "first_after_archive": {
+        "median_ms": 11.838125006761402,
+        "p95_ms": 11.838125006761402,
+        "reads_per_request": 1.0
+      },
+      "steady": {
+        "median_ms": 11.411707993829623,
+        "p95_ms": 11.977150004531723,
+        "reads_per_request": 1.1
+      },
+      "reactivated": {
+        "median_ms": 14.464584004599601,
+        "p95_ms": 15.47876659897156,
+        "reads_per_request": 2.6
+      },
+      "history_preserved": true
+    },
+    "identical_selection": true,
+    "identical_cards": true,
+    "max_score_diff": 0.0,
+    "targets_found": [
+      15,
+      15,
+      15
+    ]
+  },
+  {
+    "agents": 5000,
+    "entries": 40,
+    "before": {
+      "memory_mb": {
+        "all_active_warm": 34.42517,
+        "after_archiving": 34.427748,
+        "after_retrieval": 34.488999,
+        "after_reactivation": 34.516892
+      },
+      "memory_mb_passes": [
+        {
+          "all_active_warm": 34.42517,
+          "after_archiving": 34.427748,
+          "after_retrieval": 34.488999,
+          "after_reactivation": 34.516892
+        },
+        {
+          "all_active_warm": 34.417733,
+          "after_archiving": 34.420445,
+          "after_retrieval": 34.481696,
+          "after_reactivation": 34.509656
+        },
+        {
+          "all_active_warm": 34.429336,
+          "after_archiving": 34.431847,
+          "after_retrieval": 34.493019,
+          "after_reactivation": 34.520924
+        }
+      ],
+      "objects": {
+        "all_active_warm": {
+          "history_cache": 5000,
+          "working_memories": 5000,
+          "embeddings": 5000,
+          "archived_records": 0
+        },
+        "after_archiving": {
+          "history_cache": 5000,
+          "working_memories": 5000,
+          "embeddings": 5000,
+          "archived_records": 0
+        },
+        "after_retrieval": {
+          "history_cache": 5000,
+          "working_memories": 5000,
+          "embeddings": 5000,
+          "archived_records": 0
+        },
+        "after_reactivation": {
+          "history_cache": 5000,
+          "working_memories": 5000,
+          "embeddings": 5000,
+          "archived_records": 0
+        }
+      },
+      "first_after_archive": {
+        "median_ms": 127.17070800135843,
+        "p95_ms": 127.17070800135843,
+        "reads_per_request": 0.0
+      },
+      "steady": {
+        "median_ms": 114.75683300523087,
+        "p95_ms": 129.648524861841,
+        "reads_per_request": 0.0
+      },
+      "reactivated": {
+        "median_ms": 116.6844580147881,
+        "p95_ms": 118.20903382613324,
+        "reads_per_request": 0.0
+      },
+      "history_preserved": true
+    },
+    "after": {
+      "memory_mb": {
+        "all_active_warm": 34.415463,
+        "after_archiving": 24.315042,
+        "after_retrieval": 24.377887,
+        "after_reactivation": 24.415974
+      },
+      "memory_mb_passes": [
+        {
+          "all_active_warm": 34.415463,
+          "after_archiving": 24.315042,
+          "after_retrieval": 24.377265,
+          "after_reactivation": 24.415359
+        },
+        {
+          "all_active_warm": 31.793309,
+          "after_archiving": 21.692766,
+          "after_retrieval": 24.377887,
+          "after_reactivation": 24.415974
+        },
+        {
+          "all_active_warm": 34.41687,
+          "after_archiving": 24.316382,
+          "after_retrieval": 24.37827,
+          "after_reactivation": 24.416376
+        }
+      ],
+      "objects": {
+        "all_active_warm": {
+          "history_cache": 5000,
+          "working_memories": 5000,
+          "embeddings": 5000,
+          "archived_records": 0
+        },
+        "after_archiving": {
+          "history_cache": 20,
+          "working_memories": 20,
+          "embeddings": 5000,
+          "archived_records": 4980
+        },
+        "after_retrieval": {
+          "history_cache": 20,
+          "working_memories": 20,
+          "embeddings": 5000,
+          "archived_records": 4980
+        },
+        "after_reactivation": {
+          "history_cache": 25,
+          "working_memories": 25,
+          "embeddings": 5000,
+          "archived_records": 4975
+        }
+      },
+      "first_after_archive": {
+        "median_ms": 149.11208298872225,
+        "p95_ms": 149.11208298872225,
+        "reads_per_request": 5.0
+      },
+      "steady": {
+        "median_ms": 128.8912710151635,
+        "p95_ms": 153.77772864158032,
+        "reads_per_request": 5.0
+      },
+      "reactivated": {
+        "median_ms": 159.68174999579787,
+        "p95_ms": 199.74871700978838,
+        "reads_per_request": 5.2
+      },
+      "history_preserved": true
+    },
+    "identical_selection": true,
+    "identical_cards": true,
+    "max_score_diff": 0.0,
+    "targets_found": [
+      13,
+      13,
+      15
+    ]
+  },
+  {
+    "agents": 5000,
+    "entries": 400,
+    "before": {
+      "memory_mb": {
+        "all_active_warm": 39.667309,
+        "after_archiving": 39.670088,
+        "after_retrieval": 39.74266,
+        "after_reactivation": 39.789918
+      },
+      "memory_mb_passes": [
+        {
+          "all_active_warm": 39.667309,
+          "after_archiving": 39.670088,
+          "after_retrieval": 39.74266,
+          "after_reactivation": 39.789918
+        },
+        {
+          "all_active_warm": 39.659269,
+          "after_archiving": 39.662182,
+          "after_retrieval": 39.734754,
+          "after_reactivation": 39.782213
+        },
+        {
+          "all_active_warm": 39.678577,
+          "after_archiving": 39.681155,
+          "after_retrieval": 39.753648,
+          "after_reactivation": 39.800918
+        }
+      ],
+      "objects": {
+        "all_active_warm": {
+          "history_cache": 5000,
+          "working_memories": 5000,
+          "embeddings": 5000,
+          "archived_records": 0
+        },
+        "after_archiving": {
+          "history_cache": 5000,
+          "working_memories": 5000,
+          "embeddings": 5000,
+          "archived_records": 0
+        },
+        "after_retrieval": {
+          "history_cache": 5000,
+          "working_memories": 5000,
+          "embeddings": 5000,
+          "archived_records": 0
+        },
+        "after_reactivation": {
+          "history_cache": 5000,
+          "working_memories": 5000,
+          "embeddings": 5000,
+          "archived_records": 0
+        }
+      },
+      "first_after_archive": {
+        "median_ms": 150.20416700281203,
+        "p95_ms": 150.20416700281203,
+        "reads_per_request": 0.0
+      },
+      "steady": {
+        "median_ms": 146.17070800159127,
+        "p95_ms": 167.81074548634933,
+        "reads_per_request": 0.0
+      },
+      "reactivated": {
+        "median_ms": 150.7395409862511,
+        "p95_ms": 163.9754828007426,
+        "reads_per_request": 0.0
+      },
+      "history_preserved": true
+    },
+    "after": {
+      "memory_mb": {
+        "all_active_warm": 39.660148,
+        "after_archiving": 24.340647,
+        "after_retrieval": 24.41494,
+        "after_reactivation": 24.477604
+      },
+      "memory_mb_passes": [
+        {
+          "all_active_warm": 39.660148,
+          "after_archiving": 24.340647,
+          "after_retrieval": 24.41494,
+          "after_reactivation": 24.477604
+        },
+        {
+          "all_active_warm": 37.028023,
+          "after_archiving": 24.330195,
+          "after_retrieval": 24.406005,
+          "after_reactivation": 24.471282
+        },
+        {
+          "all_active_warm": 39.662761,
+          "after_archiving": 24.343126,
+          "after_retrieval": 24.417072,
+          "after_reactivation": 24.480832
+        }
+      ],
+      "objects": {
+        "all_active_warm": {
+          "history_cache": 5000,
+          "working_memories": 5000,
+          "embeddings": 5000,
+          "archived_records": 0
+        },
+        "after_archiving": {
+          "history_cache": 20,
+          "working_memories": 20,
+          "embeddings": 5000,
+          "archived_records": 4980
+        },
+        "after_retrieval": {
+          "history_cache": 20,
+          "working_memories": 20,
+          "embeddings": 5000,
+          "archived_records": 4980
+        },
+        "after_reactivation": {
+          "history_cache": 25,
+          "working_memories": 25,
+          "embeddings": 5000,
+          "archived_records": 4975
+        }
+      },
+      "first_after_archive": {
+        "median_ms": 72.28424999630079,
+        "p95_ms": 72.28424999630079,
+        "reads_per_request": 2.0
+      },
+      "steady": {
+        "median_ms": 72.27875001262873,
+        "p95_ms": 76.77758908830583,
+        "reads_per_request": 3.1
+      },
+      "reactivated": {
+        "median_ms": 74.22008301364258,
+        "p95_ms": 79.51595841441303,
+        "reads_per_request": 4.6
+      },
+      "history_preserved": true
+    },
+    "identical_selection": true,
+    "identical_cards": true,
+    "max_score_diff": 0.0,
+    "targets_found": [
+      13,
+      13,
+      15
+    ]
+  }
+]

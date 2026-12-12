@@ -1,0 +1,190 @@
+{
+  "about": "Synthetic agents for the history-caching, roster-index and memory-offloading benchmarks (benchmark.py). Nothing here is stored per agent: every agent, log entry, summary and query is generated from the rules below, so 5,000 agents x 400 entries need no 2 million stored lines. Placeholders: {i} agent number (0-based, also its creation order), {j} entry number, {topic} = topics[i % 40], {step} update counter, {extra} empty except in updates.",
+  "agents": {
+    "name": "Agent {i:05d} {topic}",
+    "topics": [
+      "invoice",
+      "flight",
+      "hotel",
+      "dentist",
+      "contract",
+      "newsletter",
+      "report",
+      "payroll",
+      "visa",
+      "insurance",
+      "lease",
+      "refund",
+      "interview",
+      "conference",
+      "subscription",
+      "tax",
+      "delivery",
+      "warranty",
+      "mortgage",
+      "school",
+      "vet",
+      "gym",
+      "parking",
+      "utility",
+      "charity",
+      "wedding",
+      "passport",
+      "loan",
+      "pension",
+      "repair",
+      "license",
+      "recital",
+      "audit",
+      "grant",
+      "shipment",
+      "reunion",
+      "workshop",
+      "dividend",
+      "permit",
+      "tuition"
+    ],
+    "roster_description": "",
+    "roster_description_note": "empty, so each card's description falls back to the agent's first request",
+    "active_agents": 20,
+    "active_agents_note": "MAX_ACTIVE_AGENTS: the 20 newest agents are active, the rest archived (offloading starts all active, then archives)"
+  },
+  "history": {
+    "timestamp": "2026-12-01 10:00:00",
+    "entries_per_agent": [
+      40,
+      400
+    ],
+    "cycle_note": "entry j uses cycle[j % 4]; text = template (repeated 'times' times if given), cut to max_chars",
+    "cycle": [
+      {
+        "tag": "agent_request",
+        "template": "{extra}{topic} task {j} for proj{i}: check the proj{i} {topic} details and report back with dates, names and amounts",
+        "max_chars": 200
+      },
+      {
+        "tag": "agent_action",
+        "template": "Calling task_email_search with: {{\"query\": \"proj{i} {j}\"}}",
+        "max_chars": 200
+      },
+      {
+        "tag": "tool_response",
+        "prefix": "task_email_search: ",
+        "template": "message {j} about proj{i} ",
+        "times": 40,
+        "max_chars": 500
+      },
+      {
+        "tag": "agent_response",
+        "template": "Done with step {j} for proj{i}."
+      }
+    ]
+  },
+  "working_memory": {
+    "summarized_from_entries": 48,
+    "summarized_note": "threshold 40 + tail 8: agents with at least 48 entries have a summary; shorter ones mirror every entry",
+    "summary_template": "- Agent for proj{i} {topic} tasks. ",
+    "summary_times": 30,
+    "summary_max_chars": 1000,
+    "summary_last_index": "entries - 9",
+    "unsummarized_tail": 8
+  },
+  "query": {
+    "template": "follow up on the proj{i} {topic}",
+    "note": "{i} is the request's target agent; conversation context is empty"
+  },
+  "history_update": {
+    "note": "partial-update workloads append one request and one response to the .log and .memory of each updated agent",
+    "request": {
+      "extra": "update{step} ",
+      "j": "10000 + step"
+    },
+    "response": "Update {step} done for proj{i}."
+  },
+  "retrieval": {
+    "mode": "dense_threshold",
+    "threshold": 0.25,
+    "top_k": 5,
+    "encoder": "hashing-384: each lowercase token adds 1 to dimension crc32(token) % 384; --real-model uses all-MiniLM-L6-v2"
+  },
+  "benchmarks": {
+    "history_caching_and_roster_index": {
+      "agents": [
+        50,
+        200,
+        1000,
+        5000
+      ],
+      "seed": 7,
+      "requests_per_workload": 10,
+      "requests_per_workload_at_5000_agents": 5,
+      "cold_requests": "max(3, requests_per_workload // 2)",
+      "workloads": {
+        "cold": "in-process caches (cards, embeddings, working-memory objects) cleared before each request",
+        "warm": "nothing changes",
+        "update_1pct / update_5pct / update_10pct": "1%, 5% or 10% of agents (seeded random) get a history update before each request",
+        "archived_followup": "target is an agent archived at the start",
+        "lifecycle_busy": {
+          "archive_active": 5,
+          "reactivate_archived": 5,
+          "mark_busy": 3,
+          "history_changes": "none"
+        }
+      },
+      "targets": "seeded random agent per request (archived agents for archived_followup)"
+    },
+    "minilm_validation": {
+      "agents": [
+        200,
+        1000
+      ],
+      "requests_per_workload": 6,
+      "encoder": "all-MiniLM-L6-v2"
+    },
+    "offloading": {
+      "agents": [
+        200,
+        1000,
+        5000
+      ],
+      "seed": 11,
+      "start": "all agents active",
+      "steps": [
+        "2 warm-up requests targeting the two newest agents",
+        "archive all but the 20 newest agents",
+        "1 request, then 10: 5 targeting archived agents and 5 targeting any agent (seeded, shuffled)",
+        "reactivate 5 archived agents (seeded) and send one request to each"
+      ],
+      "memory_passes": 3,
+      "throwaway_warmup_dataset": {
+        "agents": 60,
+        "entries": 4,
+        "note": "default statuses; run once per configuration and discarded"
+      }
+    }
+  },
+  "example": {
+    "note": "agent 3 with 40 entries, as generated (checked by benchmark.py at start)",
+    "name": "Agent 00003 dentist",
+    "first_entries": [
+      {
+        "tag": "agent_request",
+        "text": "dentist task 0 for proj3: check the proj3 dentist details and report back with dates, names and amounts"
+      },
+      {
+        "tag": "agent_action",
+        "text": "Calling task_email_search with: {\"query\": \"proj3 1\"}"
+      },
+      {
+        "tag": "tool_response",
+        "text": "task_email_search: message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about proj3 message 2 about pro"
+      },
+      {
+        "tag": "agent_response",
+        "text": "Done with step 3 for proj3."
+      }
+    ],
+    "query": "follow up on the proj3 dentist",
+    "summary_if_400_entries": "- Agent for proj3 dentist tasks. - Agent for proj3 dentist tasks. - Agent for proj3 dentist tasks. - Agent for proj3 den..."
+  }
+}

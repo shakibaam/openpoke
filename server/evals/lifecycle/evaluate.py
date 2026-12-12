@@ -8,7 +8,7 @@
 Per scenario and configuration: copy a prebuilt 50-agent world into a fresh folder, write the scenario's
 conversation, then run the real InteractionAgentRuntime: real prompt construction, real MiniLM retrieval,
 real send_message_to_agent with name matching, reactivation, capacity check and LRU archiving.
-Only the execution is mocked (the routing evaluation's no-op): no email is sent, no external action runs.
+Only the execution is mocked (harness.py's no-op): no email is sent, no external action runs.
 
 Metrics: routing accuracy, reactivation success (E: correct AND the archived agent was reactivated),
 redundant creation rate (a new agent where an existing one was required), agent context size
@@ -54,8 +54,8 @@ from ...services.conversation.summarization import working_memory_log
 from ...services.execution import agent_retrieval, lifecycle, log_store, roster as roster_module
 from ...services.execution.summarization import forget_agent_working_memories
 from ...services.gmail import client as gmail_client
-from ..routing.dataset import NEW
-from ..routing.evaluate import (DATASET_PATH, CallRecorder, _install_probes, _load_dense_model, _no_bm25_fallback,
+from .dataset import NEW
+from .harness import (DATASET_PATH, CallRecorder, _install_probes, _load_dense_model, _no_bm25_fallback,
                                 _run_case, _use_folder, _write_context, build_template, score)
 from ..summarization.evaluate import (DEFAULT_WAIT_S, MAX_RETRIES, MAX_WAIT_S, _RETRY_AFTER, _RETRYABLE,
                                       BudgetExhausted, _cost, fetch_prices)
@@ -84,7 +84,7 @@ _TOTAL = re.compile(r'total="(\d+)"')
 
 
 class RetryingRecorder(CallRecorder):
-    """The routing evaluation's recorder plus the summarization evaluator's retry policy.
+    """harness.py's recorder plus the summarization evaluator's retry policy.
 
     InteractionAgentRuntime catches every exception, so a budget stop cannot propagate through it:
     `exhausted` is set instead, and the scenario loop checks it after each scenario."""

@@ -11,7 +11,7 @@ agents active and archives the other 30. Gold agents per type:
   similar_distinct  an active agent that has close look-alikes (same person, company or topic)
 """
 
-from ..routing.dataset import CLARIFY, NEW, _case, _ctx, _one
+from .dataset import CLARIFY, NEW, _case, _ctx, _one
 
 TYPES = ["reuse_active", "reactivate", "new", "similar_distinct"]
 

@@ -1,0 +1,154 @@
+[
+  {
+    "agents": 5000,
+    "entries": 40,
+    "before": {
+      "memory_mb": {
+        "all_active_warm": 34.417477,
+        "after_archiving": 34.420311,
+        "after_retrieval": 34.481617,
+        "after_reactivation": 34.509644
+      },
+      "memory_mb_passes": [
+        {
+          "all_active_warm": 34.408219,
+          "after_archiving": 34.411199,
+          "after_retrieval": 34.472505,
+          "after_reactivation": 34.500532
+        },
+        {
+          "all_active_warm": 34.426029,
+          "after_archiving": 34.428619,
+          "after_retrieval": 34.48987,
+          "after_reactivation": 34.517763
+        },
+        {
+          "all_active_warm": 34.417477,
+          "after_archiving": 34.420311,
+          "after_retrieval": 34.481617,
+          "after_reactivation": 34.509644
+        }
+      ],
+      "objects": {
+        "all_active_warm": {
+          "history_cache": 5000,
+          "working_memories": 5000,
+          "embeddings": 5000,
+          "archived_records": 0
+        },
+        "after_archiving": {
+          "history_cache": 5000,
+          "working_memories": 5000,
+          "embeddings": 5000,
+          "archived_records": 0
+        },
+        "after_retrieval": {
+          "history_cache": 5000,
+          "working_memories": 5000,
+          "embeddings": 5000,
+          "archived_records": 0
+        },
+        "after_reactivation": {
+          "history_cache": 5000,
+          "working_memories": 5000,
+          "embeddings": 5000,
+          "archived_records": 0
+        }
+      },
+      "first_after_archive": {
+        "median_ms": 140.63095799065195,
+        "p95_ms": 140.63095799065195,
+        "reads_per_request": 0.0
+      },
+      "steady": {
+        "median_ms": 150.60568749322556,
+        "p95_ms": 218.540868605487,
+        "reads_per_request": 0.0
+      },
+      "reactivated": {
+        "median_ms": 139.26125000580214,
+        "p95_ms": 148.11205879668705,
+        "reads_per_request": 0.0
+      },
+      "history_preserved": true
+    },
+    "after": {
+      "memory_mb": {
+        "all_active_warm": 34.420019,
+        "after_archiving": 24.319732,
+        "after_retrieval": 24.381371,
+        "after_reactivation": 24.419494
+      },
+      "memory_mb_passes": [
+        {
+          "all_active_warm": 34.420421,
+          "after_archiving": 24.320134,
+          "after_retrieval": 24.381742,
+          "after_reactivation": 24.419494
+        },
+        {
+          "all_active_warm": 31.792048,
+          "after_archiving": 24.3133,
+          "after_retrieval": 24.376248,
+          "after_reactivation": 24.415438
+        },
+        {
+          "all_active_warm": 34.420019,
+          "after_archiving": 24.319732,
+          "after_retrieval": 24.381371,
+          "after_reactivation": 24.419568
+        }
+      ],
+      "objects": {
+        "all_active_warm": {
+          "history_cache": 5000,
+          "working_memories": 5000,
+          "embeddings": 5000,
+          "archived_records": 0
+        },
+        "after_archiving": {
+          "history_cache": 20,
+          "working_memories": 20,
+          "embeddings": 5000,
+          "archived_records": 4980
+        },
+        "after_retrieval": {
+          "history_cache": 20,
+          "working_memories": 20,
+          "embeddings": 5000,
+          "archived_records": 4980
+        },
+        "after_reactivation": {
+          "history_cache": 25,
+          "working_memories": 25,
+          "embeddings": 5000,
+          "archived_records": 4975
+        }
+      },
+      "first_after_archive": {
+        "median_ms": 78.40658302302472,
+        "p95_ms": 78.40658302302472,
+        "reads_per_request": 5.0
+      },
+      "steady": {
+        "median_ms": 75.27604201459326,
+        "p95_ms": 75.96911874861689,
+        "reads_per_request": 5.0
+      },
+      "reactivated": {
+        "median_ms": 76.92670900723897,
+        "p95_ms": 78.34983401698992,
+        "reads_per_request": 5.2
+      },
+      "history_preserved": true
+    },
+    "identical_selection": true,
+    "identical_cards": true,
+    "max_score_diff": 0.0,
+    "targets_found": [
+      13,
+      13,
+      15
+    ]
+  }
+]

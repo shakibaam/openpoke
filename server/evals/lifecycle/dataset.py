@@ -1,4 +1,4 @@
-"""Synthetic agent rosters and routing cases for the agent-routing evaluation (Problems 2 & 3).
+"""Synthetic agent rosters and routing cases (the "routing dataset") used by the lifecycle evaluations.
 
 Deterministic. Three nested rosters: 10 core agents (every case's target lives here) ⊂ 50 ⊂ 200.
 - 50 adds 13 hard distractors that share a person, company, project or duty with a core agent
@@ -12,7 +12,7 @@ Each case has a request, optional earlier conversation, optional busy agents, an
       an empty list means "no delegation" (e.g. the work is already running), or
     - "CLARIFY": no delegation, and the reply to the user asks a question.
 
-Run:  python -m server.evals.routing.dataset   (writes scenarios.json next to this file)
+Run:  python -m server.evals.lifecycle.dataset   (writes scenarios.json next to this file)
 """
 
 from __future__ import annotations
