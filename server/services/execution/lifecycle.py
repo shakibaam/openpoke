@@ -1,7 +1,9 @@
 """Agent lifecycle: decide whether an execution agent can be archived safely, and archive it.
 
-Archiving only hides the agent from routing (roster status). Its log, description and working
-memory stay, and sending it a message reactivates it, so archiving is cheap to undo. The only
+Archiving hides the agent from routing (roster status) and offloads its in-memory state: the cached
+card history and the working-memory object. Its log, description, working memory on disk and its
+embedding stay, so it remains searchable, and sending it a message reactivates it; its history is
+then read from disk again when needed. The only
 agents kept active are those that must keep running: busy agents and agents with live triggers.
 """
 
@@ -54,8 +56,20 @@ def archive_agent(agent_name: str) -> bool:
         logger.info(f"Not archiving agent '{agent_name}': {', '.join(reasons)}")
         return False
     roster.archive(agent_name)
+    offload_agent(agent_name)
     logger.info(f"Archived agent: {agent_name}")
     return True
+
+
+def offload_agent(agent_name: str) -> None:
+    """Release the archived agent's in-memory state; everything on disk and its embedding stay."""
+    from .agent_cards import offload_history  # lazy: keeps lifecycle imports light
+    from .agent_retrieval import remember_archived_agent
+    from .summarization import release_agent_working_memory
+
+    remember_archived_agent(agent_name)  # before the cached history goes
+    offload_history(agent_name)
+    release_agent_working_memory(agent_name)
 
 
 def last_used(agent_name: str) -> str:
@@ -85,6 +99,7 @@ def make_room(incoming_agent: str) -> List[str]:
     archived = eligible[:excess]
     for name in archived:
         roster.archive(name)
+        offload_agent(name)
         logger.info(f"Archived agent (least recently used): {name}")
     if len(archived) < excess:
         logger.warning(

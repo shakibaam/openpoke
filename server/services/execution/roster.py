@@ -17,7 +17,8 @@ class AgentRoster:
     """Stores [{"name": ..., "description": ..., "status": "active" | "archived"}] in a JSON file.
 
     Older roster files still load: a plain list of names gets an empty description, and an entry
-    without "status" is active. Archiving only flips the status; logs and working memory stay.
+    without "status" is active. archive() only flips the status; lifecycle.archive_agent also offloads
+    the agent's in-memory state. Logs and working memory on disk stay.
 
     _index maps each name to its entry (the same dict object as in _agents), so lookups do not scan the
     roster. _agents keeps the order and is what gets saved. If a hand-edited file repeats a name, the

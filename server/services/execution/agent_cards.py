@@ -5,6 +5,9 @@ the summary from the agent's working memory (Problem 1), the description from th
 
 The history part of a card (requests, last-used time, summary) is cached per agent and rebuilt only
 when the agent's .log or .memory file changes. Description, archived and busy are read fresh each time.
+
+Archived agents are offloaded: their cached history is dropped (offload_history) and read_archived_card
+builds their card from the files without caching it again. Retrieval keeps their embeddings instead.
 """
 
 from __future__ import annotations
@@ -17,7 +20,7 @@ from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 from .log_store import get_execution_agent_logs
 from .roster import get_agent_roster
-from .summarization import get_agent_working_memory
+from .summarization import get_agent_working_memory, peek_agent_working_memory
 
 RECENT_TASKS = 5          # requests kept per agent
 TASK_CHARS = 200          # per request, in the retrieval document
@@ -76,7 +79,7 @@ def _read_history(name: str) -> _History:
         first_request=requests[0] if requests else "",
         recent_tasks=tuple(requests[-RECENT_TASKS:]),
         last_used=last_used,
-        summary=get_agent_working_memory(name).load_summary_state().summary_text.strip(),
+        summary=peek_agent_working_memory(name).load_summary_state().summary_text.strip(),
     )
 
 
@@ -85,11 +88,10 @@ def _history(name: str, cached: bool = True) -> _History:
 
     Signatures are taken before reading: a write during the read leaves a stale signature in the
     cache, so the next call rebuilds the card instead of keeping half-old content."""
-    memory = get_agent_working_memory(name)  # creates an empty .memory file if missing, as before
+    get_agent_working_memory(name)  # creates an empty .memory file if missing, as before
     if not cached:
         return _read_history(name)
-    log_path = get_execution_agent_logs()._log_path(name)
-    signatures = (_signature(log_path), _signature(memory._path))
+    signatures = history_signatures(name)
     with _cache_lock:
         hit = _history_cache.get(name)
     if hit is not None and hit[0] == signatures:
@@ -100,13 +102,44 @@ def _history(name: str, cached: bool = True) -> _History:
     return history
 
 
+def history_signatures(name: str) -> Tuple[_FileSignature, _FileSignature]:
+    """Signatures of the agent's .log and .memory files: when they are unchanged, so is its history."""
+    log_path = get_execution_agent_logs()._log_path(name)
+    return _signature(log_path), _signature(log_path.with_suffix(".memory"))
+
+
 def clear_card_cache() -> None:
     with _cache_lock:
         _history_cache.clear()
 
 
+def cached_card(name: str) -> Optional[Tuple[Tuple[_FileSignature, _FileSignature], AgentCard]]:
+    """(file signatures, card) from the history cache, without reading files; None if not cached."""
+    with _cache_lock:
+        hit = _history_cache.get(name)
+    return None if hit is None else (hit[0], _card(name, hit[1], frozenset()))
+
+
+def offload_history(name: str) -> bool:
+    """Drop the agent's cached history (archiving). It is read again from disk when needed."""
+    with _cache_lock:
+        return _history_cache.pop(name, None) is not None
+
+
+def read_archived_card(name: str, busy_names: Set[str] = frozenset()) -> Tuple[Tuple[_FileSignature, _FileSignature], AgentCard]:
+    """(file signatures, card) for an archived agent, read from disk and not cached.
+
+    The signatures are taken before reading, so a write during the read makes them stale, never the card."""
+    peek_agent_working_memory(name)  # creates an empty .memory file if missing, like build_card
+    signatures = history_signatures(name)
+    return signatures, _card(name, _read_history(name), busy_names)
+
+
 def build_card(name: str, busy_names: Set[str] = frozenset(), cached: bool = True) -> AgentCard:
-    history = _history(name, cached)
+    return _card(name, _history(name, cached), busy_names)
+
+
+def _card(name: str, history: _History, busy_names: Set[str]) -> AgentCard:
     roster = get_agent_roster()
     description = roster.get_description(name) or history.first_request
     return AgentCard(

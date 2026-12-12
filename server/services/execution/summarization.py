@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from pathlib import Path
 from textwrap import dedent
 from typing import Dict, Set
 
@@ -10,7 +11,7 @@ from ...config import get_settings
 from ...logging_config import logger
 from ..conversation.summarization.summarizer import summarize_conversation
 from ..conversation.summarization.working_memory_log import WorkingMemoryLog
-from .log_store import get_execution_agent_logs
+from .log_store import _slugify, get_execution_agent_logs
 
 EXECUTION_SUMMARY_PROMPT = dedent(
     """
@@ -37,13 +38,36 @@ class _AgentLog:
         return get_execution_agent_logs().iter_entries(self._agent_name)
 
 
+def _memory_path(agent_name: str):
+    return get_execution_agent_logs()._log_path(agent_name).with_suffix(".memory")
+
+
 def get_agent_working_memory(agent_name: str) -> WorkingMemoryLog:
     """One working-memory file per agent: <slug>.memory next to <slug>.log."""
-    path = get_execution_agent_logs()._log_path(agent_name).with_suffix(".memory")
-    key = str(path)
+    key = str(_memory_path(agent_name))
     if key not in _memories:
-        _memories[key] = WorkingMemoryLog(path)
+        _memories[key] = WorkingMemoryLog(Path(key))
     return _memories[key]
+
+
+def peek_agent_working_memory(agent_name: str) -> WorkingMemoryLog:
+    """The registered working memory if there is one, else a temporary object that is not kept.
+
+    Used to read archived agents without registering them again. Only registered objects write
+    (appends and summaries go through get_agent_working_memory), so reading through a temporary one
+    sees either the old or the new file (summaries are replaced atomically)."""
+    path = _memory_path(agent_name)
+    return _memories.get(str(path)) or WorkingMemoryLog(path)
+
+
+def release_agent_working_memory(agent_name: str) -> bool:
+    """Drop the agent's working-memory object (the file stays). Kept while a summarization runs for the
+    agent, because that worker holds the object and its lock. A pending one that has not started yet
+    gets the object again through get_agent_working_memory when it runs."""
+    slug = _slugify(agent_name)
+    if any(_slugify(name) == slug for name in _running):
+        return False
+    return _memories.pop(str(_memory_path(agent_name)), None) is not None
 
 
 def forget_agent_working_memories() -> None:
@@ -100,6 +124,8 @@ __all__ = [
     "EXECUTION_SUMMARY_PROMPT",
     "forget_agent_working_memories",
     "get_agent_working_memory",
+    "peek_agent_working_memory",
+    "release_agent_working_memory",
     "schedule_agent_summarization",
     "summarize_agent",
 ]
