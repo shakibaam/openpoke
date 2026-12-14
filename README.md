@@ -53,6 +53,19 @@ To use Gmail, open *Settings → Gmail* in the web UI and connect an account.
 
 ## Tests and evaluations
 
+### Unit tests
+
+124 tests, all passing. They need no LLM, network or embedding model: LLM calls and the encoder are faked, and agent files are real files in a temporary folder.
+
+| Area | What is tested | Files |
+|---|---|---|
+| Summarization | oldest entries folded into the summary at the threshold, recent entries kept raw, LLM failure keeps the previous summary, only registered agents are summarized | [test_history_summarization](server/tests/test_history_summarization.py), [test_summarization_scope](server/tests/test_summarization_scope.py) |
+| Cards and retrieval | cards built from log, roster and working memory; name matching; BM25 and dense ranking; threshold over active and archived agents; original roster when retrieval is off | [test_agent_routing](server/tests/test_agent_routing.py), [test_dense_threshold](server/tests/test_dense_threshold.py) |
+| Lifecycle | archive and reactivate without losing files, busy agents and agents with active or paused triggers protected, LRU capacity limit and soft cap, busy tracking through failures and cancellation | [test_agent_lifecycle](server/tests/test_agent_lifecycle.py), [test_agent_capacity](server/tests/test_agent_capacity.py), [test_busy_tracking](server/tests/test_busy_tracking.py) |
+| Caching and indexing | card history rebuilt only when an agent's files change, with cards and scores identical to uncached; roster index agrees with linear lookups | [test_card_cache](server/tests/test_card_cache.py), [test_roster_index](server/tests/test_roster_index.py) |
+| Memory offloading | archiving releases cached history and working memory but keeps files and embeddings, retrieval results match the reference, history restored on reactivation | [test_offloading](server/tests/test_offloading.py) |
+| Demo and Gmail | demo settings, read-only Gmail, Composio connect fix | [test_demo_settings](server/tests/test_demo_settings.py), [test_gmail_connect](server/tests/test_gmail_connect.py) |
+
 ```bash
 pip install pytest
 python -m pytest server/tests -q
