@@ -71,14 +71,14 @@ All three returned identical retrieval results on every request (same agents, or
 
 Synthetic agents ([benchmark_dataset.json](benchmark_dataset.json)): archive all but 20, send 11 requests (half aimed at archived agents), then reactivate 5. Hashing encoder; memory via `tracemalloc`.
 
-| Agents × log entries | Retained memory, before → after | Saved per archived agent | Retrieval latency, before → after |
-|---|---|---|---|
-| 1,000 × 40 | 6.49 → 4.52 MB | 2.0 KB | 22.2 → 11.8 ms |
-| 1,000 × 400 | 7.50 → 4.51 MB | 3.1 KB | 25.6 → 11.4 ms |
-| 5,000 × 40 | 34.49 → 24.38 MB | 2.0 KB | 151 → 75 ms* |
-| 5,000 × 400 | 39.74 → 24.41 MB | 3.1 KB | 146 → 72 ms |
+| Agents × log entries | Retained memory, before → after |
+|---|---|
+| 1,000 × 40 | 6.49 → 4.52 MB |
+| 1,000 × 400 | 7.50 → 4.51 MB |
+| 5,000 × 40 | 34.49 → 24.38 MB |
+| 5,000 × 400 | 39.74 → 24.41 MB |
 
-\* Clean rerun; the main run was under load (115 → 129 ms). Both are saved: [summary.json](results/offloading/summary.json), [rerun_5000x40.json](results/offloading/rerun_5000x40.json).
+Raw results: [summary.json](results/offloading/summary.json), [rerun_5000x40.json](results/offloading/rerun_5000x40.json). Per-agent savings and latency are in [DETAILED_RESULTS.md](DETAILED_RESULTS.md#43-memory-offloading).
 
 Same retrieval results, and reactivated agents had the same history as before archiving.
 
