@@ -58,19 +58,33 @@ pip install pytest
 python -m pytest server/tests -q
 ```
 
-| Evaluation | Results | Reproduce |
-|---|---|---|
-| History summarization | [server/evals/summarization/RESULTS.md](server/evals/summarization/RESULTS.md) | `python -m server.evals.summarization.evaluate` |
-| Lifecycle, retrieval threshold, end-to-end routing, performance | [server/evals/lifecycle/RESULTS.md](server/evals/lifecycle/RESULTS.md) | see below |
+Results: [summarization](server/evals/summarization/RESULTS.md) · [lifecycle, retrieval threshold, end-to-end routing, performance](server/evals/lifecycle/RESULTS.md)
+
+### View saved results
+
+Prints the saved results as tables. Read-only: no LLM calls, nothing is rerun.
 
 ```bash
-python -m server.evals.lifecycle.simulate --out <folder>    # lifecycle simulation (no LLM)
-python -m server.evals.lifecycle.calibrate --out <folder>   # threshold calibration (no LLM)
-python -m server.evals.lifecycle.evaluate                  # end-to-end routing (real LLM)
-python -m server.evals.lifecycle.benchmark offloading --out <folder>   # also history-caching, roster-index (no LLM)
+python -m server.evals.show                 # all evaluations
+python -m server.evals.show e2e             # or: summarization, simulation, calibration, performance
 ```
 
-Use a new `<folder>` so the saved results stay untouched. The two real-LLM evaluations make paid OpenRouter calls; run them with `--dry-run` first to check the setup without any LLM calls. Each RESULTS.md links to its detailed results and full reproduction commands.
+### Reproduce
+
+Outputs go to `/tmp/openpoke-evals`, so the saved results stay untouched.
+
+```bash
+# no LLM calls
+python -m server.evals.lifecycle.simulate --out /tmp/openpoke-evals/simulation
+python -m server.evals.lifecycle.calibrate --out /tmp/openpoke-evals/calibration
+python -m server.evals.lifecycle.benchmark offloading --out /tmp/openpoke-evals/offloading   # also: history-caching, roster-index
+
+# paid OpenRouter calls; add --dry-run for a free check with a fake LLM
+python -m server.evals.summarization.evaluate --out /tmp/openpoke-evals/summarization
+python -m server.evals.lifecycle.evaluate --out /tmp/openpoke-evals/e2e
+```
+
+Each RESULTS.md links to its detailed results and full reproduction commands.
 
 ## License
 
