@@ -11,7 +11,7 @@ Full tables, setup and reproduction: [DETAILED_RESULTS.md](DETAILED_RESULTS.md).
 - **Lifecycle:** past the limit, the least recently used idle agent is archived. Its files and embedding stay, and sending it a message reactivates it.
 - **Performance (added later):** card history caching, a roster name index, and memory offloading for archived agents.
 
-Baseline **A** is the original OpenPoke. Sections 2–4 were measured before the performance work; section 5 measures that work separately.
+Baseline **A** is the original OpenPoke. Sections 2, 3 and 5 were measured before the performance work; section 4 measures that work separately.
 
 ## 2. Lifecycle simulation (deterministic, no LLM)
 
@@ -25,19 +25,7 @@ Baseline **A** is the original OpenPoke. Sections 2–4 were measured before the
 | Reactivations of archived agents | – | **30/30** (same name, never re-created) |
 | History preserved (log, working memory, description) | – | **200/200** |
 
-## 3. Threshold calibration (MiniLM, no LLM)
-
-36 routing cases at 50 and 200 agents (72 instances); Recall@5 on the 52 that need an existing agent. Chosen threshold: the largest one with the same recall as plain top-5.
-
-| Threshold | Recall@5 | Cases missing a relevant agent | Shown per case | Irrelevant per case | Empty on "new" cases |
-|---|---|---|---|---|---|
-| none (top-5) | 0.981 | 1 | 5.00 | 4.24 | 0% |
-| **0.25 (chosen)** | **0.981** | **1** | **4.58** | **3.82** | **0%** |
-| 0.30 | 0.962 | 2 | 4.18 | 3.43 | 0% |
-| 0.40 | 0.846 | 8 | 2.47 | 1.81 | 50% |
-| 0.50 | 0.615 | 20 | 0.82 | 0.32 | 75% |
-
-## 4. End-to-end evaluation (real LLM)
+## 3. End-to-end evaluation (real LLM)
 
 15 new scenarios over a 50-agent world (4 reuse active, 4 need an archived/dormant agent, 4 need a new agent, 3 look-alikes), run with A and with E (proposed, `MAX_ACTIVE_AGENTS=20`). Execution mocked. The intermediate configuration D is in [DETAILED_RESULTS.md](DETAILED_RESULTS.md#3-end-to-end-evaluation-evaluatepy-e2e_scenariospy).
 
@@ -53,7 +41,7 @@ Baseline **A** is the original OpenPoke. Sections 2–4 were measured before the
 
 A's only error: a Lufthansa refund routed to "Lufthansa Miles and More" (names only, no history to tell them apart). E found and reactivated all 4 archived agents.
 
-## 5. Performance optimizations (synthetic, no LLM)
+## 4. Performance optimizations (synthetic, no LLM)
 
 Each optimization was benchmarked against the code just before it, on byte-identical data and requests (three separate runs).
 
@@ -81,6 +69,18 @@ Synthetic agents ([benchmark_dataset.json](benchmark_dataset.json)): archive all
 Raw results: [summary.json](results/offloading/summary.json), [rerun_5000x40.json](results/offloading/rerun_5000x40.json). Per-agent savings and latency are in [DETAILED_RESULTS.md](DETAILED_RESULTS.md#43-memory-offloading).
 
 Same retrieval results, and reactivated agents had the same history as before archiving.
+
+## 5. Threshold calibration (MiniLM, no LLM)
+
+36 routing cases at 50 and 200 agents (72 instances); Recall@5 on the 52 that need an existing agent. Chosen threshold: the largest one with the same recall as plain top-5.
+
+| Threshold | Recall@5 | Cases missing a relevant agent | Shown per case | Irrelevant per case | Empty on "new" cases |
+|---|---|---|---|---|---|
+| none (top-5) | 0.981 | 1 | 5.00 | 4.24 | 0% |
+| **0.25 (chosen)** | **0.981** | **1** | **4.58** | **3.82** | **0%** |
+| 0.30 | 0.962 | 2 | 4.18 | 3.43 | 0% |
+| 0.40 | 0.846 | 8 | 2.47 | 1.81 | 50% |
+| 0.50 | 0.615 | 20 | 0.82 | 0.32 | 75% |
 
 ## 6. Limitations
 
