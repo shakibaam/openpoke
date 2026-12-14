@@ -57,7 +57,7 @@ All three returned identical retrieval results on every request (same agents, or
 
 ![Memory offloading evaluation methodology](results/offloading/memory_offloading.svg)
 
-Synthetic agents ([benchmark_dataset.json](benchmark_dataset.json)): archive all but 20, send 11 requests (half aimed at archived agents), then reactivate 5. Hashing encoder; memory via `tracemalloc`.
+Synthetic agents ([benchmark_data.py](benchmark_data.py)): archive all but 20, send 11 requests (half aimed at archived agents), then reactivate 5. Hashing encoder; memory via `tracemalloc`.
 
 | Agents × log entries | Retained memory, before → after |
 |---|---|
