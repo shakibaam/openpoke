@@ -53,9 +53,9 @@ To use Gmail, open *Settings → Gmail* in the web UI and connect an account.
 
 ## Tests and evaluations
 
-### Unit tests
+### Functional testing (unit tests)
 
-124 tests, all passing. They need no LLM, network or embedding model: LLM calls and the encoder are faked, and agent files are real files in a temporary folder.
+Implementation correctness: 124 tests, all passing. They need no LLM, network or embedding model: LLM calls and the encoder are faked, and agent files are real files in a temporary folder.
 
 | Area | What is tested | Files |
 |---|---|---|
@@ -71,7 +71,28 @@ pip install pytest
 python -m pytest server/tests -q
 ```
 
-Results: [summarization](server/evals/summarization/RESULTS.md) · [lifecycle, retrieval threshold, end-to-end routing, performance](server/evals/lifecycle/RESULTS.md)
+### Evaluations
+
+Measure whether the changes improve the agent system.
+
+| Evaluation | What it measures | LLM | Results |
+|---|---|---|---|
+| History summarization | Whether summarizing old history keeps facts and answer accuracy while shrinking the prompt (3 agents, 30 questions) | real | [results](server/evals/summarization/RESULTS.md#3-evaluation) |
+| Lifecycle simulation | Whether `MAX_ACTIVE_AGENTS` keeps the active population bounded over 240 operations, and archived agents are reactivated with their history intact | none | [results](server/evals/lifecycle/RESULTS.md#2-lifecycle-simulation-deterministic-no-llm) |
+| Retrieval threshold calibration | Recall and number of agents shown at each similarity threshold, used to choose 0.25 | none (MiniLM) | [results](server/evals/lifecycle/RESULTS.md#3-threshold-calibration-minilm-no-llm) |
+| End-to-end routing | Routing accuracy, reactivation and prompt size of the proposed system against the original, on 15 scenarios with the real interaction agent (execution mocked) | real | [results](server/evals/lifecycle/RESULTS.md#4-end-to-end-evaluation-real-llm) |
+
+### Performance benchmarks
+
+Measure the cost of retrieval as the number of agents grows. Synthetic agents (50–5,000, with 40 or 400 log entries), no LLM; each optimization is compared with the code just before it on identical data, and retrieval results are checked to be identical.
+
+| Optimization | What it measures | Results |
+|---|---|---|
+| History caching | Retrieval latency when card history is cached and rebuilt only when an agent's files change | [results](server/evals/lifecycle/DETAILED_RESULTS.md#41-history-caching) |
+| Roster indexing | Retrieval latency with name-indexed roster lookups instead of scanning the roster | [results](server/evals/lifecycle/DETAILED_RESULTS.md#42-roster-indexing) |
+| Memory offloading | Memory retained after archiving, and that retrieval results and reactivated history are unchanged | [results](server/evals/lifecycle/RESULTS.md#memory-offloading) |
+
+Summary of all three: [lifecycle RESULTS.md](server/evals/lifecycle/RESULTS.md#5-performance-optimizations-synthetic-no-llm).
 
 ### View saved results
 
@@ -82,7 +103,7 @@ python -m server.evals.show                 # all evaluations
 python -m server.evals.show e2e             # or: summarization, simulation, calibration, performance
 ```
 
-### Reproduce
+### Reproduce results
 
 Outputs go to `/tmp/openpoke-evals`, so the saved results stay untouched.
 
